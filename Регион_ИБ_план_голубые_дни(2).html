@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Регион ИБ · план 01.12–24.01</title>
+<meta name="description" content="План подготовки к региональному этапу по информационной безопасности: 1 декабря 2026 — 24 января 2027, туры 23–25 января.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 3l7 3v5.5c0 4.4-2.9 7.4-7 9.5-4.1-2.1-7-5.1-7-9.5V6l7-3z%27 fill=%27%2316386f%27/%3E%3C/svg%3E">
+<script>try{var _t=localStorage.getItem("plan7-theme-v2")==="dark"?"dark":"light";document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+
+/* ---------- tokens ---------- */
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f5f8fc;
+    --bg-2: #eef4fb;
+    --surface: #ffffff;
+    --surface-2: #f2f6fc;
+    --surface-3: #e9f0f9;
+    --line: #dde6f1;
+    --line-soft: #e8eef7;
+    --line-strong: #c9d6e6;
+    --text: #0a1526;
+    --muted: #5b6d86;
+    --faint: #5f7189;
+    --accent: #16386f;
+    --accent-2: #2457a6;
+    --accent-ink: #0e2a57;
+    --accent-soft: #e6eefb;
+    --on-accent: #ffffff;
+    --nav: rgba(245, 248, 252, 0.82);
+    --blue: #4f7fd9;
+    --blue-soft: #e8f0fe;
+    --green: #2f9e7a;
+    --green-soft: #e5f7f0;
+    --purple: #7c6ce0;
+    --purple-soft: #eeeaff;
+    --red: #d95f5f;
+    --red-soft: #fdecec;
+    --slate: #7b8ea8;
+    --slate-soft: #e9eff7;
+    --shadow: 0 1px 2px rgba(12, 30, 60, .04), 0 18px 40px -32px rgba(12, 30, 60, .45);
+    --radius: 14px;
+    --font: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+}
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #060b14;
+    --bg-2: #0a1322;
+    --surface: #0c1726;
+    --surface-2: #101e32;
+    --surface-3: #16263e;
+    --line: #1c2c46;
+    --line-soft: #16243a;
+    --line-strong: #2a3f60;
+    --text: #e9f0fa;
+    --muted: #93a6c1;
+    --faint: #8aa0bf;
+    --accent: #7cc4f8;
+    --accent-2: #a4d7ff;
+    --accent-ink: #bfe4ff;
+    --accent-soft: rgba(124, 196, 248, .12);
+    --on-accent: #06111f;
+    --nav: rgba(6, 11, 20, 0.82);
+    --blue: #7cc4f8;
+    --blue-soft: rgba(124, 196, 248, .13);
+    --green: #6ee7b7;
+    --green-soft: rgba(110, 231, 183, .12);
+    --purple: #c4b5fd;
+    --purple-soft: rgba(196, 181, 253, .12);
+    --red: #fca5a5;
+    --red-soft: rgba(252, 165, 165, .12);
+    --slate: #a9bcd6;
+    --slate-soft: rgba(169, 188, 214, .12);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 24px 60px -36px rgba(0, 0, 0, .9);
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 18.5px;
+    line-height: 1.62;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent-soft); color: var(--accent-ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; }
+li { list-style: none; }
+svg { display: block; }
+.ic { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.page { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 28px 120px; }
+
+/* ---------- topbar ---------- */
+.topbar {
+    position: sticky; top: 0; z-index: 50;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    background: var(--nav);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--line);
+    margin: 0 -28px;
+    padding: 0 28px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.brand .ic { width: 23px; height: 23px; color: var(--accent); }
+.brand small { color: var(--faint); font-weight: 400; font-family: var(--mono); font-size: 12px; letter-spacing: 0; }
+.nav { display: flex; gap: 26px; font-size: 15.5px; flex: 1 1 auto; min-width: 0; justify-content: center; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--muted); }
+.nav a:hover { color: var(--text); text-decoration: none; }
+.top-actions { display: flex; gap: 8px; }
+.icon-btn {
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface);
+    display: grid; place-items: center; cursor: pointer;
+    transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+.icon-btn:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.icon-btn:focus-visible, a:focus-visible, summary:focus-visible, .day:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+/* ---------- hero ---------- */
+.hero { padding: 84px 0 58px; }
+.hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; color: var(--muted);
+    margin-bottom: 22px;
+}
+.hero-kicker .ic { width: 17px; height: 17px; color: var(--accent); }
+.hero h1 {
+    font-size: clamp(46px, 6.4vw, 82px);
+    line-height: .96;
+    letter-spacing: -.045em;
+    font-weight: 600;
+    max-width: 12ch;
+    text-wrap: balance;
+}
+.hero-sub {
+    margin-top: 26px;
+    font-size: 20px; line-height: 1.55;
+    color: var(--muted);
+    max-width: 58ch;
+}
+.hero-sub b { color: var(--text); font-weight: 500; }
+.hero-facts {
+    display: flex; flex-wrap: wrap; gap: 12px 28px;
+    margin-top: 30px;
+    font-size: 14px; color: var(--muted);
+}
+.hero-facts span { display: inline-flex; align-items: center; gap: 8px; }
+.hero-facts .ic { width: 17px; height: 17px; color: var(--faint); }
+.hero-facts b { font-family: var(--mono); font-weight: 500; color: var(--text); }
+.hero-note { margin-top: 14px; font-size: 13px; color: var(--muted); max-width: 60ch; line-height: 1.5; }
+
+/* ---------- section ---------- */
+.section { padding-top: 74px; scroll-margin-top: 84px; }
+.section-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+    padding-top: 26px; border-top: 1px solid var(--line);
+    margin-bottom: 34px;
+}
+.section-title { display: flex; align-items: center; gap: 12px; font-size: 31px; font-weight: 600; letter-spacing: -.025em; }
+.section-title .ic { width: 25px; height: 25px; color: var(--accent); }
+.section-note { font-size: 14.5px; color: var(--muted); max-width: 44ch; line-height: 1.5; }
+
+/* ---------- calendar ---------- */
+.cal-layout { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: 34px; align-items: start; }
+.months { display: grid; gap: 44px; min-width: 0; }
+.month-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.month-title { font-size: 21px; font-weight: 600; letter-spacing: -.015em; }
+.month-total { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
+.weekdays span { font-family: var(--mono); font-size: 11.5px; color: var(--faint); padding-left: 4px; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.day {
+    position: relative;
+    min-height: 108px;
+    display: flex; flex-direction: column; gap: 5px;
+    padding: 9px 10px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .16s ease, transform .16s ease, background-color .16s ease;
+    overflow: hidden;
+}
+.day:hover { border-color: var(--accent); transform: translateY(-1px); }
+.day.is-empty { border-color: transparent; background: transparent; cursor: default; pointer-events: none; }
+.day-num { font-family: var(--mono); font-size: 13px; color: var(--muted); line-height: 1; }
+.day-hours { position: absolute; top: 9px; right: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.day-title { font-size: 13px; line-height: 1.3; font-weight: 500; color: var(--text);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.day-dots { margin-top: auto; display: flex; gap: 4px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+.dot.py { background: var(--blue); }
+.dot.ug { background: var(--purple); }
+.dot.x { background: var(--green); }
+.dot.pr { background: var(--slate); }
+.dot.mock { background: var(--accent); }
+.dot.rep { background: var(--muted); }
+.dot.reserve { background: var(--line-strong); }
+.day.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.day.is-exam { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.day.is-exam .day-num, .day.is-exam .day-hours { color: var(--on-accent); opacity: .72; }
+.day.is-exam .day-title { color: var(--on-accent); font-weight: 600; }
+.day.is-exam:hover { transform: translateY(-1px); }
+.day.is-start::after {
+    content: 'старт'; position: absolute; left: 10px; bottom: 9px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .02em;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 1px 5px; border-radius: 4px;
+}
+.day.is-start .day-dots { display: none; }
+
+/* legend */
+.legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 20px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend .dot { width: 7px; height: 7px; }
+
+/* detail */
+.detail {
+    position: sticky; top: 90px;
+    border: 1px solid var(--line); border-radius: 18px;
+    background: var(--surface);
+    padding: 24px 24px 22px;
+    box-shadow: var(--shadow);
+    min-height: 360px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+}
+.detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.detail-weekday { font-size: 13px; color: var(--muted); }
+.detail-date { font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; margin-top: 2px; }
+.detail-hours { text-align: right; font-family: var(--mono); }
+.detail-hours b { display: block; font-size: 26px; font-weight: 500; color: var(--accent); line-height: 1.1; }
+.detail-hours span { font-size: 11px; color: var(--faint); }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; padding: 3px 9px; border-radius: 7px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--line-soft);
+}
+.tag .dot { width: 6px; height: 6px; }
+.detail-title { font-size: 18px; font-weight: 600; margin-top: 16px; letter-spacing: -.01em; }
+.detail-items { margin-top: 14px; display: grid; gap: 9px; }
+.detail-items li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.detail-items li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 1px; background: var(--accent); opacity: .55; }
+.detail-foot { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 12px; color: var(--faint); display: flex; justify-content: space-between; gap: 10px; }
+.detail-hint { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+/* hours */
+.hours { margin-top: 34px; display: grid; gap: 9px; max-width: 620px; }
+.hbar { display: grid; grid-template-columns: 168px 1fr 44px; gap: 14px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.hbar .track { display: block; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.hbar .fill { display: block; height: 100%; border-radius: 99px; background: var(--blue); }
+.hbar .v { font-family: var(--mono); font-size: 12px; text-align: right; color: var(--faint); }
+.hbar.purple .fill { background: var(--purple); }
+.hbar.green .fill { background: var(--green); }
+.hbar.rep .fill { background: var(--muted); }
+.hbar.slate .fill { background: var(--slate); }
+.hbar.blue .fill { background: var(--blue); }
+.hbar.accent .fill { background: var(--accent); }
+.hours-note { margin-top: 13px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+/* weeks */
+.week { border-top: 1px solid var(--line); padding: 34px 0 8px; }
+.week:first-of-type { border-top: none; padding-top: 0; }
+.week-head { display: grid; grid-template-columns: 92px 1fr auto; gap: 18px; align-items: baseline; }
+.week-index { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.week-dates { font-size: 21px; font-weight: 600; letter-spacing: -.015em; }
+.week-focus { font-size: 14px; color: var(--muted); margin-top: 3px; }
+.week-hours { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.week-days { margin-top: 16px; }
+.day-row {
+    display: grid; grid-template-columns: 58px 1fr 52px; gap: 18px;
+    padding: 13px 0; border-top: 1px solid var(--line-soft);
+}
+.day-row:first-child { border-top: none; }
+.day-row-date { display: flex; flex-direction: column; gap: 1px; }
+.day-row-date b { font-family: var(--mono); font-size: 15px; font-weight: 500; }
+.day-row-date span { font-size: 11px; color: var(--faint); }
+.day-row-title { font-size: 16px; font-weight: 600; letter-spacing: -.005em; }
+.day-row-items { margin-top: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px 26px; }
+.day-row-items li { font-size: 14px; line-height: 1.5; color: var(--muted); position: relative; padding-left: 14px; }
+.day-row-items li::before { content: '—'; position: absolute; left: 0; color: var(--faint); }
+.day-row-hours { font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: right; }
+
+/* tours */
+.tours { border-top: 1px solid var(--line); }
+.tour {
+    display: grid; grid-template-columns: 88px 1fr 150px 84px; gap: 20px;
+    padding: 17px 0; border-bottom: 1px solid var(--line-soft); align-items: baseline;
+}
+.tour-date { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.tour-name { font-size: 16px; font-weight: 500; }
+.tour-name small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.tour-target { font-size: 13.5px; color: var(--muted); }
+.tour-hours { font-family: var(--mono); font-size: 12.5px; color: var(--faint); text-align: right; }
+
+/* project */
+.project-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.project-kicker .ic { width: 17px; height: 17px; color: var(--accent); }
+.project-head { max-width: 780px; }
+.project-head h2 { font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -.03em; line-height: 1.1; font-weight: 600; }
+.project-lead { margin-top: 18px; font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 62ch; }
+.project-lead b { color: var(--text); font-weight: 500; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 30px; background: var(--surface); }
+.fact { padding: 16px 18px; border-left: 1px solid var(--line); }
+.fact:first-child { border-left: none; }
+.fact b { display: block; font-family: var(--mono); font-size: 21px; font-weight: 500; letter-spacing: -.02em; }
+.fact span { font-size: 12.5px; color: var(--muted); }
+.project h3 { font-size: 21px; font-weight: 600; letter-spacing: -.015em; margin: 46px 0 12px; display: flex; align-items: center; gap: 10px; }
+.project h3 .ic { width: 20px; height: 20px; color: var(--accent); }
+.project p { max-width: 72ch; color: var(--muted); font-size: 16.5px; line-height: 1.65; }
+.project p + p { margin-top: 10px; }
+.project p b { color: var(--text); font-weight: 500; }
+
+.steps { margin-top: 18px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.step { display: grid; grid-template-columns: 42px 1fr; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line-soft); }
+.step-n { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 3px; }
+.step-b h4 { font-size: 16px; font-weight: 600; }
+.step-b p { margin-top: 3px; font-size: 14.5px; color: var(--muted); max-width: 70ch; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; min-width: 520px; }
+th { text-align: left; font-size: 12.5px; font-weight: 500; color: var(--faint); padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; }
+td { padding: 11px 16px; border-bottom: 1px solid var(--line-soft); font-size: 14.5px; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+td b { font-weight: 500; }
+td.n { font-family: var(--mono); font-size: 13px; text-align: right; white-space: nowrap; color: var(--text); }
+
+.codeblock { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); overflow: hidden; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.code-head span { display: inline-flex; align-items: center; gap: 7px; }
+.codeblock pre { margin: 0; padding: 18px 18px 20px; overflow-x: auto; font-family: var(--mono); font-size: 12.8px; line-height: 1.65; color: var(--text); tab-size: 4; }
+.codeblock code { font-family: inherit; }
+
+details.fold { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-top: 16px; }
+details.fold summary { cursor: pointer; padding: 14px 18px; display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 500; list-style: none; }
+details.fold summary::-webkit-details-marker { display: none; }
+details.fold summary::after { content: "+"; margin-left: auto; font-family: var(--mono); color: var(--faint); }
+details.fold[open] summary::after { content: "−"; }
+details.fold[open] summary { border-bottom: 1px solid var(--line); }
+details.fold .codeblock { margin: 0; border: 0; border-radius: 0; }
+.tag.py { background: var(--blue-soft); border-color: transparent; }
+.tag.ug { background: var(--purple-soft); border-color: transparent; }
+.tag.x { background: var(--green-soft); border-color: transparent; }
+.tag.pr { background: var(--slate-soft); border-color: transparent; }
+.tag.mock { background: var(--accent-soft); border-color: transparent; }
+.tag.rep, .tag.reserve { background: var(--surface-3); border-color: transparent; }
+
+/* regime */
+.rule-list { display: grid; gap: 12px; }
+.rule-list li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15px; color: var(--muted); }
+.rule-list .ic { width: 18px; height: 18px; color: var(--accent); margin-top: 3px; }
+.rule-list b { color: var(--text); font-weight: 500; }
+.rule-list li > span:only-child { grid-column: 1 / -1; }
+
+.footer { margin-top: 96px; border-top: 1px solid var(--line); padding-top: 26px; display: flex; justify-content: space-between; gap: 20px; font-size: 12.5px; color: var(--faint); }
+.footer .mono { font-size: 12px; }
+
+/* motion */
+@media (prefers-reduced-motion: no-preference) {
+    .hero > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .hero > *:nth-child(2) { animation-delay: .05s; }
+    .hero > *:nth-child(3) { animation-delay: .1s; }
+    .hero > *:nth-child(4) { animation-delay: .15s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+}
+
+/* responsive */
+@media (max-width: 1100px) { .nav { gap: 18px; } }
+@media (max-width: 820px) {
+    .page { padding: 0 18px 80px; }
+    .topbar { margin: 0; padding: 0; height: 60px; }
+    .nav { gap: 16px; font-size: 14px; justify-content: flex-start; }
+    .hero { padding: 62px 0 40px; }
+    .hero h1 { max-width: none; }
+    .hero-sub { font-size: 18px; }
+    .section { padding-top: 62px; }
+    .section-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .section-title { font-size: 25px; }
+    .day { min-height: 84px; padding: 8px; }
+    .day-title { font-size: 11.5px; -webkit-line-clamp: 2; }
+    .day-hours { font-size: 11px; top: 8px; right: 8px; }
+    .week-head { grid-template-columns: 64px 1fr; }
+    .week-hours { grid-column: 2; }
+    .day-row-items { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .fact:nth-child(3) { border-left: none; }
+    .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .tour { grid-template-columns: 70px 1fr 74px; }
+    .tour-target { display: none; }
+}
+@media (max-width: 560px) {
+    .days, .weekdays { gap: 4px; }
+    .day { min-height: 60px; border-radius: 9px; padding: 6px 5px; }
+    .day-num { font-size: 12px; }
+    .day-hours { font-size: 11px; top: 6px; right: 6px; }
+    .day-title { display: none; }
+    .day.is-exam .day-title { display: block; font-size: 11px; }
+    .day.is-start::after { display: none; }
+    .detail { padding: 18px; }
+    .detail-date { font-size: 25px; }
+    .day-row { grid-template-columns: 48px 1fr; }
+    .day-row-hours { grid-column: 2; text-align: left; }
+    .hero-facts { gap: 8px 18px; }
+    .hbar { grid-template-columns: 112px 1fr 34px; gap: 8px; font-size: 12px; }
+}
+
+/* print */
+@media print {
+    :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --line: #ccc; --line-soft: #ddd; --text: #111; --muted: #333; --faint: #555; --accent: #16386f; --accent-2: #2457a6; --accent-ink: #0e2a57; }
+    body { font-size: 11pt; }
+    .topbar, .icon-btn, .detail, .legend, .hours, .hero-facts { display: none !important; }
+    .page { max-width: none; padding: 0; }
+    .cal-layout { display: block; }
+    .section { padding-top: 24px; break-inside: auto; }
+    .week, .tour, .step, .facts, .table-wrap, .codeblock { break-inside: avoid; }
+    .month { break-inside: avoid; }
+    .day { min-height: 0; border: 1px solid #ccc; }
+    .rule-list a::after, .links-table a::after, .table-wrap td a::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; word-break: break-all; }
+    .nav { display: none; }
+}
+
+/* ---------- иконка темы дня ---------- */
+.day-topic { position: absolute; right: 10px; bottom: 9px; color: var(--faint); opacity: .9; transition: color .16s ease; }
+.day-topic .ic { width: 15px; height: 15px; stroke-width: 1.6; }
+.day-dots { padding-right: 21px; }
+.day:hover .day-topic { color: var(--accent); }
+.day.is-exam .day-topic { color: var(--on-accent); opacity: .78; }
+@media (max-width: 560px) { .day-topic { width: 13px; height: 13px; right: 6px; bottom: 6px; } }
+
+
+/* ---------- состояния дня ---------- */
+.day.is-today { box-shadow: inset 0 0 0 2px var(--accent); }
+.day.is-done.is-selected { box-shadow: 0 0 0 2px var(--accent); }
+.day.is-done, .day.is-done.is-reserve { background: #d6e9ff; border-color: #9cc5f5; --muted: #475a75; --faint: #475a75; }
+[data-theme="dark"] .day.is-done, [data-theme="dark"] .day.is-done.is-reserve { background: #173a60; border-color: #2f6296; --muted: #b4c8e2; --faint: #b4c8e2; }
+.day.is-done:hover, .day.is-done.is-selected, [data-theme="dark"] .day.is-done:hover, [data-theme="dark"] .day.is-done.is-selected { border-color: var(--accent); }
+.day.is-reserve { border-style: dashed; background: transparent; }
+.day.is-exam.is-done { color: var(--text); }
+.day.is-exam.is-done .day-num, .day.is-exam.is-done .day-hours { color: var(--muted); opacity: 1; }
+.day.is-exam.is-done .day-title { color: var(--text); }
+.done-btn { margin-top: 16px; appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 9px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.done-btn:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.done-btn[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
+.done-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.noscript { max-width: 640px; margin: 80px auto; padding: 0 24px; font-size: 18px; line-height: 1.5; }
+
+/* ---------- заголовок дня: тема + подпись Kids ---------- */
+.day-title { -webkit-line-clamp: 2; }
+.day-sub {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; font-size: 11.5px; line-height: 1.3; color: var(--muted);
+}
+.day.is-exam .day-sub { color: var(--on-accent); opacity: .8; }
+
+/* ---------- чипы часов ---------- */
+.detail-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; }
+.detail-tags .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 28px; padding: 0 11px; border-radius: 8px;
+    font-size: 12.5px; line-height: 1; white-space: nowrap; flex: 0 0 auto;
+}
+.detail-tags .tag::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    flex: 0 0 6px; background: var(--faint);
+}
+.detail-tags .tag .t-name { color: var(--text); font-weight: 500; }
+.detail-tags .tag .t-val { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.detail-tags .tag.py::before { background: var(--blue); }
+.detail-tags .tag.ug::before { background: var(--purple); }
+.detail-tags .tag.x::before { background: var(--green); }
+.detail-tags .tag.pr::before { background: var(--slate); }
+.detail-tags .tag.rep::before { background: var(--muted); }
+.detail-tags .tag.reserve::before { background: var(--line-strong); }
+.detail-tags .tag.mock::before { background: var(--accent); }
+
+.plat { font-size: .94em; white-space: nowrap; }
+.plat::after { content: " ↗"; font-size: .85em; color: var(--faint); }
+
+/* ---------- ссылки ---------- */
+.detail-items a, .day-row-items a, .detail-src a, .links-table a {
+    color: var(--accent-2);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.detail-items a:hover, .day-row-items a:hover, .detail-src a:hover, .links-table a:hover { text-decoration-color: currentColor; }
+.detail-src { margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.detail-src b { color: var(--text); font-weight: 500; }
+.task { font-family: var(--mono); font-size: .93em; }
+
+body{padding-bottom:env(safe-area-inset-bottom,0px)}.topbar{padding-top:env(safe-area-inset-top,0px);height:calc(68px + env(safe-area-inset-top,0px))}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.detail-src{margin-top:12px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.detail-items a,.day-row-items a,td a{text-decoration:underline;text-underline-offset:3px}
+
+/* ================= v2: компактные поля, крупнее календарь и панель дня ================= */
+@supports (zoom: 1) {
+    html { --z: 1.1; zoom: var(--z); }
+    @media (min-width: 1700px) { html { --z: 1.2; } }
+    @media (max-width: 1240px) { html { --z: 1; } }
+}
+.page { max-width: none; padding-left: 14px; padding-right: 14px; }
+.topbar { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+/* поля везде, кроме календаря, как в исходной версии: колонка 1220px по центру */
+main > *:not(#calendar), .footer { max-width: 1220px; margin-left: auto; margin-right: auto; padding-left: 14px; padding-right: 14px; }
+#calendar { max-width: none; }
+
+.cal-layout { grid-template-columns: minmax(0, 1fr) 392px; gap: 22px; }
+.months { gap: 36px; }
+.weekdays, .days { gap: 5px; }
+.weekdays span { padding-left: 2px; }
+
+/* ячейка дня: сетка вместо абсолютных позиций, ничего не наезжает */
+.day {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto 1fr;
+    align-content: start;
+    gap: 4px 6px;
+    min-height: 136px;
+    padding: 9px 9px 8px;
+}
+.day-num    { grid-column: 1; grid-row: 1; }
+.day-hours  { position: static; grid-column: 2; grid-row: 1; justify-self: end; line-height: 1; }
+.day-title  { grid-column: 1 / -1; grid-row: 2; font-size: 13px; overflow-wrap: anywhere; }
+.day-sub    { grid-column: 1 / -1; grid-row: 3; overflow-wrap: anywhere; }
+.day-dots   { grid-column: 1; grid-row: 4; align-self: end; margin-top: 0; padding-right: 0; }
+.day-topic  { position: static; grid-column: 2; grid-row: 4; align-self: end; justify-self: end; line-height: 0; }
+.day.is-start::after { position: static; grid-column: 1; grid-row: 4; align-self: end; justify-self: start; }
+
+.detail { top: calc(88px / var(--z, 1)); padding: 22px 22px 20px; }
+.detail-items li { font-size: 15px; }
+
+@media (max-width: 1100px) {
+    .cal-layout { grid-template-columns: 1fr; }
+    .detail { position: static; min-height: 0; max-height: none; top: auto; }
+}
+@media (max-width: 820px) {
+    .topbar { height: calc(60px + env(safe-area-inset-top, 0px)); gap: 12px; }
+    main > *:not(#calendar), .footer { padding-left: 4px; padding-right: 4px; }
+    .day { min-height: 96px; padding: 7px; }
+    .day-title { font-size: 11.5px; }
+    .day-sub { font-size: 11px; }
+}
+@media (max-width: 560px) {
+    .brand span { display: none; }
+    .day { min-height: 62px; padding: 5px; gap: 2px; }
+    .day-title, .day-sub, .day-topic { display: none; }
+    .day.is-exam .day-title { display: block; font-size: 11px; }
+}
+
+@media print { .day.is-done { -webkit-print-color-adjust: exact; print-color-adjust: exact; } html { zoom: 1 !important; } .detail { max-height: none; } }
+/* ---------- таймер в одну строку и бутылка с кораблём ---------- */
+.hero { padding-top: 30px; }
+.hero h1.cd-title { max-width: none; white-space: nowrap; text-wrap: nowrap; font-size: clamp(26px, 6.4vw, 82px); line-height: 1.1; }
+.cd-title .d { display: inline-block; width: var(--dw, .6em); text-align: center; }
+.ship-bottle { margin: 18px 0 0; width: 100%; }
+.ship-bottle svg { width: 100%; height: auto; overflow: visible; }
+.hero .hero-kicker { display: flex; margin: 16px 0 0; }
+.sb-sky { fill: #dff2fd; opacity: .75; }
+.sb-night { display: none; }
+[data-theme="dark"] .sb-sky { fill: #142a4d; opacity: .9; }
+[data-theme="dark"] .sb-day { display: none; }
+[data-theme="dark"] .sb-night { display: inline; }
+[data-theme="dark"] .sb-cloud { opacity: .18; }
+.ship-bottle [class^="sb-"] { transform-origin: 0 0; }
+.sb-wave { animation: sb-flow 4s linear infinite; }
+.sb-wave.sb-rev { animation-direction: reverse; }
+.sb-bob { animation: sb-bob 3.8s ease-in-out infinite; }
+.sb-flag { animation: sb-flag 1.4s ease-in-out infinite alternate; }
+.sb-sway { animation: sb-sway 5s ease-in-out infinite; }
+.sb-leaf { animation: sb-leaf 5s ease-in-out infinite; }
+.sb-float { animation: sb-float 4s ease-in-out infinite; }
+.sb-drift { animation: sb-drift 24s ease-in-out infinite; }
+.sb-swim { animation: sb-swim 15s linear infinite; }
+.sb-bubble { animation: sb-bubble 5s ease-in infinite; }
+.sb-ray { animation: sb-ray 6s ease-in-out infinite; }
+.sb-foam { animation: sb-foam 2.4s ease-in-out infinite; }
+.sb-twinkle { animation: sb-twinkle 2.4s ease-in-out infinite; }
+.sb-scuttle { animation: sb-scuttle 7s ease-in-out infinite; }
+.sb-furled, .sb-anchor, .arrived .sb-sails, .arrived .sb-stowed, .arrived #sbWake { display: none; }
+.arrived .sb-furled, .arrived .sb-anchor { display: inline; }
+.arrived .sb-bob { animation: sb-moored 4.5s ease-in-out infinite; }
+.arrived .sb-anchor { clip-path: url(#sbUnder); }
+.arrived .sb-drop { animation: sb-drop 2.2s cubic-bezier(.45,0,.8,1) both; }
+@keyframes sb-flow { to { transform: translateX(-80px); } }
+@keyframes sb-bob { 0%, 100% { transform: translateY(-2px) rotate(-1.8deg); } 50% { transform: translateY(2.5px) rotate(1.8deg); } }
+@keyframes sb-moored { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(1.5px); } }
+@keyframes sb-flag { to { transform: skewY(8deg) scaleX(.88); } }
+@keyframes sb-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes sb-leaf { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(3deg); } }
+@keyframes sb-float { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@keyframes sb-drift { 0%, 100% { transform: translateX(-14px); } 50% { transform: translateX(16px); } }
+@keyframes sb-swim { 0% { transform: translateX(-26px) scaleX(1); } 47% { transform: translateX(30px) scaleX(1); } 50% { transform: translateX(32px) scaleX(-1); } 97% { transform: translateX(-24px) scaleX(-1); } 100% { transform: translateX(-26px) scaleX(1); } }
+@keyframes sb-bubble { 0% { transform: translateY(8px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-42px); opacity: 0; } }
+@keyframes sb-ray { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes sb-foam { 0%, 100% { transform: translateX(-2px); opacity: .65; } 50% { transform: translateX(2px); opacity: 1; } }
+@keyframes sb-twinkle { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@keyframes sb-scuttle { 0%, 20%, 100% { transform: translateX(0); } 50%, 70% { transform: translateX(14px); } }
+@keyframes sb-drop { from { transform: translateY(-90px); } to { transform: none; } }
+@media print { .ship-bottle { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.4-7 9.5-4.1-2.1-7-5.1-7-9.5V6l7-3z"/><path d="M9.2 12.1l1.9 1.9 3.7-3.8"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M14 14h2M8 17.4h2M14 17.4h2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.5 8.5 0 1 0 20 14.2z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7.5" rx="2"/><path d="M7 16.5h10V21H7z"/><path d="M17 12h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l8.5 4.6L12 12.2 3.5 7.6 12 3z"/><path d="M3.5 12.2L12 16.8l8.5-4.6M3.5 16.6L12 21.2l8.5-4.6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5M13.2 5l-2.4 14"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16.5 6.5L19 9M14 9l2 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></symbol>
+    <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M10.4 6.8L6.4 16M13.6 6.8L17.6 16M7.2 18h9.6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.2 4L17 13H6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21 20H3l9-16.5z"/><path d="M12 9.5v4.5M12 17h.01"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10M12 14v2.5"/></symbol>
+</svg><noscript><p class="noscript">Страница строится скриптом: календарь, расписание и таблицы без JavaScript не отображаются. Включите JavaScript.</p></noscript>
+<div class="page"><header class="topbar">
+    <div class="brand">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <span>Регион ИБ</span>
+        <small>2027</small>
+    </div>
+    <nav class="nav" aria-label="Разделы"><a href="#calendar">Календарь</a><a href="#weeks">Расписание</a><a href="#tours">Туры</a><a href="#python">Python</a><a href="#project">Проект</a><a href="#services">Источники</a><a href="#materials">Ссылки</a></nav>
+    <div class="top-actions">
+        <button class="icon-btn" id="printBtn" type="button" aria-label="Печать плана" title="Печать">
+            <svg class="ic"><use href="#i-print"/></svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить тему" title="Светлая / тёмная тема">
+            <svg class="ic" id="themeIcon"><use href="#i-moon"/></svg>
+        </button>
+    </div>
+</header>
+<main>
+<section class="hero">
+<h1 class="cd-title" id="cdTitle"><span id="cdTime">00:00:00:00</span> до региона</h1>
+<figure class="ship-bottle" id="shipBottle"><svg viewBox="0 30 1450 300" role="img" aria-label="Кораблик в бутылке плывёт к острову"></svg></figure>
+<div class="hero-kicker"><svg class="ic"><use href="#i-cal"/></svg> 1 декабря 2026 — 24 января 2027 · регион 23–25 января</div>
+<p class="hero-sub">Основа — курс <b>Ugra</b>: параграф и сразу задачи (стега, крипто, форензика, веб, программирование, реверс; OSINT на регионе не будет, поэтому пропущен). В учебные дни: <b>Ugra → Python → практика</b>, а с 13 декабря понемногу ещё и <b>проект</b>. По воскресеньям и в дни туров Python нет, там практика и повтор. Практика — Codeby, Duckerz, picoGym и RCTF; лекции и задачи Kids 2.0 — дополнение.</p>
+<div class="hero-facts" id="heroFacts"></div>
+<p class="hero-note">Будни 2–4 часа, суббота 5, воскресенье 4 (нарешивание и повтор). 1 января — резервный день, 22 января — лёгкий день перед туром. Тур 23 января (практика), 24 января — повтор проекта, 25 января — проект письменно и теория. Параметры региона (300 минут, 5–6 задач, набор ПО, баллы) — предположения плана: сверьте с положением.</p>
+</section>
+<section class="section" id="calendar"><div class="section-head"><h2 class="section-title"><svg class="ic"><use href="#i-cal"/></svg> Календарь</h2><p class="section-note">Нажми на день: источники, задачи по именам, проверочный вопрос. Стрелки и Home / End работают.</p></div>
+<div class="cal-layout"><div><div class="months" id="months"></div>
+<div class="legend"><span><i class="dot ug"></i>Ugra</span><span><i class="dot py"></i>Python</span><span><i class="dot x"></i>Практика</span><span><i class="dot pr"></i>Проект</span><span><i class="dot mock"></i>Тур</span><span><i class="dot rep"></i>Повтор</span><span><i class="dot reserve"></i>Резерв</span></div>
+<div class="hours" id="hours"></div><p class="hours-note" id="hoursNote"></p></div><aside class="detail" id="detail"></aside><div class="sr" id="live" aria-live="polite"></div></div></section>
+<section class="section" id="weeks"><div class="section-head"><h2 class="section-title"><svg class="ic"><use href="#i-layers"/></svg> Расписание по неделям</h2><p class="section-note">То же, что в календаре, но списком: Ugra, Python, практика.</p></div><div id="weeksList"></div></section>
+<section class="section" id="tours"><div class="section-head"><h2 class="section-title"><svg class="ic"><use href="#i-target"/></svg> Туры и контрольные</h2><p class="section-note">Прошлогодних туров нет, поэтому тур собираем сами: только задачи, которых вы ещё не решали, из Duckerz, RCTF, picoGym и Codeby. До региона три тура: мини-тур 27.12 (3 часа) и два полных, 09.01 и 16.01 (по 5 часов). Всё остальное время — нарешивание.</p></div><div class="tours" id="toursList"></div><details class="fold"><summary>Как собрать тур и что где решать</summary><div style="padding:6px 22px 18px"><ul class="rule-list"><li><span><b>Категории:</b> только те, что указаны в строке тура, и только задачи, которых вы ещё не решали.</span></li><li><span><b>Где брать:</b> <a href="https://duckerz.ru/" target="_blank" rel="noopener">Duckerz</a> — основной банк (стега, крипто, форензика, веб); <a href="https://ctf.rodoro.su/challenges" target="_blank" rel="noopener">RCTF</a> — веб, крипто, реверс, форензика (стеги нет); <a href="https://codeby.games/" target="_blank" rel="noopener">Codeby</a> — Linux и веб; <a href="https://play.picoctf.org/practice" target="_blank" rel="noopener">picoGym</a> — на английском; Ugra — только задачи, которые по плану ещё не сданы. Звёздочки E* в туры не берём: они решаются в обычные дни.</span></li><li><span><b>Условия:</b> таймер, без подсказок и поиска в интернете: терминал, man и Python. Три прохода: лёгкие, средние, сложные; в каждом проходе не больше 25 минут на задачу.</span></li><li><span><b>После тура:</b> каждую нерешённую задачу довести до флага по подсказке и записать в журнал ошибок.</span></li><li><span><b>Воскресенье:</b> нарешивание новых задач по теме недели и Python-скрипты, 3 часа. Повтор — 1 час: перерешать 2 задачи из журнала.</span></li></ul></div></details></section>
+<section class="section" id="python"><div class="project"><div class="project-head"><div class="project-kicker" id="pyKicker"></div><h2 id="pyTitle"></h2><p class="project-lead">Python идёт после чтения Ugra и привязан к его §6. Каждый день с Python заканчивается рабочим файлом <b>py/dayNN.py</b>. Упражнения и проверку кода делаете с ИИ. Какие библиотеки будут на регионе, неизвестно: план исходит из requests, pwntools, pycryptodome, sympy и Pillow, а всё остальное — стандартная библиотека (struct, socket, wave, re). Проверьте список в положении.</p></div>
+<h3><svg class="ic"><use href="#i-layers"/></svg> Темы по дням</h3><div class="table-wrap"><table><thead><tr><th>День</th><th>Тема</th><th>Файл</th></tr></thead><tbody id="pyBody"></tbody></table></div>
+<h3><svg class="ic"><use href="#i-check"/></svg> Что должно быть к 22 января</h3><div class="codeblock"><div class="code-head"><span>Шаблоны: что должно получиться к 22 января</span></div><pre><code>def xor(data, key):
+    return bytes(b ^ key[i % len(key)] for i, b in enumerate(data))
+
+import requests
+URL = "http://example.local/"          # подставить адрес задачи
+s = requests.Session()
+r = s.get(URL, params={"id": 1}); print(r.status_code, r.text[:200])
+
+import socket
+HOST, PORT = "example.local", 1337      # подставить адрес и порт задачи
+c = socket.create_connection((HOST, PORT))
+def recv_until(c, mark=b"\n"):
+    buf = b""
+    while not buf.endswith(mark):
+        ch = c.recv(1)
+        if not ch: break                # соединение закрыто: не зависаем
+        buf += ch
+    return buf</code></pre></div></div></section>
+<section class="section" id="project"><div class="project"><div class="project-head"><div class="project-kicker" id="prKicker"></div><h2>Проектный тур: идея, реализация и теория</h2><p class="project-lead">На регионе проект <b>описывается письменно</b>: идея и то, как она реализуется. Рабочий прототип показывать не нужно, <b>защита проекта будет на заключительном этапе</b>. К этому добавляются <b>теоретические вопросы по ИБ</b>. Тема строго про ИБ. ПЗ — пояснительная записка (письменное описание проекта), ТЗ — техническое задание. Баллы и критерии уточните в положении своего региона.</p></div>
+<div class="facts"><div class="fact"><b>письменно</b><span>идея и как реализуется</span></div><div class="fact"><b>без ФИО</b><span>в ПЗ: ни школы, ни руководителя</span></div><div class="fact"><b>&gt;50%</b><span>заимствования = 0 баллов за ПЗ (проверьте в положении)</span></div><div class="fact"><b>теория</b><span>вопросы по ИБ на проектном туре</span></div></div>
+<h3><svg class="ic"><use href="#i-flag"/></svg> Шаги</h3><div class="steps" id="prSteps"></div>
+<details class="fold"><summary>Чек-лист: ничего не забыть</summary><div style="padding:6px 22px 18px"><ul class="rule-list"><li><span>Тема и ТЗ: что решает проект и чем лучше существующих решений</span></li><li><span>Архитектура: схема, стек, что делаете сами</span></li><li><span>Модули и алгоритм в псевдокоде</span></li><li><span>Входные данные, форматы, тестовые сценарии</span></li><li><span>Метрики качества (для детектора или сканера — ещё и ложные срабатывания), безопасность самого продукта</span></li><li><span>Введение, актуальность, обзор аналогов, заключение, литература</span></li><li><span>Анонимизация: ни ФИО, ни школы, ни руководителя</span></li><li><span>Заимствований меньше 50%, иначе 0 баллов за ПЗ</span></li><li><span>Описание в PDF; формат сдачи (флешка, почта, печать) уточнить у организаторов</span></li><li><span>Два проекта с нуля на время (15.01 и 24.01)</span></li><li><span>Теория ИБ вслух: крипто, сети, ОС, веб, реверс, форензика</span></li><li><span>Паспорт, сменная обувь, ручка, вода без этикетки, перекус</span></li></ul></div></details>
+<details class="fold"><summary>Типовые вопросы по проекту (пригодятся и на защите на финале)</summary><div style="padding:6px 22px 18px"><ul class="rule-list"><li><svg class="ic"><use href="#i-arrow"/></svg><span>Чем решение лучше существующих аналогов?</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>Какие уязвимости в вашей программе и как защищено хранение ключей?</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>Почему выбран именно этот алгоритм, какова сложность?</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>На каких данных тестировали и какие метрики получили?</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>Какую часть кода написали сами, какие библиотеки взяли?</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>Как решение поведёт себя при большой нагрузке?</span></li></ul></div></details>
+<details class="fold"><summary>Теория ИБ: что повторять</summary><div style="padding:6px 22px 18px"><ul class="rule-list"><li><svg class="ic"><use href="#i-arrow"/></svg><span>Основы: триада CIA, угроза и уязвимость, аутентификация и авторизация, модель угроз</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>Криптография: симметричное и асимметричное шифрование, хеши, подпись, XOR, RSA, режимы блочных шифров</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>Сети: TCP/UDP, DNS, HTTP/HTTPS, TLS, порты, межсетевой экран, VPN</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>ОС: права и SUID, процессы, журналы, привилегии, cron</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>Веб: SQLi, XSS, CSRF, IDOR, path traversal, куки и сессии, JWT</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>Форензика и реверс: образы памяти и дисков, сигнатуры, ELF, дизассемблер, динамический анализ</span></li><li><svg class="ic"><use href="#i-arrow"/></svg><span>Проверка: вопросы дней календаря и список ниже — прогоняйте вслух без конспекта</span></li></ul></div></details>
+<details class="fold"><summary>Вопросы для самопроверки по теории</summary><div style="padding:6px 22px 18px"><ul class="rule-list"><li><span><b>Основы:</b> Что такое триада CIA и приведите по примеру нарушения каждого свойства? · Чем угроза отличается от уязвимости и что такое модель угроз? · Чем аутентификация отличается от авторизации?</span></li><li><span><b>Криптография:</b> Чем симметричное шифрование отличается от асимметричного и где применяют каждое? · Зачем нужна хеш-функция и чем подпись отличается от шифрования? · Почему режим ECB не скрывает повторяющиеся блоки?</span></li><li><span><b>Сети:</b> Чем TCP отличается от UDP и что происходит при HTTPS-соединении (TLS)? · Что делает межсетевой экран и чем VPN отличается от прокси? · Как работает DNS и чем он опасен при подмене?</span></li><li><span><b>ОС:</b> Что такое SUID и почему он опасен? · Какие логи смотреть при подозрении на взлом Linux? · Что делает cron и как им злоупотребляют для повышения привилегий?</span></li><li><span><b>Веб:</b> Чем SQLi отличается от XSS и как защититься от каждой? · Что такое CSRF и чем он отличается от XSS? · Что внутри JWT и что случится, если не проверять подпись?</span></li><li><span><b>Форензика и реверс:</b> Как по сигнатуре понять тип файла и зачем нужен образ памяти? · Чем статический анализ отличается от динамического? · Что делает пара cmp + jne и как увидеть вызовы функций через strace и ltrace?</span></li></ul></div></details></div></section>
+<section class="section" id="services"><div class="section-head"><h2 class="section-title"><svg class="ic"><use href="#i-book"/></svg> Источники и протокол</h2><p class="section-note">Основа — курс Ugra. Codeby и OverTheWire Bandit — дополнение по Linux, вебу и реверсу; Duckerz, RCTF и picoGym — проверка на задачах; Kids 2.0 — запасной материал.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Источник</th><th>Роль</th><th>Что берём</th></tr></thead><tbody>
+<tr><td><b><a href="https://course.ugractf.ru/" target="_blank" rel="noopener">Ugra</a></b></td><td>Основа</td><td>Статьи и задачи A–E по стеге, крипто, форензике, вебу, программированию и реверсу. OSINT пропускаем: в темах региона его нет</td></tr>
+<tr><td><b><a href="https://codeby.games/" target="_blank" rel="noopener">Codeby Games</a></b></td><td>Дополнение</td><td>Веб, повышение привилегий Linux, реверс. Перед началом откройте 2–3 урока и проверьте, что материал доступен; если нет — OverTheWire Bandit и picoGym General Skills</td></tr>
+<tr><td><b><a href="https://duckerz.ru/" target="_blank" rel="noopener">Duckerz</a></b></td><td>Проверка</td><td>Основной банк задач: больше всего, туры и задачи на время</td></tr><tr><td><b><a href="https://ctf.rodoro.su/challenges" target="_blank" rel="noopener">RCTF</a></b></td><td>Проверка</td><td>Небольшой: около 43 задач (веб 16, крипто 7, реверс 6, форензика 5, pwn 5, OSINT 4), стеги нет. Брать выборочно по слабым темам</td></tr><tr><td><b><a href="https://play.picoctf.org/practice" target="_blank" rel="noopener">picoGym</a></b></td><td>Проверка</td><td>Чистый CTF на английском: 500+ задач по крипто, вебу, форензике, реверсу, pwn и general skills. Нужен бесплатный аккаунт</td></tr>
+<tr><td><b>Kids 2.0</b></td><td>Только доп.</td><td>Слайды лекций и отдельные задачи — как запасной материал</td></tr></tbody></table></div>
+<h3 style="margin:34px 0 8px;font-size:21px;font-weight:600">Протокол дня</h3>
+<ul class="rule-list"><li><svg class="ic"><use href="#i-book"/></svg><span><b>Ugra:</b> прочитали параграф и сразу решили задачу. Без задачи день по этому блоку не закрыт.</span></li><li><svg class="ic"><use href="#i-code"/></svg><span><b>Python:</b> просите у ИИ 10 упражнений, а не объяснение. Результат — рабочий файл.</span></li><li><svg class="ic"><use href="#i-clock"/></svg><span><b>Задача:</b> 25 минут, потом подсказка, потом разбор. На туре — не больше 25 минут на задачу в одном проходе.</span></li><li><svg class="ic"><use href="#i-check"/></svg><span><b>Против «вроде понял»:</b> решённую задачу перерешать с пустого файла на ближайшем повторе (слот «Повтор» или воскресенье), не позже чем через неделю; ошибки записывать в журнал.</span></li><li><svg class="ic"><use href="#i-code"/></svg><span><b>Воскресенье:</b> 3 часа нарешивания новых задач по теме недели, Python-скрипты под задачи, 1 час повтора из журнала.</span></li><li><svg class="ic"><use href="#i-alert"/></svg><span><b>Тур 23 января</b> (правила проверьте в положении): по предположению плана нельзя телефон, часы, личные флешки, справочники. Нужны паспорт, сменная обувь, ручка, вода без этикетки, перекус в прозрачной упаковке. Чистая флешка с PDF нужна только на 25 января и только если сдача на ней разрешена.</span></li></ul></section>
+<section class="section" id="materials"><div class="section-head"><h2 class="section-title"><svg class="ic"><use href="#i-file"/></svg> Ссылки по дням</h2><p class="section-note">Раздел Ugra, задачи Kids 2.0 и лекции по теме дня.</p></div>
+<div class="table-wrap"><table class="links-table" id="linksTable"><thead><tr><th>День</th><th>Тема</th><th>Ссылки</th></tr></thead><tbody id="linksBody"></tbody></table></div></section>
+</main>
+<footer class="footer"><span id="footerMain"></span><span class="mono">тур 23–25 января</span></footer>
+</div>
+<script>
+function fmtH(h){const m=Math.round(h*60);return m<60?m+" мин":(m%60===0?(m/60):String(m/60).replace(".",","))+" ч"}
+const DAYS = [{"d": "2026-12-01", "w": 1, "t": "Предисловие + Терминал (man, cd, chmod) · Python: Типы, переменные, input/print, def", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">Предисловие</a> + Терминал (man, cd, chmod)"]], ["py", "Python · 30 минут", ["Типы, переменные, input/print, def", "Файл: py/day01.py"]], ["x", "Практика · 30 минут", ["Linux: ls -la, find, grep -r"]]], "q": ["Что делает chmod +x и зачем ./ перед именем?"], "us": ["https://course.ugractf.ru/", "оглавление (предисловие)"], "lec": [], "ks": []}, {"d": "2026-12-02", "w": 1, "t": "§6.2–6.3: массивы, строки, bytes · Python: bytes ↔ str, срезы, ord/chr", "b": [["ug", "Ugra · 45 минут", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">§6.2</a>–6.3: массивы, строки, bytes"]], ["py", "Python · 30 минут", ["bytes ↔ str, срезы, ord/chr", "Файл: py/day02.py"]], ["x", "Практика · 45 минут", ["Linux: sudo -l, SUID, cron, find / -perm -4000; потренироваться на <a href=\"https://overthewire.org/wargames/bandit/\" target=\"_blank\" rel=\"noopener\">OverTheWire Bandit</a> (уровни 0–5)"]]], "q": ["Чем bytes отличается от str?"], "us": ["https://course.ugractf.ru/", "оглавление (§6, программирование)"], "lec": [], "ks": []}, {"d": "2026-12-03", "w": 1, "t": "§6.3: циклы, if, файлы · Python: Файлы rb/wb, цикл по байтам", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">§6.3</a>: циклы, if, файлы"]], ["py", "Python · 1 час", ["Файлы rb/wb, цикл по байтам", "Файл: py/day03.py"]], ["x", "Практика · 1 час", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">Ugra 6A</a> + url_encode своими руками"]]], "q": ["Что вернёт data[2:5] для bytes?"], "us": ["https://course.ugractf.ru/", "оглавление (§6, программирование)"], "lec": [], "ks": []}, {"d": "2026-12-04", "w": 1, "t": "§3.2–3.3: шифры, base64, hex, urlencode · Python: base64/hex без библиотек", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/crypto/\" target=\"_blank\" rel=\"noopener\">§3.2</a>–3.3: шифры, base64, hex, urlencode"]], ["py", "Python · 1 час", ["base64/hex без библиотек", "Файл: py/day04.py"]], ["x", "Практика · 2 часа", ["<a href=\"https://course.ugractf.ru/crypto/\" target=\"_blank\" rel=\"noopener\">Ugra 3A</a> «Не Цезарь»", "Если останется время (Kids 2.0): crybasic_two, crybasic_cp"]]], "q": ["Чем кодирование отличается от шифрования?"], "us": ["https://course.ugractf.ru/crypto/", "Криптография"], "lec": ["cry-enc"], "ks": ["crybasic_two", "crybasic_cp"]}, {"d": "2026-12-05", "w": 1, "t": "§3.4: XOR и поточные шифры · Python: XOR: повторяющийся ключ, перебор байта", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/crypto/\" target=\"_blank\" rel=\"noopener\">§3.4</a>: XOR и поточные шифры"]], ["py", "Python · 1 час", ["XOR: повторяющийся ключ, перебор байта", "Файл: py/day05.py"]], ["x", "Практика · 3 часа", ["<a href=\"https://course.ugractf.ru/crypto/\" target=\"_blank\" rel=\"noopener\">Ugra 3D</a> «Одна беда»", "Если останется время (Kids 2.0): crybasic_warmup, crybasic_m32yoshka"]]], "q": ["Почему A ⊕ B ⊕ B = A?"], "us": ["https://course.ugractf.ru/crypto/", "Криптография"], "lec": ["cry-sym"], "ks": ["crybasic_warmup", "crybasic_m32yoshka"]}, {"d": "2026-12-06", "w": 1, "t": "Практика: крипто", "b": [["x", "Практика · 3 часа", ["Ugra: 3A и 3D, если ещё не сданы. <a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>: 2 задачи Crypto (base64, XOR, Цезарь). <a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>: 2 задачи Crypto (всего их 7). <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a>: 2 задачи Cryptography. Python: 3 из них решить только скриптом (XOR, base64, перебор)."]], ["rep", "Повтор · 1 час", ["Завести журнал ошибок: задача, причина, как опознать. Перерешать с пустого файла 2 задачи недели."]]], "q": [], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2026-12-07", "w": 2, "t": "Ugra 3B «Золотая таска», 3C «Барабан» · Python: Шаблон частотного анализа", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/crypto/\" target=\"_blank\" rel=\"noopener\">Ugra 3B</a> «Золотая таска», <a href=\"https://course.ugractf.ru/crypto/\" target=\"_blank\" rel=\"noopener\">3C</a> «Барабан»"]], ["py", "Python · 1 час", ["Шаблон частотного анализа", "Файл: py/day06.py"]], ["x", "Практика · 1 час", ["Своя функция xor_bytes + тест", "Если останется время (Kids 2.0): crybasic_unknown, crybasic_basicworkout"]]], "q": ["Как по тексту оценить длину XOR-ключа?"], "us": ["https://course.ugractf.ru/crypto/", "Криптография"], "lec": [], "ks": ["crybasic_unknown", "crybasic_basicworkout"]}, {"d": "2026-12-08", "w": 2, "t": "§1.3–1.4: текст, сигнатуры, binwalk · Python: struct: заголовок PNG", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/stegano/text.html\" target=\"_blank\" rel=\"noopener\">§1.3</a>–1.4: текст, сигнатуры, binwalk, exiftool"]], ["py", "Python · 30 минут", ["struct: заголовок PNG", "Файл: py/day07.py"]], ["x", "Практика · 30 минут", ["<a href=\"https://course.ugractf.ru/stegano/\" target=\"_blank\" rel=\"noopener\">Ugra 1A</a> «Во все поля»", "Если останется время (Kids 2.0): fordata_raw, fordata_ru"]]], "q": ["По какому признаку binwalk находит склейку?"], "us": ["https://course.ugractf.ru/stegano/text.html", "Стеганография"], "lec": ["for-stego", "for-fmt"], "ks": ["fordata_raw", "fordata_ru"]}, {"d": "2026-12-09", "w": 2, "t": "§1.5–1.6: OOXML, метаданные, LSB · Python: Pillow: getpixel, извлечение LSB", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/stegano/inside.html\" target=\"_blank\" rel=\"noopener\">§1.5</a>–1.6: OOXML, метаданные, LSB"]], ["py", "Python · 30 минут", ["Pillow: getpixel, извлечение LSB", "Файл: py/day08.py"]], ["x", "Практика · 30 минут", ["<a href=\"https://course.ugractf.ru/stegano/\" target=\"_blank\" rel=\"noopener\">Ugra 1B</a> (25 минут)", "Если останется время (Kids 2.0): fordata_memdump, fordata_compworkout"]]], "q": ["Как LSB прячет бит в пикселе?"], "us": ["https://course.ugractf.ru/stegano/inside.html", "Стеганография"], "lec": ["for-stego"], "ks": ["fordata_memdump", "fordata_compworkout"]}, {"d": "2026-12-10", "w": 2, "t": "§1.7: звук и спектр (слабое место) + Spectrogram test · Python: wave: чтение WAV", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/stegano/audio.html\" target=\"_blank\" rel=\"noopener\">§1.7</a>: звук и спектр (слабое место) + Spectrogram test"]], ["py", "Python · 1 час", ["wave: чтение WAV", "Файл: py/day09.py"]], ["x", "Практика · 1 час", ["<a href=\"https://course.ugractf.ru/stegano/\" target=\"_blank\" rel=\"noopener\">Ugra 1C</a> «Скрытый текст» и <a href=\"https://course.ugractf.ru/stegano/\" target=\"_blank\" rel=\"noopener\">1D</a> (по 25 минут)", "Если останется время (Kids 2.0): fordata_endianmess, fordata_bmp"]]], "q": ["Как в Audacity открыть спектрограмму?"], "us": ["https://course.ugractf.ru/stegano/audio.html", "Стеганография"], "lec": [], "ks": ["fordata_endianmess", "fordata_bmp"]}, {"d": "2026-12-11", "w": 2, "t": "Ugra 1E* «Разрез» — задача со звёздочкой, на неё целый час · Python: LSB из WAV", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/stegano/\" target=\"_blank\" rel=\"noopener\">Ugra 1E*</a> «Разрез» — задача со звёздочкой"]], ["py", "Python · 1 час", ["LSB из WAV", "Файл: py/day10.py"]], ["x", "Практика · 2 часа", ["Audacity: спектрограмма, 1 упражнение; steghide и zsteg: по одному запуску на тестовой картинке", "Если останется время (Kids 2.0): fordata_duckyou, fordata_classic"]]], "q": ["Чем WAV отличается от MP3 для стеги?"], "us": ["https://course.ugractf.ru/stegano/", "Стеганография"], "lec": [], "ks": ["fordata_duckyou", "fordata_classic"]}, {"d": "2026-12-12", "w": 2, "t": "§3.5: RSA, mod, обратный элемент · Python: pow(a,-1,m), pow(m,e,n)", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/crypto/\" target=\"_blank\" rel=\"noopener\">§3.5</a>: RSA, mod, обратный элемент"]], ["py", "Python · 1 час", ["pow(a,-1,m), pow(m,e,n)", "Файл: py/day11.py"]], ["x", "Практика · 3 часа", ["RSA руками: пример p=13, q=23", "Если останется время (Kids 2.0): crybasic_inventor, crybasic_radix64"]]], "q": ["Как найти d, если известны e и φ?"], "us": ["https://course.ugractf.ru/crypto/", "Криптография"], "lec": ["cry-asym"], "ks": ["crybasic_inventor", "crybasic_radix64"]}, {"d": "2026-12-13", "w": 2, "t": "Практика: стега и RSA", "b": [["x", "Практика · 3 часа", ["Ugra: <a href=\"https://course.ugractf.ru/stegano/\" target=\"_blank\" rel=\"noopener\">1A–1D</a>, 1E* и 3B–3C, если ещё не сданы. <a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>: 3 задачи Stego и Forensics (в <a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a> стеги нет). <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a>: 2 задачи Forensics. Python: скрипт извлечения LSB, запустить на 3 картинках."]], ["pr", "Проект · 30 минут", ["Тема проекта: 3 идеи, по каждой — что решает и для кого; выбрать одну"]], ["rep", "Повтор · 1 час", ["Повтор: перерешать 2 задачи из журнала с пустого файла."]]], "q": ["Как понять, что в картинке текст спрятан в младших битах?"], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2026-12-14", "w": 3, "t": "Ugra 3E* «Ягнятник» · Python: sympy.factorint, малые модули", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/crypto/\" target=\"_blank\" rel=\"noopener\">Ugra 3E*</a> «Ягнятник»"]], ["py", "Python · 1 час", ["sympy.factorint, малые модули", "Файл: py/day12.py"]], ["x", "Практика · 1 час", ["Повтор крипто A–E на таймер", "Дополнительно: <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a> Cryptography, 1 easy", "Если останется время (Kids 2.0): crybasic_gaishniki, crybasic_RN"]]], "q": ["Почему RSA на 128 битах ломается за секунды?"], "us": ["https://course.ugractf.ru/crypto/", "Криптография"], "lec": [], "ks": ["crybasic_gaishniki", "crybasic_RN"]}, {"d": "2026-12-15", "w": 3, "t": "§2.1–2.3: RAM, файловые системы · Python: Поиск байтов: find, re", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/forensics/\" target=\"_blank\" rel=\"noopener\">§2.1</a>–2.3: RAM, файловые системы"]], ["py", "Python · 30 минут", ["Поиск байтов: find, re", "Файл: py/day13.py"]], ["x", "Практика · 30 минут", ["PhotoRec на образе", "Если останется время (Kids 2.0): forram_console, forram_picture"]]], "q": ["Как PhotoRec находит файл без имени?"], "us": ["https://course.ugractf.ru/forensics/", "Форензика"], "lec": ["for-drv"], "ks": ["forram_console", "forram_picture"]}, {"d": "2026-12-16", "w": 3, "t": "Ugra 2A «Лучшие снимки» · Python: re по bytes", "b": [["ug", "Ugra · 45 минут", ["<a href=\"https://course.ugractf.ru/forensics/\" target=\"_blank\" rel=\"noopener\">Ugra 2A</a> «Лучшие снимки»"]], ["py", "Python · 30 минут", ["re по bytes", "Файл: py/day14.py"]], ["x", "Практика · 45 минут", ["<a href=\"https://course.ugractf.ru/forensics/\" target=\"_blank\" rel=\"noopener\">Ugra 2B</a> «Лес густой»", "Если останется время (Kids 2.0): forram_networker, forram_rarer"]]], "q": ["Где файловая система хранит имя файла?"], "us": ["https://course.ugractf.ru/forensics/", "Форензика"], "lec": [], "ks": ["forram_networker", "forram_rarer"]}, {"d": "2026-12-17", "w": 3, "t": "§2.4: пакеты, TCP/UDP, HTTP · Python: gzip, разбор логов, Counter", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/forensics/network.html\" target=\"_blank\" rel=\"noopener\">§2.4</a>: пакеты, TCP/UDP, HTTP"]], ["py", "Python · 1 час", ["gzip, разбор логов, Counter", "Файл: py/day15.py"]], ["x", "Практика · 1 час", ["<a href=\"https://course.ugractf.ru/forensics/\" target=\"_blank\" rel=\"noopener\">Ugra 2B</a>, добить", "Если останется время (Kids 2.0): forram_win7screen, forram_win7paste"]]], "q": ["Чем TCP отличается от UDP?"], "us": ["https://course.ugractf.ru/forensics/network.html", "Форензика"], "lec": [], "ks": ["forram_win7screen", "forram_win7paste"]}, {"d": "2026-12-18", "w": 3, "t": "Wireshark: фильтры, Follow stream, Export Objects · Python: socket: клиент как nc", "b": [["ug", "Ugra · 1 час", ["Wireshark: фильтры, Follow stream, Export Objects"]], ["py", "Python · 1 час", ["socket: клиент как nc", "Файл: py/day16.py"]], ["x", "Практика · 2 часа", ["<a href=\"https://course.ugractf.ru/forensics/\" target=\"_blank\" rel=\"noopener\">Ugra 2C</a> «Загрузка»", "Если останется время (Kids 2.0): forram_win7con, forram_win7pw"]]], "q": ["Как в Wireshark собрать файл из пакетов?"], "us": ["https://course.ugractf.ru/", "оглавление курса"], "lec": [], "ks": ["forram_win7con", "forram_win7pw"]}, {"d": "2026-12-19", "w": 3, "t": "Ugra 2D «Сетевая атака» · Python: pcap на struct и IOC из логов", "b": [["ug", "Ugra · 1,5 часа", ["<a href=\"https://course.ugractf.ru/forensics/\" target=\"_blank\" rel=\"noopener\">Ugra 2D</a> «Сетевая атака»"]], ["py", "Python · 1 час", ["Разбор pcap на struct (заголовки пакетов) и IOC из логов: IP, UA, пути", "Файл: py/day17.py"]], ["x", "Практика · 2,5 часа", ["<a href=\"https://course.ugractf.ru/forensics/\" target=\"_blank\" rel=\"noopener\">Ugra 2D</a>, добить", "Если останется время (Kids 2.0): forram_win7paint, forram_win7board"]]], "q": ["Какой фильтр оставит только HTTP?"], "us": ["https://course.ugractf.ru/forensics/", "Форензика"], "lec": [], "ks": ["forram_win7paint", "forram_win7board"]}, {"d": "2026-12-20", "w": 3, "t": "Практика: форензика", "b": [["x", "Практика · 3 часа", ["Ugra: <a href=\"https://course.ugractf.ru/forensics/\" target=\"_blank\" rel=\"noopener\">2A–2D</a>, если ещё не сданы. <a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>: 2 задачи Forensics. <a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>: 2 задачи Forensics (их 5). <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a>: 2 задачи Forensics. Python: парсер лога и pcap (из 19.12) под 2 задачи. Архив с паролем: zip2john + john, один запуск."]], ["rep", "Повтор · 1 час", ["Повтор: перерешать 2 задачи из журнала с пустого файла."]]], "q": ["Чем pcap отличается от лога веб-сервера?"], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2026-12-21", "w": 4, "t": "Ugra 2E* «Энтерпрайз I» · Python: поиск по дампу: mmap, re", "b": [["ug", "Ugra · 1 час 45 минут", ["<a href=\"https://course.ugractf.ru/forensics/\" target=\"_blank\" rel=\"noopener\">Ugra 2E*</a> «Энтерпрайз I» — со звёздочкой"]], ["py", "Python · 30 минут", ["Поиск по дампу: mmap, re по bytes", "Файл: py/day18.py"]], ["x", "Практика · 30 минут", ["Дамп памяти: strings → grep -a; volatility3, если установлен"]]], "q": ["Почему grep -a, а не просто grep?"], "us": ["https://course.ugractf.ru/forensics/", "Форензика"], "lec": ["for-ram"], "ks": []}, {"d": "2026-12-22", "w": 4, "t": "§5.3: браузер, curl, DevTools · Python: requests: GET/POST, headers, cookies", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/web/\" target=\"_blank\" rel=\"noopener\">§5.3</a>: браузер, curl, DevTools"]], ["py", "Python · 30 минут", ["requests: GET/POST, headers, cookies", "Файл: py/day19.py"]], ["x", "Практика · 30 минут", ["<a href=\"https://course.ugractf.ru/web/\" target=\"_blank\" rel=\"noopener\">Ugra 5A</a> «Безопасный банк»", "Если останется время (Kids 2.0): WEB_level1, WEB_level2"]]], "q": ["Чем GET отличается от POST?"], "us": ["https://course.ugractf.ru/web/", "Веб"], "lec": ["web-basic"], "ks": ["WEB_level1", "WEB_level2"]}, {"d": "2026-12-23", "w": 4, "t": "§5.4: JavaScript, куки · Python: requests.Session, циклы запросов", "b": [["ug", "Ugra · 45 минут", ["<a href=\"https://course.ugractf.ru/web/scripts.html\" target=\"_blank\" rel=\"noopener\">§5.4</a>: JavaScript, куки"]], ["py", "Python · 30 минут", ["requests.Session, циклы запросов", "Файл: py/day20.py"]], ["x", "Практика · 45 минут", ["<a href=\"https://course.ugractf.ru/web/\" target=\"_blank\" rel=\"noopener\">Ugra 5B</a> «Точечный удар»", "Если останется время (Kids 2.0): WEB_level3, WEB_level4"]]], "q": ["Зачем нужна requests.Session?"], "us": ["https://course.ugractf.ru/web/scripts.html", "Веб"], "lec": [], "ks": ["WEB_level3", "WEB_level4"]}, {"d": "2026-12-24", "w": 4, "t": "§5.5: path traversal, JSON · Python: Ugra §6.4: TCP-сервисы", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/web/\" target=\"_blank\" rel=\"noopener\">§5.5</a>: path traversal, JSON"]], ["py", "Python · 1 час", ["Ugra §6.4: TCP-сервисы", "Файл: py/day21.py"]], ["x", "Практика · 1 час", ["<a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a>: веб, SQLi", "Если останется время (Kids 2.0): WEB_level5, WEB_level6"]]], "q": ["Что делает ../ в пути и как это остановить?"], "us": ["https://course.ugractf.ru/web/", "Веб"], "lec": ["web-inj"], "ks": ["WEB_level5", "WEB_level6"]}, {"d": "2026-12-25", "w": 4, "t": "§5.5: SQLi — кавычка, --, UNION, LIMIT · Python: requests: автоперебор параметра", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/web/\" target=\"_blank\" rel=\"noopener\">§5.5</a>: SQLi — кавычка, --, UNION, LIMIT"]], ["py", "Python · 1 час", ["requests: автоперебор параметра", "Файл: py/day22.py"]], ["x", "Практика · 2 часа", ["<a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a>: SQLi", "Если останется время (Kids 2.0): WEB_level7, WEB_level8"]]], "q": ["Чем закрывается кавычка в SQL-инъекции?"], "us": ["https://course.ugractf.ru/web/", "Веб"], "lec": ["web-sqli"], "ks": ["WEB_level7", "WEB_level8"]}, {"d": "2026-12-26", "w": 4, "t": "Ugra 5C «Гологизмы» · Python: Слепой SQLi скриптом", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/web/\" target=\"_blank\" rel=\"noopener\">Ugra 5C</a> «Гологизмы»"]], ["py", "Python · 1 час", ["Слепой SQLi скриптом", "Файл: py/day23.py"]], ["x", "Практика · 3 часа", ["<a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a>: XSS, IDOR", "<a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a> Web Exploitation: 1 easy", "Если останется время (Kids 2.0): WEB_level9, WEB_level10"]]], "q": ["Как отличить слепую SQL-инъекцию?"], "us": ["https://course.ugractf.ru/web/", "Веб"], "lec": ["web-client"], "ks": ["WEB_level9", "WEB_level10"]}, {"d": "2026-12-27", "w": 4, "t": "Тур 180 минут", "b": [["mock", "Тур · 3 часа", ["Сборный тур, 5 задач, которых ещё не решали: Crypto (<a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>), Stego и Forensics (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>), Web (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a> или <a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>) и ещё одна на выбор из этих категорий (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a> или <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a>). Звёздочки Ugra в тур не берём: они решаются по плану. Три прохода, не больше 25 минут на задачу в одном проходе."]], ["rep", "Повтор · 1 час", ["Разбор тура: каждую нерешённую задачу довести до флага по подсказке, ошибки в журнал."]]], "q": [], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2026-12-28", "w": 5, "t": "Ugra 5D «Платные уроки» · Python: JWT и токены вручную", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/web/\" target=\"_blank\" rel=\"noopener\">Ugra 5D</a> «Платные уроки»"]], ["py", "Python · 1 час", ["JWT и токены вручную", "Файл: py/day24.py"]], ["x", "Практика · 1 час", ["<a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a>: JWT, аутентификация", "Если останется время (Kids 2.0): websql_logineasy, WEB_level11"]]], "q": ["Что внутри JWT и почему его можно прочитать?"], "us": ["https://course.ugractf.ru/web/", "Веб"], "lec": ["web-burp"], "ks": ["websql_logineasy", "WEB_level11"]}, {"d": "2026-12-29", "w": 5, "t": "Ugra 5E* «Энтерпрайз II» · Python: Потоковое чтение больших файлов", "b": [["ug", "Ugra · 1,5 часа", ["<a href=\"https://course.ugractf.ru/web/\" target=\"_blank\" rel=\"noopener\">Ugra 5E*</a> «Энтерпрайз II» — со звёздочкой"]], ["py", "Python · 30 минут", ["Потоковое чтение больших файлов", "Файл: py/day25.py"]]], "q": ["Как читать файл больше оперативной памяти?"], "us": ["https://course.ugractf.ru/web/", "Веб"], "lec": ["web-server", "web-server2"], "ks": []}, {"d": "2026-12-30", "w": 5, "t": "Повтор §5 · Python: Шаблон веб-солвера", "b": [["ug", "Ugra · 45 минут", ["Повтор §5"]], ["py", "Python · 30 минут", ["Шаблон веб-солвера", "Файл: py/day26.py"]], ["x", "Практика · 45 минут", ["<a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a>: LFI + <a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>: 1 веб-задача", "Если останется время (Kids 2.0): websql_yuno, websql_lina, WEB_level12, websql_kurome"]]], "q": ["Из каких шагов состоит ваш шаблон веб-солвера?"], "us": ["https://course.ugractf.ru/", "оглавление курса"], "lec": [], "ks": ["websql_yuno", "websql_lina", "WEB_level12", "websql_kurome"]}, {"d": "2026-12-31", "w": 5, "t": "Ugra 6B «Редирект» · Python: Повтор шаблонов: requests, socket", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">Ugra 6B</a> «Редирект»"]], ["py", "Python · 1 час", ["Повтор шаблонов: requests, socket", "Файл: py/day27.py"]], ["x", "Практика · 1 час", ["Linux: права, sudo -l, SUID, cron, переменные среды; 2 задачи на <a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a> или <a href=\"https://overthewire.org/wargames/bandit/\" target=\"_blank\" rel=\"noopener\">OverTheWire Bandit</a>"]]], "q": ["Куда смотреть при ответе 301?"], "us": ["https://course.ugractf.ru/", "оглавление (§6, программирование)"], "lec": [], "ks": []}, {"d": "2027-01-01", "w": 5, "t": "Резерв: догнать пропущенное или отдохнуть", "b": [["rsv", "Резерв · свободный день", ["Догнать несданные задачи Ugra и журнал ошибок. Если всё сдано — отдых без экранов."]]], "q": [], "us": ["https://course.ugractf.ru/", "оглавление (§6, программирование)"], "lec": [], "ks": []}, {"d": "2027-01-02", "w": 5, "t": "Ugra 6D «Netcalc» · Python: socket и pwntools, клиент с арифметикой", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">Ugra 6D</a> «Netcalc»"]], ["py", "Python · 1 час", ["socket-клиент с арифметикой; тот же клиент на pwntools (remote, recvuntil)", "Файл: py/day28.py"]], ["x", "Практика · 3 часа", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">Ugra 6E*</a> «Маршрут построен»"]]], "q": ["Чем recvuntil отличается от recv?"], "us": ["https://course.ugractf.ru/", "оглавление (§6, программирование)"], "lec": [], "ks": []}, {"d": "2027-01-03", "w": 5, "t": "Практика: веб", "b": [["x", "Практика · 3 часа", ["Ugra: <a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">6C «Паззл»</a> (перенесена с 1 января), затем <a href=\"https://course.ugractf.ru/web/\" target=\"_blank\" rel=\"noopener\">5A–5D</a>, 6B, 6D — если ещё не сданы. <a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>: 3 задачи Web (их там 16). <a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>: 2 задачи Web. <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a>: 2 задачи Web Exploitation. Python: requests-скрипт под 2 задачи.", "Linux: 2 задачи на повышение привилегий (SUID, sudo, cron) на <a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a> или <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a>, по 25 минут"]], ["rep", "Повтор · 1 час", ["Повтор: перерешать 2 задачи из журнала с пустого файла."]]], "q": ["Чем reflected XSS отличается от stored?"], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2027-01-04", "w": 6, "t": "§7.1–7.2: strings, правка байтов · Python: Правка байтов бинарника из Python", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">§7.1</a>–7.2: strings, правка байтов"]], ["py", "Python · 1 час", ["Правка байтов бинарника из Python", "Файл: py/day29.py"]], ["x", "Практика · 1 час", ["Ugra 7A (название сверьте с оглавлением курса); <a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a>: реверс, strings/ltrace", "<a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a> Reverse Engineering: 1 easy", "Если останется время (Kids 2.0): RE1_mc1, RE1_mc2"]]], "q": ["Что покажет strings на бинарнике?"], "us": ["https://course.ugractf.ru/", "оглавление (§7, реверс)"], "lec": ["rev-intro"], "ks": ["RE1_mc1", "RE1_mc2"]}, {"d": "2027-01-05", "w": 6, "t": "§7.3: strace, ltrace, ldd · Python: subprocess: перебор ввода", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">§7.3</a>: strace, ltrace, ldd", "Если останется время (Kids 2.0): RE1_mc3, RE1_mc4"]], ["py", "Python · 30 минут", ["subprocess: перебор ввода", "Файл: py/day30.py"]], ["pr", "Проект · 30 минут", ["Техническое задание (ТЗ) в 5 строках по выбранной теме: что решает и чем лучше существующих решений"]]], "q": ["Что видно в strace, а что в ltrace?"], "us": ["https://course.ugractf.ru/", "оглавление (§7, реверс)"], "lec": ["rev-dyn"], "ks": []}, {"d": "2027-01-06", "w": 6, "t": "§7.4: ELF, секции, .pyc · Python: marshal, dis для .pyc", "b": [["ug", "Ugra · 45 минут", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">§7.4</a>: ELF, секции, .pyc", "Если останется время (Kids 2.0): RE1_mc5, RE1_crackme1"]], ["py", "Python · 30 минут", ["marshal, dis для .pyc", "Файл: py/day31.py"]], ["pr", "Проект · 45 минут", ["Архитектура: схема, стек, что делаете сами"]]], "q": ["Чем ELF отличается от PE?"], "us": ["https://course.ugractf.ru/", "оглавление (§7, реверс)"], "lec": ["rev-intro"], "ks": []}, {"d": "2027-01-07", "w": 6, "t": "§7.5*: ассемблер, регистры, objdump · Python: ELF-заголовок и секции на struct", "b": [["ug", "Ugra · 1,5 часа", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">§7.5*</a>: ассемблер, регистры, mov/cmp/jmp; objdump -d на простом бинарнике"]], ["py", "Python · 45 минут", ["Разбор ELF-заголовка и секций на struct", "Файл: py/day32.py"]], ["pr", "Проект · 45 минут", ["Описание реализации: модули и как они работают, алгоритм в псевдокоде"]]], "q": ["Что делает пара cmp + jne?"], "us": ["https://course.ugractf.ru/", "оглавление (§7, реверс)"], "lec": ["rev-asm"], "ks": []}, {"d": "2027-01-08", "w": 6, "t": "§7.5*: стек, вызовы, Ghidra · Python: строки и константы из бинарника", "b": [["ug", "Ugra · 1,5 часа", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">§7.5*</a>: стек, вызовы, Ghidra"]], ["py", "Python · 45 минут", ["Скрипт, который достаёт строки и константы из бинарника (re по bytes + struct)", "Файл: py/day33.py"]], ["x", "Практика · 45 минут", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">Ugra 7C</a> «Знаток»"]], ["pr", "Проект · 1 час", ["Описание реализации: входные данные, форматы, тестовые сценарии"]]], "q": ["Как аргумент функции лежит на стеке?"], "us": ["https://course.ugractf.ru/", "оглавление (§7, реверс)"], "lec": ["rev-asm"], "ks": []}, {"d": "2027-01-09", "w": 6, "t": "Полный тур 300 минут", "b": [["mock", "Тур · 5 часов", ["Сборный тур, 6 задач, которых ещё не решали: 2 Web (<a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>), Crypto (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>), Forensics (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>), Stego (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>), Linux (<a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a>). Без подсказок и поиска в интернете: терминал, man и Python. Правило 25 минут, три прохода."]]], "q": [], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2027-01-10", "w": 6, "t": "Разбор тура и слабая тема", "b": [["x", "Практика · 2 часа", ["Слабая тема № 1: 5 задач на <a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>, <a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>, <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a> и <a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a> по этой теме + один Python-скрипт."]], ["pr", "Проект · 1 час", ["План проверки: метрики и ложные срабатывания; безопасность самого продукта (текстом)"]], ["rep", "Повтор · 1 час", ["Разбор тура 9 января: нерешённые довести до флага, ошибки в журнал, выбрать две слабые темы."]]], "q": ["Какие две темы слабее по итогам тура 9 января?"], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2027-01-11", "w": 7, "t": "Ugra 7D «Фан-клуб» · Python: Уязвимости Python: eval, pickle", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">Ugra 7D</a> «Фан-клуб»"]], ["py", "Python · 1 час", ["Уязвимости Python: eval, pickle", "Файл: py/day34.py"]], ["x", "Практика · 1 час", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">Ugra 7E*</a> «Энтерпрайз» — со звёздочкой"]]], "q": ["Чем опасен eval на пользовательском вводе?"], "us": ["https://course.ugractf.ru/", "оглавление (§7, реверс)"], "lec": [], "ks": []}, {"d": "2027-01-12", "w": 7, "t": "Ugra 7B «Хакер» + gdb · Python: автоматизация gdb", "b": [["ug", "Ugra · 1 час", ["<a href=\"https://course.ugractf.ru/\" target=\"_blank\" rel=\"noopener\">Ugra 7B</a> «Хакер» + провалы из журнала; gdb: break, x/s, регистры"]], ["py", "Python · 30 минут", ["Автоматизация gdb: gdb -batch и subprocess", "Файл: py/day35.py"]], ["pr", "Проект · 30 минут", ["ПЗ: введение, актуальность, аналоги"]]], "q": ["Какие 3 задачи из журнала перерешать?"], "us": ["https://course.ugractf.ru/", "оглавление (§7, реверс)"], "lec": [], "ks": []}, {"d": "2027-01-13", "w": 7, "t": "Повтор крипто: RSA, XOR · Python: pycryptodome: AES ECB/CBC", "b": [["ug", "Ugra · 45 минут", ["Повтор крипто: RSA, XOR"]], ["py", "Python · 30 минут", ["pycryptodome: AES ECB/CBC", "Файл: py/day36.py"]], ["pr", "Проект · 45 минут", ["ПЗ: архитектура и тестирование"]]], "q": ["Какой режим AES не скрывает повторы блоков?"], "us": ["https://course.ugractf.ru/crypto/", "Криптография"], "lec": [], "ks": []}, {"d": "2027-01-14", "w": 7, "t": "Повтор форензики и стеги · Python: скрипт IOC", "b": [["ug", "Ugra · 1 час", ["Повтор форензики и стеги: pcap, дампы, логи, LSB"]], ["py", "Python · 1 час", ["Скрипт IOC: IP, UA и пути из лога → отчёт (за основу — pcap-парсер из 19.12)", "Файл: py/day37.py"]], ["x", "Практика · 30 минут", ["<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>: 1 задача Stego; <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a> Forensics: 1 задача"]], ["pr", "Проект · 30 минут", ["ПЗ: заключение, литература. Без ФИО и школы"]]], "q": ["Как отличить pcap с HTTP от DNS?"], "us": ["https://course.ugractf.ru/forensics/", "Форензика"], "lec": [], "ks": []}, {"d": "2027-01-15", "w": 7, "t": "Повтор веба: SQLi, traversal, cookies · Python: единый шаблон requests", "b": [["ug", "Ugra · 1 час", ["Повтор веба: SQLi, traversal, cookies"]], ["py", "Python · 45 минут", ["Единый шаблон requests: собрать из py/day19–day26 один файл с URL, сессией и перебором", "Файл: py/day38.py"]], ["x", "Практика · 45 минут", ["<a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a>: Linux, 1 задача на время; <a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>: веб"]], ["pr", "Проект · 1,5 часа", ["Проект с нуля на время: 90 минут, идея и реализация письменно"]]], "q": ["Три признака SQL-инъекции в логах?"], "us": ["https://course.ugractf.ru/web/", "Веб"], "lec": [], "ks": []}, {"d": "2027-01-16", "w": 7, "t": "Полный тур 300 минут", "b": [["mock", "Тур · 5 часов", ["Сборный тур, 6 задач, которых ещё не решали: 2 Reverse (<a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>), Web (<a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>), Crypto (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>), Forensics или Stego (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>), Linux (<a href=\"https://codeby.games/\" target=\"_blank\" rel=\"noopener\">Codeby</a>). Условия как на регионе: без интернета, терминал, man и Python."]]], "q": [], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2027-01-17", "w": 7, "t": "Разбор тура и слабая тема", "b": [["x", "Практика · 2 часа", ["Слабая тема № 2: 5 задач на платформах по этой теме + один Python-скрипт. Шпаргалки «вижу X → делаю Y» собрать в один файл."]], ["pr", "Проект · 1 час", ["Теория ИБ, часть 1: криптография и сети, вопросы вслух"]], ["rep", "Повтор · 1 час", ["Разбор тура 16 января: нерешённые довести до флага, ошибки в журнал."]]], "q": ["Какие две темы слабее по итогам тура 16 января?"], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2027-01-18", "w": 8, "t": "Слабая тема № 1 по туру 9 января · Python: скрипт под эту тему", "b": [["ug", "Ugra · 1 час", ["Слабая тема № 1 по туру 9 января"]], ["py", "Python · 1 час", ["Скрипт под слабую тему № 1 из журнала ошибок", "Файл: py/day39.py"]], ["x", "Практика · 1 час", ["2 задачи на время (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a> или <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a> по слабой теме)"]]], "q": ["Что именно провалилось на туре 9 января: приём, инструмент или время?"], "us": ["https://course.ugractf.ru/", "оглавление курса"], "lec": [], "ks": []}, {"d": "2027-01-19", "w": 8, "t": "Слабая тема № 2 по туру 16 января · Python: скрипт под эту тему", "b": [["ug", "Ugra · 1 час", ["Слабая тема № 2 по туру 16 января"]], ["py", "Python · 30 минут", ["Скрипт под слабую тему № 2 из журнала ошибок", "Файл: py/day40.py"]], ["pr", "Проект · 30 минут", ["Теория ИБ, часть 2: ОС и веб, вопросы вслух"]]], "q": ["Что именно провалилось на туре 16 января: приём, инструмент или время?"], "us": ["https://course.ugractf.ru/", "оглавление курса"], "lec": [], "ks": []}, {"d": "2027-01-20", "w": 8, "t": "Шаблоны «вижу X → делаю Y» по памяти · Python: Шаблоны без подсказок", "b": [["ug", "Ugra · 45 минут", ["Шаблоны «вижу X → делаю Y» по памяти"]], ["py", "Python · 30 минут", ["Шаблоны без подсказок", "Файл: py/day41.py"]], ["pr", "Проект · 45 минут", ["Теория ИБ, часть 3: реверс и форензика, вопросы вслух"]]], "q": ["Что делаете, если задача не идёт 25 минут?"], "us": ["https://course.ugractf.ru/", "оглавление курса"], "lec": [], "ks": []}, {"d": "2027-01-21", "w": 8, "t": "Практика и подготовка", "b": [["x", "Практика · 1,5 часа", ["Две задачи на время по слабым темам тура 16 января (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>, <a href=\"https://ctf.rodoro.su/challenges\" target=\"_blank\" rel=\"noopener\">RCTF</a>)."]], ["pr", "Проект · 30 минут", ["Правки ПЗ: анонимизация (ни ФИО, ни школы, ни руководителя), заимствования"]], ["rep", "Повтор · 1 час", ["Проверка окружения (условия региона уточните в положении): Python и requests, pwntools, pycryptodome, sympy, Pillow; gdb, binwalk, exiftool, steghide, zsteg, john, Wireshark. Просмотреть шпаргалки."]]], "q": [], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2027-01-22", "w": 8, "t": "Лёгкая разминка и сборы", "b": [["x", "Практика · 1 час", ["По одной лёгкой задаче из трёх категорий (<a href=\"https://duckerz.ru/\" target=\"_blank\" rel=\"noopener\">Duckerz</a>, <a href=\"https://play.picoctf.org/practice\" target=\"_blank\" rel=\"noopener\">picoGym</a>) и шаблоны Python по памяти (xor, requests, socket)"]], ["pr", "Проект · 30 минут", ["Описание в PDF; уточнить у организаторов, как сдавать (флешка, почта, печать). Чистая флешка нужна только на 25 января и только если сдача на ней разрешена"]], ["rep", "Повтор · 30 минут", ["Сборы: паспорт, сменная обувь, ручка, вода без этикетки, перекус в прозрачной упаковке. Ранний сон."]]], "q": [], "us": ["https://course.ugractf.ru/", "оглавление курса"]}, {"d": "2027-01-23", "w": 8, "t": "Регион · практический тур", "b": [["mock", "Тур · 5 часов", ["Три прохода: сначала лёгкие задачи, потом средние, потом сложные. Не больше 25 минут на задачу в одном проходе. Флаги сдавать сразу."]]], "q": [], "us": ["https://course.ugractf.ru/", "оглавление курса"], "reg": true}, {"d": "2027-01-24", "w": 8, "us": ["https://course.ugractf.ru/", "оглавление курса"], "t": "Повтор проекта", "b": [["pr", "Проект · 1,5 часа", ["Проект с нуля на время: письменно идея и реализация, 90 минут."]], ["pr", "Проект · 1 час", ["Теория ИБ вслух: 12 вопросов (крипто, сети, ОС, веб, реверс, форензика)."]], ["pr", "Проект · 1 час", ["Проверка описания: структура, анонимизация (ни ФИО, ни школы, ни руководителя), заимствования, PDF."]], ["pr", "Проект · 30 минут", ["Документы и PDF на 25 января (флешка — только если сдача на ней разрешена)"]]], "q": []}, {"d": "2027-01-25", "w": 8, "t": "Регион · проектный тур", "b": [["mock", "Проектный тур · письменно", ["Письменно: идея проекта и как она реализуется (проблема, аналоги, идея, архитектура, реализация, проверка, риски). Теоретические вопросы по ИБ. Защита проекта — на заключительном этапе, на регионе её нет."]]], "q": [], "us": ["https://course.ugractf.ru/", "оглавление курса"], "reg": true}];
+function blockHours(t) {
+    const x = t.split(" · ")[1] || ""; let m;
+    if ((m = x.match(/^(\d+) час\S* (\d+) мин/))) return +m[1] + (+m[2]) / 60;
+    if ((m = x.match(/^(\d+(?:,\d+)?) мин/))) return parseFloat(m[1].replace(",", ".")) / 60;
+    if ((m = x.match(/^(\d+(?:,\d+)?) час/))) return parseFloat(m[1].replace(",", "."));
+    return 0;
+}
+DAYS.forEach(d => {
+    d.mix = {}; d.b.forEach(b => { d.mix[b[0]] = (d.mix[b[0]] || 0) + blockHours(b[1]); });
+    d.hh = Object.keys(d.mix).reduce((a, k) => a + d.mix[k], 0);
+    d.h = d.reg ? 0 : d.hh;
+});
+const TOURS = [
+    { d: "27.12", t: "Мини-тур 180 минут", s: "5 задач: Crypto, Stego, Forensics, Web и ещё одна на выбор", target: "Цель: 3 из 5", h: "3 ч" },
+    { d: "09.01", t: "Полный тур №1", s: "6 задач: 2 Web, Crypto, Forensics, Stego, Linux", target: "Цель: 3 из 6", h: "5 ч" },
+    { d: "16.01", t: "Полный тур №2", s: "6 задач: 2 Reverse, Web, Crypto, Forensics или Stego, Linux", target: "Цель: 4 из 6", h: "5 ч" },
+    { d: "23.01", t: "Регион · практика", s: "300 минут, три прохода, не больше 25 минут на задачу в проходе", target: "5–6 задач", h: "5 ч" },
+    { d: "24.01", t: "Повтор проекта", s: "Проект письменно на время, теория ИБ вслух, проверка описания", target: "Структура без пауз", h: "4 ч" },
+    { d: "25.01", t: "Регион · проект", s: "Описание проекта письменно + теоретические вопросы", target: "Чёткая структура, ответы без пауз", h: "письменно" }
+];
+const WEEKS = [{"n": 1, "label": "1–6 декабря", "focus": "Терминал, Python-база · кодировки, XOR"}, {"n": 2, "label": "7–13 декабря", "focus": "Стега: картинки и звук · RSA"}, {"n": 3, "label": "14–20 декабря", "focus": "Форензика: образы, логи, pcap"}, {"n": 4, "label": "21–27 декабря", "focus": "Веб: HTTP, requests, SQL-инъекции"}, {"n": 5, "label": "28 декабря — 3 января", "focus": "Веб: JWT, LFI, дампы · сокеты и pwntools"}, {"n": 6, "label": "4–10 января", "focus": "Реверс: strings, strace, ассемблер, Ghidra"}, {"n": 7, "label": "11–17 января", "focus": "Реверс-финиш · повторы по темам · тур 16.01"}, {"n": 8, "label": "18–25 января", "focus": "Слабые места, шаблоны, лёгкая подготовка перед туром"}];
+const PLAT = { ug: { url: "https://course.ugractf.ru/", label: "Ugra · курс" } };
+const SVC = {
+    ug: { name: "Ugra", cls: "ug" }, py: { name: "Python", cls: "py" }, x: { name: "Практика", cls: "x" },
+    pr: { name: "Проект", cls: "pr" }, mock: { name: "Тур", cls: "mock" }, rep: { name: "Повтор", cls: "rep" },
+    rsv: { name: "Резерв", cls: "reserve" }
+};
+const ORDER = ["ug", "py", "x", "pr", "rep", "mock", "rsv"];
+const LECT = {
+    "for-stego":   { title: "Форензика: данные и стеганография", se: "for" },
+    "for-fmt":     { title: "Форензика: форматы файлов", se: "for" },
+    "for-ram":     { title: "Форензика: образы памяти", se: "for" },
+    "for-drv":     { title: "Форензика: образы дисков", se: "for" },
+    "cry-enc":     { title: "Крипто: кодировки и буквенные шифры", se: "crypto", slides: "https://drive.google.com/file/d/1pXpREc2lsjS3N-Rf8ptOa_sY67AJ8bzJ/view" },
+    "cry-sym":     { title: "Крипто: симметричное шифрование", se: "crypto",  slides: "https://docs.google.com/presentation/d/1rPxp8HR_9qgv-mUGxdtMoPnW-1g41q9-zXI78QigcOE/edit" },
+    "cry-asym":    { title: "Крипто: асимметричное шифрование", se: "crypto", slides: "https://drive.google.com/open?id=1kDVpvknhUlwExL9yfiXJI2qRr1Wynu8w" },
+    "web-basic":   { title: "Веб: базовые приёмы", se: "web" },
+    "web-inj":     { title: "Веб: инъекции", se: "web",                       slides: "https://drive.google.com/file/d/193duQKI2vfi_kU8-1lOVPFlIAOcDtpJN/view" },
+    "web-sqli":    { title: "Веб: SQL-инъекции", se: "web",                   slides: "https://drive.google.com/file/d/1EJ0l7toxQ7gUp00Ttdj-jcbur1FV2bIs/view" },
+    "web-burp":    { title: "Веб: Burp Suite", se: "web", slides: "https://drive.google.com/file/d/1P7M0MoU9Idqd0SAs8s7VohkATNLz0lUM/view" },
+    "web-client":  { title: "Веб: клиент-сайд (XSS)", se: "web",              slides: "https://drive.google.com/file/d/1AlFo9TUpwoN8ZsakgjoB1cdkGggXt9QP/view" },
+    "web-server":  { title: "Веб: сервер-сайд (XXE, LFI)", se: "web",         slides: "https://drive.google.com/file/d/1uVdJmpz3CrpLGvvTdcJAwSWe8phAhsm2/view", slides2: "https://drive.google.com/file/d/1urwIxlMMYPIZxg-A5i9sFOGDMkGLARkT/view" },
+    "web-server2": { title: "Веб: сервер-сайд 2 (SSTI, Race, SSRF)", se: "web", slides: "https://drive.google.com/file/d/1-6UPcJwnA4dzF0TRx-rzUM8j4fZ125Xa/view", slides2: "https://drive.google.com/file/d/1bzvja46SNrJqUDN8t53SKaukw9Ntb-s2/view", slides3: "https://drive.google.com/file/d/10R06aBiz-u5PCMD4F0PHRuc0IPFIr4CG/view" },
+    "rev-intro":   { title: "Реверс: введение", se: "rev" },
+    "rev-dyn":     { title: "Реверс: динамический анализ", se: "rev" },
+    "rev-asm":     { title: "Реверс: язык ассемблера", se: "rev" }
+};
+const ICONS = [
+    [/теори/i, "i-book"],
+    [/linux|privesc|терминал/i, "i-terminal"],
+    [/сети|wireshark|pcap/i, "i-net"],
+    [/реверс|ассемблер|crackme|динамич|ghidra|gdb|objdump|elf\b|7[A-E]|strace/i, "i-cpu"],
+    [/веб|sql|xss|lfi|ssti|ssrf|xxe|http|куки|jwt|traversal|race|инъекц|доступ|burp|requests/i, "i-lock"],
+    [/rsa|xor|крипто|шифр|кодировк|классик|визенер|цезарь|хеш|nonce|aes|des\b|base64/i, "i-key"],
+    [/стег|формат|архив|контейнер|lsb|png|bmp|звук|карвер|памят|диск|docx|gif|сигнатур|заголов/i, "i-file"],
+    [/python|шаблон|скрипт|алгоритм|типы|тесты|socket/i, "i-code"]
+];
+
+const MN = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+const MN_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+const WD = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+const WD_SHORT = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
+const WD_HEAD = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];
+
+const byDate = new Map(DAYS.map(d => [d.d, d]));
+const studyDays = DAYS.filter(d => d.h > 0);
+function isReserve(d) { return d.b.length > 0 && d.b.every(b => b[0] === "rsv"); }
+function fmtN(n) { return String(Math.round(n * 100) / 100).replace(".", ","); }
+function hoursText(n) { return Number.isInteger(n) ? n + " " + hoursWord(n) : fmtN(n) + " часа"; }
+function daysWord(n) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? "день" : (a >= 2 && a <= 4 && (b < 12 || b > 14) ? "дня" : "дней"); }
+const TODAY = (function () { const n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); })();
+const DONE_KEY = "plan7-done";
+const DONE = new Set();
+try { JSON.parse(localStorage.getItem(DONE_KEY) || "[]").forEach(x => DONE.add(x)); } catch (e) {}
+const THEME_KEY = "plan7-theme-v2";
+const DAY_KEY = "plan7-day";
+
+/* ---------- ссылки ---------- */
+const TASK_RE = /\b(for(?:data|fmt|ram|drv)_[A-Za-z0-9_]+|cry[a-z]+_[A-Za-z0-9_]+|WEB_[A-Za-z0-9_]+|websql_[A-Za-z0-9_]+|webburp_[A-Za-z0-9_]+|intro_[A-Za-z0-9_]+|ping\d+|sibearsxss\d+|xssredirect|websrv[12]_[A-Za-z0-9_]+|RE[1-9]_[A-Za-z0-9_]+|ny_[A-Za-z0-9_]+)\b/g;
+
+function seasonOf(slug) {
+    if (/^(fordata|forfmt|forram|fordrv)_/.test(slug)) return "for";
+    if (/^(crybasic|crysym|cryasym|cryec|ny)_/.test(slug)) return "crypto";
+    if (/^RE[1-9]_/.test(slug)) return "rev";
+    return "web";
+}
+function taskUrl(slug) { return "https://" + seasonOf(slug) + "-kids20.forkbomb.ru/tasks/" + slug; }
+function linkify(text) {
+    return String(text).split(/(<[^>]+>)/).map(seg => {
+        if (seg.charAt(0) === "<") return seg;
+        seg = seg.replace(TASK_RE, m => '<a class="task" href="' + taskUrl(m) + '" target="_blank" rel="noopener">' + m + "</a>");
+        return seg;
+    }).join("");
+}
+function lectLinks(k) {
+    const L = LECT[k];
+    if (!L) return "";
+    const out = [];
+    if (L.slides) out.push('<a href="' + L.slides + '" target="_blank" rel="noopener">слайды</a>');
+    if (L.slides2) out.push('<a href="' + L.slides2 + '" target="_blank" rel="noopener">слайды 2</a>');
+    if (L.slides3) out.push('<a href="' + L.slides3 + '" target="_blank" rel="noopener">слайды 3</a>');
+    return out.length ? "«" + L.title + "» — " + out.join(", ") : "";
+}
+
+function sourcesLine(d) {
+    const parts = ['<a href="' + d.us[0] + '" target="_blank" rel="noopener">Ugra · ' + d.us[1] + "</a>"];
+    (d.lec || []).forEach(function (k) { const t = lectLinks(k); if (t) parts.push("доп. " + t); });
+    return '<p class="detail-src"><b>Источники:</b> ' + parts.join(" · ") + "</p>";
+}
+
+/* ---------- утилиты ---------- */
+function dateObj(iso) { const p = iso.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function pad(n) { return String(n).padStart(2, "0"); }
+function fmtDate(iso) { const d = dateObj(iso); return d.getDate() + " " + MN[d.getMonth()]; }
+function hoursWord(n) {
+    n = Math.abs(n); const a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return "час";
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "часа";
+    return "часов";
+}
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function iconFor(d) {
+    if (d.reg) return "i-flag";
+    if (d.b.some(b => b[0] === "mock")) return "i-target";
+    if (d.b.some(b => b[0] === "rsv")) return "i-clock";
+    const parts = d.t.split(" · ");
+    for (const part of parts) for (const pair of ICONS) if (pair[0].test(part)) return pair[1];
+    return "i-code";
+}function dotsFor(d) {
+    const used = new Set(d.b.map(b => b[0]));
+    return ORDER.filter(k => used.has(k)).map(k => '<i class="dot ' + SVC[k].cls + '" title="' + SVC[k].name + '"></i>').join("");
+}
+
+/* ---------- календарь ---------- */
+const MONTHS = [
+{ y: 2026, m: 11, from: 1, to: 31, note: "старт 1-го" },
+{ y: 2027, m: 0, from: 1, to: 25, note: "до 25-го" }
+];
+
+const monthsEl = document.getElementById("months");
+const detailEl = document.getElementById("detail");
+const weeksEl = document.getElementById("weeksList");
+const hoursEl = document.getElementById("hours");
+const liveEl = document.getElementById("live");
+const toursEl = document.getElementById("toursList");
+
+function monthTotal(y, m) {
+    return DAYS.reduce((s, d) => {
+        const dt = dateObj(d.d);
+        return dt.getFullYear() === y && dt.getMonth() === m ? s + d.h : s;
+    }, 0);
+}
+
+function buildCalendar() {
+    const frag = document.createDocumentFragment();
+    MONTHS.forEach(mo => {
+        const wrap = document.createElement("section");
+        wrap.className = "month";
+        wrap.setAttribute("aria-label", MN_NOM[mo.m] + " " + mo.y);
+        wrap.innerHTML =
+            '<div class="month-head">' +
+                '<div class="month-title">' + MN_NOM[mo.m] + " " + mo.y + "</div>" +
+                '<div class="month-total">' + fmtN(monthTotal(mo.y, mo.m)) + " ч · " + mo.note + "</div>" +
+            "</div>" +
+            '<div class="weekdays">' + WD_HEAD.map(w => "<span>" + w + "</span>").join("") + "</div>" +
+            '<div class="days"></div>';
+        const grid = wrap.querySelector(".days");
+        const lead = (new Date(mo.y, mo.m, mo.from).getDay() + 6) % 7;
+        for (let i = 0; i < lead; i++) {
+            const blank = document.createElement("div");
+            blank.className = "day is-empty";
+            grid.appendChild(blank);
+        }
+        for (let day = mo.from; day <= mo.to; day++) {
+            const iso = mo.y + "-" + pad(mo.m + 1) + "-" + pad(day);
+            const data = byDate.get(iso);
+            if (!data) {
+                const blank = document.createElement("div");
+                blank.className = "day is-empty";
+                grid.appendChild(blank);
+                continue;
+            }
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "day" + (data.reg ? " is-exam" : "") + (isReserve(data) ? " is-reserve" : "") + (iso === DAYS[0].d ? " is-start" : "") + (iso === TODAY ? " is-today" : "") + (DONE.has(iso) ? " is-done" : "");
+            btn.dataset.date = iso;
+            btn.title = data.t;
+            btn.setAttribute("aria-label", fmtDate(iso) + ", " + data.t + ", " + (data.reg ? "регион" : data.h ? hoursText(data.h) : "резерв"));
+            const tp = data.t.split(" · ");
+            const titleHtml =
+                '<span class="day-title">' + esc(tp[0]) + "</span>" +
+                (tp.length > 1 ? '<span class="day-sub">' + esc(tp.slice(1).join(" · ")) + "</span>" : "");
+            btn.innerHTML =
+                '<span class="day-num">' + pad(day) + "</span>" +
+                '<span class="day-hours">' + (data.h ? fmtN(data.h) + " ч" : "—") + "</span>" +
+                titleHtml +
+                '<span class="day-topic"><svg class="ic"><use href="#' + iconFor(data) + '"/></svg></span>' +
+                '<span class="day-dots">' + dotsFor(data) + "</span>";
+            grid.appendChild(btn);
+        }
+        frag.appendChild(wrap);
+    });
+    monthsEl.appendChild(frag);
+}
+
+/* ---------- карточка дня ---------- */
+function renderDetail(iso) {
+    const d = byDate.get(iso);
+    if (!d) return;
+    const dt = dateObj(iso);
+    const studyIdx = studyDays.findIndex(x => x.d === iso);
+    const TAGS_ORDER = ["ug","py","x","pr","rep","mock"];
+    const tags = TAGS_ORDER
+        .filter(k => (d.mix[k] || 0) > 0)
+        .map(k => '<span class="tag ' + SVC[k].cls + '"><span class="t-name">' + SVC[k].name +
+            '</span><span class="t-val">' + fmtH(d.mix[k]) + "</span></span>")
+        .join("");
+    const items = [];
+    d.b.forEach(block => {
+        const s = block[0], t = block[1], list = block[2];
+        list.forEach((i, n) => {
+            const head = n === 0 ? "<b>" + SVC[s].name + " · " + esc(t.split(" · ")[1] || "") + ".</b> " : "";
+            let body = linkify(i);
+            if (n === 0 && PLAT[s] && body.indexOf("course.ugractf.ru") < 0) {
+                body += ' — <a class="plat" href="' + PLAT[s].url + '" target="_blank" rel="noopener">' + PLAT[s].label + "</a>";
+            }
+            items.push("<li>" + head + body + "</li>");
+        });
+        if (s === "py") items.push("<li>Отработка: попросите у ИИ 10 упражнений по теме</li>");
+    });
+    const q = d.q || [];
+    const dayNo = d.reg ? "Регион" : isReserve(d) ? "Резерв" : "День " + (studyIdx + 1) + " из " + studyDays.length;
+    detailEl.innerHTML =
+        '<div class="detail-top">' +
+            '<div><div class="detail-weekday">' + WD[dt.getDay()] + "</div>" +
+            '<div class="detail-date">' + fmtDate(iso) + "</div></div>" +
+            '<div class="detail-hours"><b>' + (d.h ? fmtN(d.h) : "—") + "</b><span>" + (d.h ? (Number.isInteger(d.h) ? hoursWord(d.h) : "часа") : d.reg ? "регион" : "резерв") + "</span></div>" +
+        "</div>" +
+        '<div class="detail-tags">' + tags + "</div>" +
+        '<div class="detail-title">' + esc(d.t) + "</div>" +
+        sourcesLine(d) +
+        '<ul class="detail-items">' + items.join("") + "</ul>" +
+        (q.length ? '<p class="detail-hint" style="margin-top:14px">Вопрос дня: «' + esc(q[0]) + '»</p>' : "") +
+        (d.reg ? "" : '<button type="button" class="done-btn" id="doneBtn" aria-pressed="' + DONE.has(iso) + '">' + (DONE.has(iso) ? "День выполнен ✓" : "Отметить день выполненным") + "</button>") +
+        '<div class="detail-foot"><span>' + dayNo + "</span><span>Неделя " + d.w + "</span></div>";
+    const db = document.getElementById("doneBtn");
+    if (db) db.addEventListener("click", () => toggleDone(iso));
+    fitDetail();
+}
+function toggleDone(iso) {
+    if (DONE.has(iso)) DONE.delete(iso); else DONE.add(iso);
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(DONE))); } catch (e) {}
+    const btn = document.querySelector('.day[data-date="' + iso + '"]');
+    if (btn) btn.classList.toggle("is-done", DONE.has(iso));
+    renderDetail(iso); buildHours();
+    const nb = document.getElementById("doneBtn"); if (nb) nb.focus();
+}
+
+/* ---------- высота панели с учётом zoom ---------- */
+function fitDetail() {
+    if (window.innerWidth <= 1100) { detailEl.style.maxHeight = "none"; return; }
+    const z = (window.CSS && CSS.supports && CSS.supports("zoom", "1")) ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1) : 1;
+    detailEl.style.maxHeight = Math.max(360, Math.floor((window.innerHeight - 96) / z)) + "px";
+}
+
+/* ---------- недели ---------- */
+function buildWeeks() {
+    const frag = document.createDocumentFragment();
+    WEEKS.forEach(w => {
+        const days = DAYS.filter(d => d.w === w.n);
+        const total = days.reduce((s, d) => s + d.h, 0);
+        const sec = document.createElement("section");
+        sec.className = "week";
+        sec.innerHTML =
+            '<div class="week-head">' +
+                '<span class="week-index">Неделя ' + w.n + "</span>" +
+                '<div><div class="week-dates">' + esc(w.label) + "</div>" +
+                '<div class="week-focus">' + esc(w.focus) + "</div></div>" +
+                '<span class="week-hours">' + fmtN(total) + " ч</span>" +
+            "</div>" +
+            '<div class="week-days"></div>';
+        const host = sec.querySelector(".week-days");
+        days.forEach(d => {
+            const dt = dateObj(d.d);
+            const row = document.createElement("div");
+            row.className = "day-row";
+            const items = [];
+            d.b.forEach(block => {
+                block[2].slice(0, 1).forEach(i => items.push("<li><b>" + SVC[block[0]].name + ".</b> " + linkify(i) + "</li>"));
+            });
+            row.innerHTML =
+                '<div class="day-row-date"><b>' + pad(dt.getDate()) + "</b><span>" + WD_SHORT[dt.getDay()] + "</span></div>" +
+                "<div><div class=\"day-row-title\">" + esc(d.t) + "</div>" +
+                '<ul class="day-row-items">' + items.slice(0, 4).join("") + "</ul></div>" +
+                '<div class="day-row-hours">' + (d.h ? fmtN(d.h) + " ч" : d.reg ? "регион" : "—") + "</div>";
+            host.appendChild(row);
+        });
+        frag.appendChild(sec);
+    });
+    weeksEl.appendChild(frag);
+}
+
+/* ---------- часы ---------- */
+const HOUR_GROUPS = [
+    { label: "Ugra", keys: ["ug"], cls: "purple" },
+    { label: "Python", keys: ["py"], cls: "blue" },
+    { label: "Практика", keys: ["x"], cls: "green" },
+    { label: "Проект и теория", keys: ["pr"], cls: "slate" },
+    { label: "Туры", keys: ["mock"], cls: "accent" },
+    { label: "Повтор", keys: ["rep"], cls: "rep" }
+];
+function buildHours() {
+    const sums = HOUR_GROUPS.map(g => ({ label: g.label, cls: g.cls, value: g.keys.reduce((s, k) => s + DAYS.reduce((a, d) => a + (d.reg ? 0 : (d.mix[k] || 0)), 0), 0) }));
+    const max = Math.max.apply(null, sums.map(s => s.value)) || 1;
+    hoursEl.innerHTML = sums.filter(s => s.value > 0).map(s =>
+        '<div class="hbar ' + s.cls + '"><span>' + s.label + "</span>" +
+        '<span class="track"><span class="fill" style="width:' + Math.round(s.value / max * 100) + '%"></span></span>' +
+        '<span class="v">' + fmtN(s.value) + "</span></div>").join("");
+    const tot = DAYS.reduce((a, d) => a + d.h, 0);
+    document.getElementById("hoursNote").textContent = "Всего " + fmtN(tot) + " часов за " + studyDays.length + " " + daysWord(studyDays.length) + " · отмечено дней: " + DONE.size + " из " + studyDays.length;
+}
+
+/* ---------- туры ---------- */
+function buildTours() {
+    toursEl.innerHTML = TOURS.map(t =>
+        '<div class="tour">' +
+            '<span class="tour-date">' + t.d + "</span>" +
+            '<span class="tour-name">' + esc(t.t) + " <small>" + esc(t.s) + "</small></span>" +
+            '<span class="tour-target">' + esc(t.target) + "</span>" +
+            '<span class="tour-hours">' + t.h + "</span>" +
+        "</div>"
+    ).join("");
+}
+
+/* ---------- таблица ссылок ---------- */
+function buildLinks() {
+    const body = document.getElementById("linksBody");
+    body.innerHTML = DAYS.filter(d => !d.reg).map(d => {
+        const links = ['<a href="' + d.us[0] + '" target="_blank" rel="noopener">Ugra · ' + d.us[1] + "</a>"];
+        (d.lec || []).forEach(function (k) { const t = lectLinks(k); if (t) links.push(t); });
+        (d.ks || []).forEach(t => links.push('<a class="task" href="' + taskUrl(t) + '" target="_blank" rel="noopener">' + t + "</a>"));
+        return '<tr><td class="n">' + fmtDate(d.d) + "</td><td>" + esc(d.t) + "</td><td>" + links.join(" · ") + "</td></tr>";
+    }).join("");
+}
+
+/* ---------- выбор ---------- */
+let selected = null;
+
+function select(iso, focus, user) {
+    const d = byDate.get(iso);
+    if (!d) return;
+    selected = iso;
+    document.querySelectorAll(".day.is-selected").forEach(el => el.classList.remove("is-selected"));
+    const btn = document.querySelector('.day[data-date="' + iso + '"]');
+    if (btn) {
+        btn.classList.add("is-selected");
+        if (focus) btn.focus();
+    }
+    renderDetail(iso);
+    const dd = byDate.get(iso);
+    liveEl.textContent = fmtDate(iso) + ": " + dd.t;
+    try { localStorage.setItem(DAY_KEY, iso); if (user) history.replaceState(null, "", "#d-" + iso); } catch (e) {}
+}
+
+monthsEl.addEventListener("click", e => {
+    const btn = e.target.closest(".day[data-date]");
+    if (!btn) return;
+    select(btn.dataset.date, false, true);
+    btn.focus();
+    if (window.innerWidth <= 1100) {
+        setTimeout(() => detailEl.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+    }
+});
+
+monthsEl.addEventListener("keydown", e => {
+    const idx = DAYS.findIndex(d => d.d === selected);
+    let next = null;
+    if (e.key === "ArrowRight") next = idx + 1;
+    if (e.key === "ArrowLeft") next = idx - 1;
+    if (e.key === "ArrowDown") next = idx + 7;
+    if (e.key === "ArrowUp") next = idx - 7;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = DAYS.length - 1;
+    if (next === null) return;
+    if (next < 0) next = 0;
+    if (next >= DAYS.length) next = DAYS.length - 1;
+    e.preventDefault();
+    select(DAYS[next].d, true, true);
+});
+
+window.addEventListener("resize", fitDetail);
+
+/* ---------- тема ---------- */
+function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const use = document.getElementById("themeIcon").querySelector("use");
+    use.setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+}
+let savedTheme = null;
+try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+setTheme(savedTheme === "dark" ? "dark" : "light");
+document.getElementById("themeBtn").addEventListener("click", () => {
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+
+/* ---------- цифры, Python-трек и шаги проекта из данных ---------- */
+function buildMeta() {
+    const total = DAYS.reduce((a, d) => a + d.h, 0);
+    const sumKey = k => DAYS.reduce((a, d) => a + (d.reg ? 0 : (d.mix[k] || 0)), 0);
+    const py = sumKey("py"), pr = sumKey("pr");
+    const pyDays = DAYS.filter(d => (d.mix.py || 0) > 0);
+    const tours = DAYS.filter(d => !d.reg && d.b.some(b => b[0] === "mock")).length;
+    const ic = n => '<svg class="ic"><use href="#' + n + '"/></svg>';
+    document.getElementById("heroFacts").innerHTML =
+        "<span>" + ic("i-cal") + "<b>" + studyDays.length + "</b> учебных " + daysWord(studyDays.length) + "</span>" +
+        "<span>" + ic("i-clock") + "<b>" + fmtN(total) + "</b> " + (Number.isInteger(total) ? hoursWord(total) : "часа") + "</span>" +
+        "<span>" + ic("i-code") + "<b>" + fmtN(py) + "</b> " + (Number.isInteger(py) ? hoursWord(py) : "часа") + " Python</span>" +
+        "<span>" + ic("i-flag") + "<b>" + tours + "</b> тура до региона</span>";
+    document.getElementById("footerMain").textContent = "Регион ИБ · 01.12.2026 — 24.01.2027 · " + fmtN(total) + " ч · Python " + fmtN(py) + " ч · проект " + fmtN(pr) + " ч";
+    document.getElementById("pyKicker").innerHTML = ic("i-code") + " Python · " + fmtN(py) + " ч · " + pyDays.length + " из " + studyDays.length + " учебных дней (в остальные — практика и повтор)";
+    document.getElementById("pyTitle").textContent = "Python-трек: " + pyDays.length + " " + (pyDays.length % 10 === 1 && pyDays.length % 100 !== 11 ? "тема" : (pyDays.length % 10 >= 2 && pyDays.length % 10 <= 4 && (pyDays.length % 100 < 12 || pyDays.length % 100 > 14) ? "темы" : "тем"));
+    document.getElementById("pyBody").innerHTML = pyDays.map(d => {
+        const b = d.b.find(x => x[0] === "py");
+        const dt = dateObj(d.d);
+        return '<tr><td class="n">' + pad(dt.getDate()) + "." + pad(dt.getMonth() + 1) + "</td><td>" + b[2][0] + '</td><td class="n">' + String(b[2][b[2].length - 1]).replace("Файл: ", "") + "</td></tr>";
+    }).join("");
+    const steps = [];
+    DAYS.forEach(d => d.b.forEach(b => { if (b[0] === "pr") steps.push({ d: d.d, t: b[1].split(" · ")[1] || "", text: b[2][0] }); }));
+    const first = steps[0], last = steps[steps.length - 1];
+    document.getElementById("prKicker").innerHTML = ic("i-file") + " Проект · " + fmtN(pr) + " " + (Number.isInteger(pr) ? hoursWord(pr) : "часа") + " · с " + fmtDate(first.d) + " по " + fmtDate(last.d);
+    document.getElementById("prSteps").innerHTML = steps.map((st, i) =>
+        '<div class="step"><div class="step-n">' + pad(i + 1) + '</div><div class="step-b"><h4>' + st.text + "</h4><p>" + pad(dateObj(st.d).getDate()) + "." + pad(dateObj(st.d).getMonth() + 1) + " · " + st.t + "</p></div></div>").join("");
+}
+
+/* ---------- init ---------- */
+buildCalendar();
+buildWeeks();
+buildHours();
+buildTours();
+buildLinks();
+buildMeta();
+(function init() {
+    let start = DAYS[0].d;
+    if (byDate.has(TODAY)) start = TODAY;
+    try { const s = localStorage.getItem(DAY_KEY); if (s && byDate.has(s) && !byDate.has(TODAY)) start = s; } catch (e) {}
+    const m = location.hash.match(/^#d-(\d{4}-\d{2}-\d{2})$/);
+    select(m && byDate.has(m[1]) ? m[1] : start, false, false);
+    fitDetail();
+})();
+
+/* ---------- таймер до региона и бутылка с кораблём ---------- */
+(function regionBottle() {
+    const TARGET = new Date(2027, 0, 23, 0, 0, 0); // 23 января 2027, 00:00 по часам устройства
+    const FULL_DAYS = 60;      // 60 дней и больше — корабль в самом начале пути
+    const SEA = 170;           // уровень воды: всегда половина бутылки
+    const UNIT = 460 / 560;    // пикселей на единицу рисунка (задаёт высоту бутылки)
+    const MIN_W = 980;         // на узком экране бутылка уменьшается целиком
+
+    const time = document.getElementById("cdTime"), title = document.getElementById("cdTitle");
+    const box = document.getElementById("shipBottle"), svg = box.querySelector("svg");
+    const test = new URLSearchParams(location.search).get("days"); // ?days=10 — посмотреть, как будет
+    let W = 0, geo = null;
+
+    /* ---- помощники ---- */
+    const n = v => Math.round(v * 10) / 10;
+    let seed = 1;
+    const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
+    const pick = list => list[Math.floor(rnd(0, list.length - .001))];
+    const P = (d, fill, extra) => '<path d="' + d + '" fill="' + (fill || "none") + '"' + (extra || "") + "/>";
+    const S = (d, color, width, extra) => '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round"' + (extra || "") + "/>";
+    const C = (x, y, r, fill, extra) => '<circle cx="' + n(x) + '" cy="' + n(y) + '" r="' + n(r) + '" fill="' + fill + '"' + (extra || "") + "/>";
+    const E = (x, y, rx, ry, fill, extra) => '<ellipse cx="' + n(x) + '" cy="' + n(y) + '" rx="' + n(rx) + '" ry="' + n(ry) + '" fill="' + fill + '"' + (extra || "") + "/>";
+    const at = (x, y, inner, more) => '<g transform="translate(' + n(x) + " " + n(y) + ")" + (more || "") + '">' + inner + "</g>";
+    const anim = (cls, inner, dur, delay) => '<g class="' + cls + '" style="animation-duration:' + n(dur) + "s;animation-delay:-" + n(delay) + 's">' + inner + "</g>";
+    const bed = x => 266 + 5 * Math.sin(x / 61) + 3 * Math.sin(x / 23 + 1);
+    const quad = (a, b, c, t) => [(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * b[0] + t * t * c[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * b[1] + t * t * c[1]];
+
+    /* ---- морское дно ---- */
+    function pebble(x, y, r) {
+        const col = pick(["#8d8a86", "#a79f92", "#6f7480", "#b9a68a", "#7d6c5c", "#c9c2b4"]);
+        return E(x, y, r, r * .66, col, ' stroke="#4d4238" stroke-width=".5"') + E(x - r * .25, y - r * .25, r * .4, r * .18, "#fff", ' opacity=".45"');
+    }
+    function rock(x, y, w, h, moss) {
+        let s = P("M" + n(-w) + " 4 L" + n(-w * .82) + " " + n(-h * .55) + " L" + n(-w * .38) + " " + n(-h) + " L" + n(w * .22) + " " + n(-h * .9) + " L" + n(w * .74) + " " + n(-h * .52) + " L" + n(w) + " 4 Z", "url(#sbRock)", ' stroke="#41464f" stroke-width="1" stroke-linejoin="round"');
+        s += P("M" + n(-w * .38) + " " + n(-h) + " L" + n(w * .22) + " " + n(-h * .9) + " L" + n(-w * .05) + " " + n(-h * .55) + " L" + n(-w * .6) + " " + n(-h * .5) + " Z", "#fff", ' opacity=".22"');
+        s += S("M" + n(-w * .05) + " " + n(-h * .55) + " L" + n(w * .18) + " " + n(-h * .2) + " M" + n(w * .74) + " " + n(-h * .52) + " L" + n(w * .35) + " " + n(-h * .35), "#3f444d", .8, ' opacity=".6"');
+        if (moss) for (let i = 0; i < 9; i++) s += C(rnd(-w * .55, w * .4), -h * rnd(.72, .98), rnd(1.2, 2.6), pick(["#4f8f4a", "#6aa84f", "#3d7a52"]));
+        for (let i = 0; i < 5; i++) s += C(rnd(-w * .6, w * .6), rnd(-h * .5, 0), rnd(.5, 1.1), "#3f444d", ' opacity=".5"');
+        return at(x, y, s);
+    }
+    function branch(x, y, ang, len, wid, depth, col) {
+        const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+        let s = S("M" + n(x) + " " + n(y) + " Q" + n((x + x2) / 2 + rnd(-3, 3)) + " " + n((y + y2) / 2) + " " + n(x2) + " " + n(y2), col, n(wid));
+        if (depth > 0) s += branch(x2, y2, ang - rnd(.35, .7), len * .74, wid * .68, depth - 1, col) + branch(x2, y2, ang + rnd(.35, .7), len * .74, wid * .68, depth - 1, col);
+        else s += C(x2, y2, wid * .8, "#fff", ' opacity=".55"');
+        return s;
+    }
+    function coralBranch(x, y) {
+        const col = pick(["#e8604c", "#f08a4b", "#d9487a", "#f2a0a8", "#c8463c"]);
+        return at(x, y, branch(0, 2, -Math.PI / 2, rnd(11, 15), rnd(4, 5), 3, col));
+    }
+    function coralFan(x, y) {
+        const col = pick(["#b0569c", "#e0703a", "#8a63c9", "#d4505a"]), h = rnd(30, 42);
+        let s = "";
+        for (let i = -6; i <= 6; i++) {
+            const a = -Math.PI / 2 + i * .17, l = h * (1 - Math.abs(i) * .025);
+            s += S("M0 0 Q" + n(Math.cos(a) * l * .4 + rnd(-2, 2)) + " " + n(Math.sin(a) * l * .6) + " " + n(Math.cos(a) * l) + " " + n(Math.sin(a) * l), col, 1.5);
+        }
+        for (let r = .35; r < 1; r += .16) s += S("M" + n(Math.cos(-2.6) * h * r) + " " + n(Math.sin(-2.6) * h * r) + " A" + n(h * r) + " " + n(h * r) + " 0 0 1 " + n(Math.cos(-.55) * h * r) + " " + n(Math.sin(-.55) * h * r), col, .8, ' opacity=".75"');
+        return at(x, y, anim("sb-sway", s + S("M0 3 V-8", col, 3.5), rnd(5, 7), rnd(0, 5)));
+    }
+    function coralBrain(x, y) {
+        const r = rnd(11, 16), col = pick([["#d9a441", "#8f6420"], ["#7fb069", "#4b7040"], ["#cf7f9b", "#8c4660"]]);
+        let s = P("M" + n(-r) + " 3 C" + n(-r) + " " + n(-r * 1.1) + " " + n(r) + " " + n(-r * 1.1) + " " + n(r) + " 3 Z", col[0], ' stroke="' + col[1] + '" stroke-width="1"');
+        for (let i = 0; i < 4; i++) {
+            const yy = -r * .6 + i * r * .17, half = r * (.4 + i * .15);
+            s += S("M" + n(-half) + " " + n(yy) + " q" + n(half / 4) + " -3 " + n(half / 2) + " 0 t" + n(half / 2) + " 0 t" + n(half / 2) + " 0 t" + n(half / 2) + " 0", col[1], .9);
+        }
+        return at(x, y, s + E(-r * .35, -r * .55, r * .22, r * .12, "#fff", ' opacity=".4"'));
+    }
+    function sponge(x, y) {
+        const col = pick([["#f2c14e", "#9a7420"], ["#9d6fd1", "#59388a"], ["#ee8a5c", "#a24c28"]]);
+        let s = "";
+        [[-8, 18, 6], [0, 29, 7.5], [9, 21, 6]].forEach(t => {
+            const [dx, h, w] = t;
+            s += P("M" + n(dx - w / 2) + " 3 L" + n(dx - w * .65) + " " + n(-h) + " H" + n(dx + w * .65) + " L" + n(dx + w / 2) + " 3 Z", col[0], ' stroke="' + col[1] + '" stroke-width=".8"');
+            s += E(dx, -h, w * .65, 2.4, col[1]);
+            for (let i = 0; i < 4; i++) s += C(dx + rnd(-w * .3, w * .3), -rnd(2, h - 4), .8, col[1]);
+        });
+        return at(x, y, s);
+    }
+    function anemone(x, y) {
+        const col = pick(["#ff7aa2", "#8ee0c0", "#ffb35c", "#c59bff"]);
+        let s = "";
+        for (let i = -5; i <= 5; i++) {
+            const t = S("M0 0 Q" + n(i * 1.5) + " -10 " + n(i * 3 + rnd(-2, 2)) + " " + n(-15 - rnd(0, 6) + Math.abs(i)), col, 2) ;
+            s += at(i * 1.1, 0, anim("sb-sway", t, rnd(2.4, 3.8), rnd(0, 3)));
+        }
+        return at(x, y, s + E(0, 1, 9, 5, "#8c3d5c"));
+    }
+    function weed(x, y, h, col) {
+        const a = rnd(4, 8) * (rnd(0, 1) > .5 ? 1 : -1);
+        let s = S("M0 2 C" + n(a) + " " + n(-h * .3) + " " + n(-a) + " " + n(-h * .65) + " " + n(a * .6) + " " + n(-h), col, 2.6);
+        for (let t = .2; t < .95; t += .13) {
+            const px = Math.sin(t * Math.PI * 2) * a * .38, py = -h * t, side = (Math.round(t * 100) % 2) ? 1 : -1;
+            s += P("M" + n(px) + " " + n(py) + " q" + n(side * 8) + " -2 " + n(side * 10) + " -11 q" + n(-side * 9) + " 2 " + n(-side * 10) + " 11 Z", col, ' opacity=".92"');
+        }
+        return at(x, y, anim("sb-sway", s, rnd(3.5, 6), rnd(0, 6)));
+    }
+    function ribbon(x, y, h, col) {
+        let s = "";
+        for (let i = -2; i <= 2; i++) {
+            const hh = h * rnd(.55, 1), b = rnd(-7, 7);
+            s += at(i * 2.5, 0, anim("sb-sway", S("M0 2 Q" + n(i * 2 + b) + " " + n(-hh * .55) + " " + n(i * 4 - b * .4) + " " + n(-hh), col, 2.1), rnd(3, 5.5), rnd(0, 5)));
+        }
+        return at(x, y, s);
+    }
+    function starfish(x, y, r, col) {
+        let d = "";
+        for (let i = 0; i < 10; i++) {
+            const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .42 : r;
+            d += (i ? " L" : "M") + n(Math.cos(a) * rr) + " " + n(Math.sin(a) * rr * .8);
+        }
+        let s = P(d + " Z", col, ' stroke="#a4472c" stroke-width="1" stroke-linejoin="round"');
+        for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * .4; s += C(Math.cos(a) * r * .45, Math.sin(a) * r * .36, .8, "#ffe2c4"); }
+        return at(x, y, s + C(0, 0, 1.1, "#ffe2c4"), " rotate(" + n(rnd(-30, 30)) + ")");
+    }
+    function scallop(x, y) {
+        let s = P("M-8 0 C-11 -9 -4 -12 0 -12 C4 -12 11 -9 8 0 L3 3 H-3 Z", pick(["#f7d9c9", "#f3c6d0", "#fff0d6"]), ' stroke="#a8786a" stroke-width=".9"');
+        for (let i = -2; i <= 2; i++) s += S("M0 1 L" + (i * 3.6) + " " + (-11 + Math.abs(i)), "#b98a78", .7);
+        return at(x, y, s, " rotate(" + n(rnd(-18, 18)) + ")");
+    }
+    function snail(x, y) {
+        return at(x, y, P("M-9 2 C-10 -8 4 -12 7 -3 L12 2 Z", "#d8a45f", ' stroke="#7c5426" stroke-width=".9"') + S("M-1 -1 a3 3 0 1 1 -2 -2.6 a5.5 5.5 0 1 1 -3.4 5", "#7c5426", .9));
+    }
+    function crab(x, y, k) {
+        let s = "";
+        [-1, 1].forEach(d => {
+            s += S("M" + d * 6 + " 0 l" + d * 6 + " -2 l" + d * 3 + " 6 M" + d * 5 + " 2 l" + d * 6 + " 1 l" + d * 2 + " 5 M" + d * 4 + " 3 l" + d * 3 + " 3 l" + d + " 4", "#b53a28", 1.4);
+            s += S("M" + d * 6 + " -2 q" + d * 6 + " -2 " + d * 6 + " -7", "#c9462f", 2.2) + P("M" + d * 9 + " -9 q" + d * 3 + " -7 " + d * 8 + " -3 l" + d * -4 + " 2 l" + d * 3 + " 2 q" + d * -3 + " 4 " + d * -7 + " -1 Z", "#e0583c", ' stroke="#8f2a1c" stroke-width=".6"');
+        });
+        s += E(0, 0, 8, 5.5, "#e0583c", ' stroke="#8f2a1c" stroke-width=".9"') + S("M-3 -4 v-4 M3 -4 v-4", "#8f2a1c", 1) + C(-3, -9, 1.7, "#111") + C(3, -9, 1.7, "#111") + C(-3.5, -9.5, .5, "#fff") + C(2.5, -9.5, .5, "#fff");
+        return at(x, y, anim("sb-scuttle", s, 7, rnd(0, 7)), " scale(" + k + ")");
+    }
+    function chest(x, y) {
+        let s = P("M-17 -2 H17 L15 12 H-15 Z", "#7a4a24", ' stroke="#3d2211" stroke-width="1.2"');
+        s += P("M-17 -2 C-20 -17 10 -24 16 -14 L17 -2 Z", "#945c2d", ' stroke="#3d2211" stroke-width="1.2"');
+        s += S("M-9 -14 L-10 11 M8 -17 L9 11 M-17 -2 H17", "#d9aa45", 2.2) + P("M-3 -4 h6 v7 h-6 Z", "#f0c85a", ' stroke="#6e4a12" stroke-width=".8"') + C(0, -1, 1, "#4a2a15");
+        for (let i = 0; i < 10; i++) s += E(rnd(-30, -14), rnd(8, 13), 2.4, 1.7, "#ffd34d", ' stroke="#9a7214" stroke-width=".6"');
+        return at(x, y, s, " rotate(-9)");
+    }
+    function amphora(x, y) {
+        return at(x, y, P("M-5 -17 h10 l-2 5 C13 -8 11 9 0 15 C-11 9 -13 -8 -3 -12 Z", "#c0774a", ' stroke="#6f3d20" stroke-width="1"') + S("M-4 -14 C-13 -14 -13 -4 -8 -3 M4 -14 C13 -14 13 -4 8 -3", "#a55f36", 2) + S("M-8 -1 q8 3 16 0 M-7 4 q7 3 14 0", "#6f3d20", .8), " rotate(68)");
+    }
+
+    /* ---- рыбы, медузы, пузыри ---- */
+    function fish(x, y, k, body, stripe, dur, delay) {
+        let s = P("M-7 0 L-14 -6 Q-11 0 -14 6 Z", body) + E(0, 0, 9, 5, body, ' stroke="#00000055" stroke-width=".6"');
+        s += S("M-2 -4.6 Q0 0 -2 4.6 M3 -4.4 Q5 0 3 4.4", stripe, 1.5) + P("M-3 -5 Q1 -10 4 -5 Z", body) + C(5.5, -1.2, 1.5, "#fff") + C(5.9, -1.2, .8, "#111");
+        return at(x, y, anim("sb-swim", s, dur, delay), " scale(" + k + ")");
+    }
+    function jelly(x, y, col) {
+        let s = P("M-10 0 C-10 -15 10 -15 10 0 Q5 -3 0 0 Q-5 -3 -10 0 Z", col, ' opacity=".7" stroke="#fff" stroke-width=".8"') + E(-3, -7, 3, 2, "#fff", ' opacity=".6"');
+        for (let i = -3; i <= 3; i++) s += S("M" + i * 2.7 + " -1 q-3 6 0 11 t0 11", col, 1, ' opacity=".75"');
+        return at(x, y, anim("sb-float", s, rnd(4, 6), rnd(0, 4)));
+    }
+
+    /* ---- остров ---- */
+    function trunk(base, ctrl, top, w0, w1) {
+        let s = "";
+        const N = 15;
+        for (let i = 0; i < N; i++) {
+            const a = quad(base, ctrl, top, i / N), b = quad(base, ctrl, top, (i + 1.15) / N);
+            const wa = w0 + (w1 - w0) * i / N, wb = wa * .84;
+            const ang = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2, cx = Math.cos(ang), cy = Math.sin(ang);
+            s += P("M" + n(a[0] - cx * wa / 2) + " " + n(a[1] - cy * wa / 2) + " L" + n(b[0] - cx * wb / 2 * 1.18) + " " + n(b[1] - cy * wb / 2 * 1.18) + " L" + n(b[0] + cx * wb / 2 * 1.18) + " " + n(b[1] + cy * wb / 2 * 1.18) + " L" + n(a[0] + cx * wa / 2) + " " + n(a[1] + cy * wa / 2) + " Z",
+                i % 2 ? "#9b6b3c" : "#8a5c32", ' stroke="#55361b" stroke-width=".8" stroke-linejoin="round"');
+            s += S("M" + n(a[0] - cx * wa * .18) + " " + n(a[1] - cy * wa * .18) + " L" + n(b[0] - cx * wb * .2) + " " + n(b[1] - cy * wb * .2), "#c99a63", .8, ' opacity=".7"');
+        }
+        return s;
+    }
+    function frond(dx, dy, col, dark) {
+        const a = [0, 0], c = [dx * .45, dy - 20], e = [dx, dy];
+        let s = "";
+        for (let t = .1; t < .98; t += .065) {
+            const p = quad(a, c, e, t), q = quad(a, c, e, t + .03);
+            const ang = Math.atan2(q[1] - p[1], q[0] - p[0]);
+            const len = 5 + 13 * Math.sin(Math.PI * Math.min(.92, t));
+            [-1, 1].forEach(side => {
+                const la = ang + side * .95;
+                const tx = p[0] + Math.cos(la) * len, ty = p[1] + Math.sin(la) * len + len * .28;
+                s += P("M" + n(p[0]) + " " + n(p[1]) + " Q" + n((p[0] + tx) / 2 + 2) + " " + n((p[1] + ty) / 2 - 3) + " " + n(tx) + " " + n(ty) + " Q" + n((p[0] + tx) / 2 - 1) + " " + n((p[1] + ty) / 2 + 1) + " " + n(q[0]) + " " + n(q[1]) + " Z", side < 0 ? col : dark);
+            });
+        }
+        return s + S("M0 0 Q" + n(c[0]) + " " + n(c[1]) + " " + n(e[0]) + " " + n(e[1]), "#a7c957", 1.3);
+    }
+    function crown(x, y, k, delay) {
+        const leaves = [[-30, -2], [28, -4], [-48, 14], [46, 12], [-34, 28], [36, 29], [-8, -9], [11, -8]];
+        let s = "";
+        leaves.forEach((l, i) => { s += anim("sb-leaf", frond(l[0], l[1], i % 2 ? "#3f9b47" : "#57b552", i % 2 ? "#23703a" : "#2f8440"), 4 + (i % 4) * .6, delay + i * .7); });
+        [[-6, 5, 5.2], [4, 6, 5.6], [-1, 11, 5], [9, 2, 4.4]].forEach(c => {
+            s += C(c[0], c[1], c[2], "url(#sbNut)", ' stroke="#3d2410" stroke-width=".8"') + E(c[0] - c[2] * .35, c[1] - c[2] * .4, c[2] * .3, c[2] * .2, "#e8c08a", ' opacity=".8"');
+        });
+        return at(x, y, s, " scale(" + k + ")");
+    }
+    function liana(a, c, b, flowers) {
+        let s = S("M" + a[0] + " " + a[1] + " Q" + c[0] + " " + c[1] + " " + b[0] + " " + b[1], "#4d6b28", 1.5);
+        for (let i = 1; i < 12; i++) {
+            const p = quad(a, c, b, i / 12), side = i % 2 ? 1 : -1;
+            s += P("M" + n(p[0]) + " " + n(p[1]) + " q" + n(side * 6) + " 0 " + n(side * 5) + " 6 q" + n(-side * 6) + " 0 " + n(-side * 5) + " -6 Z", i % 3 ? "#5f9e3a" : "#84bb45");
+            if (flowers && i % 4 === 2) s += C(p[0], p[1] + 1, 2.2, "#ff6f91") + C(p[0], p[1] + 1, .8, "#ffe27a");
+        }
+        return s;
+    }
+    function grass(x, y, h) {
+        let s = "";
+        for (let i = -5; i <= 5; i++) s += S("M" + i + " 1 Q" + n(i * 1.7) + " " + n(-h * .7) + " " + n(i * 2.8 + rnd(-2, 2)) + " " + n(-h * rnd(.55, 1) + Math.abs(i) * .8), pick(["#3f8f3a", "#62a844", "#86bd4a", "#2f7a38"]), 1.2);
+        return at(x, y, s);
+    }
+    function bush(x, y, r) {
+        let s = "";
+        for (let i = 0; i < 26; i++) {
+            const a = rnd(Math.PI, Math.PI * 2), d = rnd(.1, 1) * r;
+            s += E(0, 0, rnd(3.5, 6), rnd(1.8, 3), pick(["#2f7d3b", "#46994a", "#5fae4c", "#256b37"]), ' transform="translate(' + n(Math.cos(a) * d) + " " + n(Math.sin(a) * d * .7) + ") rotate(" + n(a * 57.3 + rnd(-30, 30)) + ')"');
+        }
+        return at(x, y, s);
+    }
+    function flower(x, y, col) {
+        let s = S("M0 6 V0", "#3f8f3a", 1);
+        for (let i = 0; i < 5; i++) { const a = i * Math.PI * .4; s += C(Math.cos(a) * 2.4, Math.sin(a) * 2.4, 1.9, col); }
+        return at(x, y, s + C(0, 0, 1.4, "#ffd23f"));
+    }
+    function islandBase(cx) {
+        seed = 4242;
+        let s = P("M" + (cx - 133) + " " + (SEA + 1) + " C" + (cx - 128) + " " + (SEA + 30) + " " + (cx - 150) + " " + (SEA + 42) + " " + (cx - 142) + " " + (SEA + 60) + " C" + (cx - 150) + " " + (SEA + 78) + " " + (cx - 162) + " " + (SEA + 82) + " " + (cx - 172) + " " + (SEA + 106) + " H" + (cx + 168) + " C" + (cx + 152) + " " + (SEA + 70) + " " + (cx + 134) + " " + (SEA + 40) + " " + (cx + 130) + " " + (SEA + 1) + " Z", "url(#sbCliff)", ' stroke="#4a3a2a" stroke-width="1"');
+        for (let i = 0; i < 46; i++) {
+            const y = rnd(SEA + 9, SEA + 88), spread = 112 + (y - SEA) * .35, x = cx + rnd(-spread, spread), w = rnd(6, 15);
+            s += P("M" + n(x - w) + " " + n(y) + " l" + n(w * .6) + " " + n(-w * .55) + " l" + n(w) + " " + n(w * .1) + " l" + n(w * .45) + " " + n(w * .6) + " l" + n(-w * .9) + " " + n(w * .35) + " Z", pick(["#7d6a55", "#6b5a4a", "#8f7a5e", "#5d5148"]), ' opacity=".8"');
+            s += S("M" + n(x - w * .8) + " " + n(y - 1) + " l" + n(w * .45) + " " + n(-w * .4) + " l" + n(w * .8) + " " + n(w * .08), "#d2bc93", .8, ' opacity=".55"');
+        }
+        s += coralBranch(cx - 128, SEA + 62) + coralBrain(cx - 70, SEA + 52) + anemone(cx - 14, SEA + 44) + coralFan(cx + 48, SEA + 66) + sponge(cx + 110, SEA + 60) + coralBranch(cx + 88, SEA + 40);
+        [[-100, 34, 26], [-40, 74, 34], [22, 58, 22], [80, 82, 30], [-115, 84, 28], [128, 90, 26]].forEach(w => { s += weed(cx + w[0], SEA + w[1], w[2], pick(["#2e8b57", "#4a9d4f", "#1f7a63"])); });
+        return s + starfish(cx - 56, SEA + 30, 7, "#f0794a") + starfish(cx + 16, SEA + 80, 8, "#e4556b");
+    }
+    function islandTop(cx) {
+        seed = 977;
+        const y = SEA;
+        let s = P("M" + (cx - 136) + " " + (y + 4) + " C" + (cx - 116) + " " + (y - 7) + " " + (cx - 88) + " " + (y - 22) + " " + (cx - 46) + " " + (y - 27) + " C" + (cx - 6) + " " + (y - 37) + " " + (cx + 38) + " " + (y - 36) + " " + (cx + 76) + " " + (y - 24) + " C" + (cx + 104) + " " + (y - 18) + " " + (cx + 122) + " " + (y - 8) + " " + (cx + 134) + " " + (y + 4) + " Z", "url(#sbSand)", ' stroke="#a97f45" stroke-width="1"');
+        for (let i = 0; i < 110; i++) s += C(cx + rnd(-110, 108), y - rnd(0, 17), rnd(.4, 1.1), pick(["#a97c3f", "#fbe9b8", "#c2934f"]));
+        /* зелёный холм в глубине */
+        s += P("M" + (cx - 62) + " " + (y - 24) + " C" + (cx - 36) + " " + (y - 46) + " " + (cx + 34) + " " + (y - 50) + " " + (cx + 78) + " " + (y - 23) + " Q" + (cx + 8) + " " + (y - 31) + " " + (cx - 62) + " " + (y - 24) + " Z", "#4c9a48");
+        [[-50, -27, 13], [-20, -34, 15], [14, -37, 17], [48, -32, 14], [72, -23, 11]].forEach(b => { s += bush(cx + b[0], y + b[1], b[2]); });
+        /* пальмы */
+        s += trunk([cx - 22, y - 32], [cx - 24, y - 66], [cx - 52, y - 88], 11, 6.5);
+        s += trunk([cx + 18, y - 34], [cx + 20, y - 62], [cx + 46, y - 78], 10, 6);
+        s += trunk([cx + 68, y - 22], [cx + 82, y - 40], [cx + 94, y - 48], 7.5, 4.5);
+        s += liana([cx - 52, y - 82], [cx - 12, y - 28], [cx + 42, y - 73], true);
+        s += crown(cx - 52, y - 90, 1, 0) + crown(cx + 46, y - 80, .92, 2) + crown(cx + 94, y - 49, .66, 4);
+        s += liana([cx - 41, y - 77], [cx - 26, y - 56], [cx - 33, y - 34], false) + liana([cx + 62, y - 74], [cx + 72, y - 48], [cx + 59, y - 30], true);
+        /* камни, трава, цветы */
+        s += rock(cx - 88, y - 12, 15, 17, true) + rock(cx - 70, y - 11, 9, 9, false) + rock(cx + 104, y - 6, 13, 14, true) + rock(cx + 33, y - 17, 8, 8, false);
+        [[-104, -9, 11], [-60, -20, 15], [-28, -27, 13], [4, -29, 16], [52, -24, 14], [86, -16, 12], [120, -3, 9]].forEach(g => { s += grass(cx + g[0], y + g[1], g[2]); });
+        [[-46, -26, "#ff6f91"], [-4, -31, "#fff3f6"], [27, -29, "#ff9d3b"], [62, -23, "#c77dff"], [-76, -22, "#fff3f6"]].forEach(f => { s += flower(cx + f[0], y + f[1], f[2]); });
+        /* кокосы на песке, расколотый кокос, коряга, краб */
+        [[-12, -14], [-4, -12], [48, -9]].forEach(c => { s += C(cx + c[0], y + c[1], 4.6, "url(#sbNut)", ' stroke="#3d2410" stroke-width=".8"') + C(cx + c[0] - 1.4, y + c[1] - 1.5, 1.1, "#e8c08a"); });
+        s += at(cx + 62, y - 8, P("M-6 0 A6 6 0 0 0 6 0 Z", "#6d451f", ' stroke="#3d2410" stroke-width=".8"') + E(0, 0, 6, 2.2, "#fff6e6", ' stroke="#6d451f" stroke-width="1.2"'));
+        s += S("M" + (cx - 62) + " " + (y - 5) + " q16 -6 34 -2 M" + (cx - 48) + " " + (y - 8) + " l5 -7 M" + (cx - 38) + " " + (y - 8) + " l8 -2", "#8f6b47", 3.2);
+        s += starfish(cx + 26, y - 7, 6.5, "#f0794a") + scallop(cx - 96, y - 2) + snail(cx + 84, y - 5) + crab(cx + 2, y - 7, .55);
+        return s;
+    }
+
+    /* ---- корабль ---- (0,0 — ватерлиния по центру, нос вправо) */
+    function sail(x1, x2, y1, y2) {
+        const w = x2 - x1, h = y2 - y1;
+        const d = "M" + x1 + " " + y1 + " H" + x2 + " Q" + (x2 + 8) + " " + (y1 + h * .55) + " " + (x2 + 1) + " " + y2 + " Q" + (x1 + w / 2 + 4) + " " + (y2 - 6) + " " + (x1 + 1) + " " + y2 + " Q" + (x1 + 9) + " " + (y1 + h * .55) + " " + x1 + " " + y1 + " Z";
+        let s = P(d, "url(#sbSail)", ' stroke="#9d8862" stroke-width=".9"');
+        for (let i = 1; i < 4; i++) { const x = x1 + w * i / 4; s += S("M" + n(x) + " " + y1 + " Q" + n(x + 6) + " " + n(y1 + h * .5) + " " + n(x + 2) + " " + n(y2 - 4), "#bda97f", .6, ' opacity=".8"'); }
+        s += S("M" + (x1 + 4) + " " + n(y1 + h * .28) + " Q" + n(x1 + w / 2 + 7) + " " + n(y1 + h * .36) + " " + (x2 + 3) + " " + n(y1 + h * .28), "#bda97f", .6, ' stroke-dasharray="1 2.5"');
+        return s;
+    }
+    function furled(x1, x2, y) {
+        let s = S("M" + (x1 + 2) + " " + (y + 3) + " H" + (x2 - 2), "#eee0bb", 6);
+        for (let x = x1 + 6; x < x2 - 3; x += 8) s += S("M" + x + " " + (y - .5) + " v7", "#7a5a34", 1.1);
+        return s;
+    }
+    function ship() {
+        const mast = (x, top) => S("M" + x + " -12 V" + top, "#6b4526", 3.4) + S("M" + (x - 1) + " -14 V" + (top + 4), "#b98a55", .8);
+        const yard = (x1, x2, y) => S("M" + (x1 - 3) + " " + y + " H" + (x2 + 3), "#5a3a22", 2.3);
+        const shrouds = (x, top) => {
+            let s = S("M" + x + " " + top + " L" + (x - 15) + " -16 M" + x + " " + top + " L" + (x - 9) + " -14 M" + x + " " + top + " L" + (x - 3) + " -13", "#4a3524", .7);
+            for (let t = .22; t < .96; t += .1) s += S("M" + n(x - 15 * t) + " " + n(top + (-16 - top) * t) + " L" + n(x - 3 * t) + " " + n(top + (-13 - top) * t), "#4a3524", .55);
+            return s;
+        };
+        const flag = (x, y, col, len) => at(x, y, anim("sb-flag", P("M0 0 Q" + len * .5 + " -4 " + len + " 1 Q" + len * .6 + " 3 " + len * .8 + " 6 Q" + len * .4 + " 4 0 8 Z", col), 1.3, x % 3 / 3 + 1));
+        const yards = [[-18, 22, -96], [-22, 26, -66], [-13, 17, -113], [20, 50, -84], [17, 53, -56], [-47, -21, -72]];
+        let s = "";
+        /* штаги, бушприт, мачты */
+        s += S("M2 -117 L36 -64 M36 -101 L101 -39 M36 -80 L84 -32 M2 -92 L36 -30 M-34 -94 L2 -52 M-34 -94 L-68 -28 M2 -117 L-34 -60", "#4a3524", .7);
+        s += S("M52 -17 L102 -40", "#5a3a22", 3) + mast(-34, -94) + mast(2, -118) + mast(36, -102);
+        /* паруса */
+        s += '<g class="sb-sails">';
+        s += sail(-13, 17, -112, -99) + sail(-18, 22, -95, -69) + sail(-22, 26, -65, -30);
+        s += sail(20, 50, -83, -59) + sail(17, 53, -55, -28) + sail(-47, -21, -71, -43);
+        s += P("M40 -97 L96 -39 Q72 -43 52 -34 Q56 -66 40 -97 Z", "url(#sbSail)", ' stroke="#9d8862" stroke-width=".9"');
+        s += P("M40 -74 L78 -33 Q62 -34 48 -27 Q51 -52 40 -74 Z", "#f4ead0", ' stroke="#9d8862" stroke-width=".9"');
+        s += P("M-36 -38 L-66 -44 L-60 -24 Q-48 -27 -36 -20 Z", "url(#sbSail)", ' stroke="#9d8862" stroke-width=".9"') + S("M-34 -36 L-68 -45", "#5a3a22", 2);
+        s += "</g>";
+        s += '<g class="sb-furled">' + yards.map(a => furled(a[0], a[1], a[2])).join("") + furled(48, 90, -33) + "</g>";
+        s += yards.map(a => yard(a[0], a[1], a[2])).join("");
+        s += shrouds(-34, -72) + shrouds(2, -92) + shrouds(36, -80);
+        /* воронье гнездо, фонарь, флаги */
+        s += P("M-5 -100 H9 L7 -93 H-3 Z", "#7a4a24", ' stroke="#3d2211" stroke-width=".8"') + S("M-2 -100 v7 M2 -100 v7 M6 -100 v7", "#d9aa45", .7);
+        s += flag(2, -125, "#d9483b", 22) + S("M2 -118 V-126", "#5a3a22", 1.4) + flag(36, -109, "#2f6fb0", 14) + S("M36 -102 V-110", "#5a3a22", 1.2) + flag(-34, -101, "#f0c23c", 13) + S("M-34 -94 V-102", "#5a3a22", 1.2);
+        /* кормовой флаг */
+        s += S("M-68 -28 L-80 -52", "#5a3a22", 1.6) + at(-80, -52, anim("sb-flag", P("M0 0 Q-7 -2 -13 3 L-9 12 Q-3 8 5 10 Z", "#c93b34") + S("M-5 3 l2 5 M-8 5 l7 1", "#ffe08a", 1), 1.6, .4));
+        /* корпус */
+        s += P("M-71 -29 L-45 -27 L-43 -15 H40 L69 -21 C65 1 53 15 37 20 Q0 28 -40 22 C-58 14 -68 -6 -71 -29 Z", "url(#sbHull)", ' stroke="#331c0d" stroke-width="1.3" stroke-linejoin="round"');
+        s += S("M-64 -3 Q0 8 63 -7 M-60 4 Q0 16 57 3 M-54 11 Q0 23 49 10 M-46 17 Q0 27 38 17", "#45260f", .9, ' opacity=".8"');
+        s += S("M-50 -2 v6 M-30 6 v7 M-8 9 v7 M16 8 v7 M40 3 v7 M-38 14 v6 M4 17 v6 M28 14 v6", "#45260f", .7, ' opacity=".7"');
+        s += P("M-67 -15 L-42 -11 H40 L66 -17 L64 -11 L40 -6 H-43 L-65 -9 Z", "#3c2312");
+        s += S("M-68 -17 L-43 -13 H40 L67 -19 M-65 -8 L-43 -5 H40 L64 -10", "#e2b866", 1.5);
+        for (let x = -30; x <= 30; x += 15) s += P("M" + (x - 3) + " -3 h6 v5 h-6 Z", "#1d1008", ' stroke="#e2b866" stroke-width=".9"') + C(x, -.5, 1.2, "#6d6f76");
+        s += P("M-62 -24 h6 v7 h-6 Z M-53 -23 h6 v7 h-6 Z", "#ffe08a", ' stroke="#3d2211" stroke-width="1"') + S("M-59 -24 v7 M-50 -23 v7", "#3d2211", .6);
+        for (let x = -70; x <= -46; x += 6) s += S("M" + x + " -28 v-6", "#5a3a22", 1.2);
+        s += S("M-72 -34 L-45 -32", "#7a4a24", 1.8);
+        for (let x = -38; x <= 38; x += 7) s += S("M" + x + " -15 v-5", "#5a3a22", 1.1);
+        s += S("M-42 -20 H40 L68 -25", "#7a4a24", 1.8);
+        s += P("M-72 -31 h-4 v-7 h6 v7 Z", "#ffd76a", ' stroke="#4a2a15" stroke-width=".9"') + C(-73, -34.5, 6, "#ffd76a", ' opacity=".25"');
+        s += P("M-66 -2 L-74 4 L-70 18 L-58 13 Z", "#6a3f1f", ' stroke="#331c0d" stroke-width="1"');
+        /* носовая фигура */
+        s += S("M67 -19 q9 -2 9 5 q0 5 -5 4 q-3 -2 0 -4", "#f0c85a", 2.2);
+        /* якорь на борту, пока плывём */
+        s += '<g class="sb-stowed">' + S("M55 -18 V-12", "#4a3524", 1) + at(55, -6, S("M0 -6 V7 M-4 -3 H4 M-6 2 Q-5 8 0 8 Q5 8 6 2", "#2f353d", 1.8) + C(0, -7.5, 1.8, "none", ' stroke="#2f353d" stroke-width="1.2"')) + "</g>";
+        return s;
+    }
+
+    /* ---- отданный якорь с цепью ---- */
+    function anchorRig(xs) {
+        const ax = xs + 90, ay = bed(ax) + 3;
+        const from = [xs + 51, SEA - 7], ring = [ax - 13.7, ay - 47.5], ctrl = [from[0] + 2, ring[1] + 4];
+        let s = "";
+        let prev = from;
+        for (let i = 1; i <= 17; i++) {
+            const p = quad(from, ctrl, ring, i / 17);
+            const mx = (p[0] + prev[0]) / 2, my = (p[1] + prev[1]) / 2, a = Math.atan2(p[1] - prev[1], p[0] - prev[0]) * 57.3;
+            s += i % 2 ? E(0, 0, 4.4, 2.8, "none", ' stroke="#2b3138" stroke-width="1.7" transform="translate(' + n(mx) + " " + n(my) + ") rotate(" + n(a) + ')"')
+                       : S("M-4 0 H4", "#4c555f", 2.4, ' transform="translate(' + n(mx) + " " + n(my) + ") rotate(" + n(a) + ')"');
+            prev = p;
+        }
+        let a = "";
+        a += S("M0 -37 V1", "#252b33", 7) + S("M-1 -35 V-2", "#8a96a3", 1.6);
+        a += S("M-18 -31 H18", "#4a2f19", 6) + S("M-17 -32.5 H17", "#a9784a", 1.2) + S("M-11 -34 v6 M11 -34 v6", "#252b33", 2.2) + C(-19, -31, 3, "#252b33") + C(19, -31, 3, "#252b33");
+        a += S("M-22 -13 C-20 0 -9 5 0 5 C9 5 20 0 22 -13", "#252b33", 6.5) + S("M-19 -8 C-15 0 -8 3 -2 3", "#8a96a3", 1.4);
+        a += P("M-24 -22 L-30 -7 L-22 -11 L-15 -7 Z M24 -22 L30 -7 L22 -11 L15 -7 Z", "#2f363f", ' stroke="#161a20" stroke-width="1" stroke-linejoin="round"');
+        a += S("M-24 -19 L-27 -10 M24 -19 L21 -11", "#98a4b2", 1);
+        a += C(0, -43, 6.5, "none", ' stroke="#252b33" stroke-width="3.2"') + S("M-4 -46 a6 6 0 0 1 6 -2", "#a8b4c0", 1.2);
+        a += S("M-4 -39 q4 4 8 0 M-3 -36 q3 3 7 0", "#c8a56b", 2);
+        a += C(0, -23, 1.5, "#b5622f") + C(1.5, -8, 1.8, "#b5622f", ' opacity=".8"') + C(-9, 3, 1.4, "#b5622f") + C(12, 1, 1.1, "#d8d3c4") + C(14, -1.5, .8, "#d8d3c4");
+        s += at(ax, ay, a, " rotate(-16) scale(1.15)");
+        /* взрытый песок и пузыри вокруг лап */
+        s += P("M" + n(ax - 28) + " " + n(ay + 6) + " q8 -10 16 -3 q8 -9 17 -2 q10 -10 22 5 Z", "url(#sbSand)", ' stroke="#a97f45" stroke-width=".7"');
+        for (let i = 0; i < 9; i++) s += at(ax - 26 + i * 6.5, ay - 4 - (i % 3) * 6, anim("sb-bubble", C(0, 0, 1.2 + (i % 3) * .7, "none", ' stroke="#eafcff" stroke-width=".8"'), 2.6 + (i % 4) * .5, i * .45));
+        return '<g class="sb-anchor"><g class="sb-drop">' + s + "</g></g>";
+    }
+
+    /* ---- вся сцена ---- */
+    function build(width) {
+        W = width;
+        const cx = W - 340;                  // центр острова
+        const xs = 114, xe = W - 630;        // корабль: начало и конец пути
+        geo = { xs: xs, xe: xe };
+        const ne = W - 59, ns = ne - 46, sh = ns - 116;
+        const body = "M66 46 H" + sh + " C" + (sh + 42) + " 46 " + (sh + 48) + " 66 " + (sh + 74) + " 106 C" + (sh + 86) + " 126 " + (sh + 96) + " 138 " + ns + " 138 H" + ne + " V202 H" + ns + " C" + (sh + 96) + " 202 " + (sh + 86) + " 214 " + (sh + 74) + " 234 C" + (sh + 48) + " 274 " + (sh + 42) + " 294 " + sh + " 294 H66 C34 294 20 272 20 240 V100 C20 68 34 46 66 46 Z";
+        const clearOfAnchor = x => Math.abs(x - (xe + 90)) > 46;
+        const clearOfIsland = x => x < cx - 190 || x > cx + 180;
+        const grad = (id, stops, extra) => '<linearGradient id="' + id + '" ' + (extra || 'x1="0" y1="0" x2="0" y2="1"') + ">" + stops.map(t => '<stop offset="' + t[0] + '" stop-color="' + t[1] + '" stop-opacity="' + (t[2] === undefined ? 1 : t[2]) + '"/>').join("") + "</linearGradient>";
+
+        let s = "<defs>" + '<clipPath id="sbIn"><path d="' + body + '"/></clipPath><clipPath id="sbUnder"><rect x="0" y="' + (SEA - 12) + '" width="' + W + '" height="200"/></clipPath>' +
+            grad("sbSea", [[0, "#7fd8f2", .72], [.45, "#45acd8", .8], [1, "#216796", .92]]) +
+            grad("sbSurf", [[0, "#6fd3f0", .46], [.35, "#35a9da", .31], [.7, "#2390c6", .29], [1, "#1a6fa6", .33]]) +
+            grad("sbSand", [[0, "#f7e2a8"], [1, "#c39656"]]) +
+            grad("sbCliff", [[0, "#b09568"], [.4, "#766250"], [1, "#4d4540"]]) +
+            grad("sbRock", [[0, "#b4bac2"], [1, "#5d646f"]]) +
+            grad("sbRay", [[0, "#e8fbff", .38], [1, "#e8fbff", 0]]) +
+            grad("sbHull", [[0, "#b06d33"], [.55, "#7d4a24"], [1, "#4a2915"]]) +
+            grad("sbSail", [[0, "#fffdf4"], [.65, "#f2e6c6"], [1, "#d5c198"]], 'x1="0" y1="0" x2="1" y2="0"') +
+            grad("sbCork", [[0, "#e0b57a"], [1, "#8a5a2e"]]) +
+            grad("sbWood", [[0, "#9a6132"], [1, "#4f2c14"]]) +
+            grad("sbGlass", [[0, "#a9d8e8", .42], [.28, "#d5eef5", .08], [.78, "#bfe3ee", .06], [1, "#6fb3cc", .42]]) +
+            '<radialGradient id="sbNut" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b5813f"/><stop offset="1" stop-color="#5a3716"/></radialGradient></defs>';
+
+        /* тень и деревянные подставки */
+        s += E(W / 2, 321, W / 2 - 60, 7, "#0a1526", ' opacity=".12"');
+        [150, W - 330].forEach(x => {
+            s += at(x, 0, P("M-52 318 L-44 280 Q0 308 44 280 L52 318 Z", "url(#sbWood)", ' stroke="#3d2211" stroke-width="1.2" stroke-linejoin="round"') + P("M-60 318 H60 V325 H-60 Z", "#5d371b", ' stroke="#3d2211" stroke-width="1"') + S("M-38 296 Q0 316 38 296 M-44 308 Q0 322 44 308", "#c58d55", .8, ' opacity=".6"') + C(-40, 311, 2, "#e2b866") + C(40, 311, 2, "#e2b866"));
+        });
+
+        s += P(body, "url(#sbGlass)");
+        s += '<g clip-path="url(#sbIn)">';
+
+        /* --- небо внутри бутылки --- */
+        seed = 31;
+        s += '<rect class="sb-sky" x="0" y="40" width="' + W + '" height="' + (SEA - 40) + '"/>';
+        s += '<g class="sb-day">' + C(250, 76, 21, "#ffe27a", ' opacity=".25"') + C(250, 76, 12.5, "#ffd94d") + "</g>";
+        s += '<g class="sb-night">' + P("M256 65 a14 14 0 1 0 6 23 a11 11 0 0 1 -6 -23 Z", "#f4eec8");
+        for (let i = 0; i < W / 22; i++) s += anim("sb-twinkle", C(rnd(30, W - 80), rnd(52, 128), rnd(.5, 1.3), "#fff"), rnd(2, 4.5), rnd(0, 4));
+        s += "</g>";
+        for (let x = 90, i = 0; x < W - 200; x += rnd(190, 270), i++) {
+            const c = E(-16, 3, 17, 8, "#fff") + E(2, -3, 17, 12, "#fff") + E(20, 3, 19, 8, "#fff") + E(3, 7, 33, 5, "#fff");
+            s += at(x, rnd(66, 100), anim("sb-drift", c, rnd(18, 30), rnd(0, 20)), " scale(" + n(rnd(.6, 1)) + ")").replace("<g ", '<g class="sb-cloud" ');
+        }
+        [[.2, 92], [.23, 104], [.46, 72], [.485, 84], [.62, 98]].forEach((g, i) => {
+            s += at(g[0] * W, g[1], anim("sb-float", S("M-8 1 Q-4 -5 0 0 Q4 -5 8 1", "#50657f", 1.5), 3 + i * .4, i));
+        });
+
+        /* --- толща воды --- */
+        s += P("M0 " + SEA + " H" + W + " V300 H0 Z", "url(#sbSea)");
+        /* дальние скалы и водоросли */
+        let far = "M0 300 V262";
+        seed = 55;
+        for (let x = 0; x < W + 60; x += rnd(36, 70)) far += " Q" + n(x + 12) + " " + n(rnd(216, 254)) + " " + n(x + 34) + " " + n(rnd(246, 268));
+        s += P(far + " V300 Z", "#0f4e72", ' opacity=".42"');
+        for (let x = 46; x < W - 60; x += rnd(34, 62)) s += at(x, 264, anim("sb-sway", S("M0 4 q-7 -14 0 -26 t0 -" + n(rnd(18, 38)), "#0c5560", 2.4, ' opacity=".5"'), rnd(5, 8), rnd(0, 6)));
+        /* лучи света */
+        for (let x = 70; x < W - 100; x += rnd(95, 175)) {
+            const w = rnd(10, 26);
+            s += anim("sb-ray", P("M" + n(x) + " " + SEA + " h" + n(w) + " l" + n(w + 24) + " 100 h-" + n(w * 2) + " Z", "url(#sbRay)"), rnd(4, 8), rnd(0, 6));
+        }
+        s += anim("sb-wave", P(wave(SEA - 5, 7, 40, true), "#a6e4f7", ' opacity=".6"'), 6.5, 0).replace('class="sb-wave"', 'class="sb-wave sb-rev"');
+
+        s += islandBase(cx);
+
+        /* --- дно --- */
+        let floor = "M0 300 V" + n(bed(0));
+        for (let x = 10; x <= W + 10; x += 10) floor += " L" + x + " " + n(bed(x));
+        s += P(floor + " V300 Z", "url(#sbSand)", ' stroke="#fff0c4" stroke-width="1.2"');
+        seed = 123;
+        for (let i = 0; i < W / 16; i++) { const x = rnd(25, W - 80), y = bed(x) + rnd(7, 24); s += S("M" + n(x) + " " + n(y) + " q6 -3 12 0 t12 0", pick(["#b88c4e", "#fff0c4"]), .8, ' opacity=".7"'); }
+        for (let i = 0; i < W / 2.4; i++) { const x = rnd(22, W - 70); s += C(x, bed(x) + rnd(2, 28), rnd(.4, 1.2), pick(["#a97c3f", "#fbe9b8", "#c79a55", "#8d6a3a"])); }
+
+        /* растения и кораллы по всему дну */
+        seed = 2026;
+        const makers = [
+            x => ribbon(x, bed(x) + 3, rnd(36, 58), pick(["#2f9e5b", "#6aaf3d", "#1f8a70"])),
+            x => coralBranch(x, bed(x) + 4),
+            x => rock(x, bed(x) + 4, rnd(12, 21), rnd(11, 20), true),
+            x => weed(x, bed(x) + 3, rnd(40, 68), pick(["#2e8b57", "#4a9d4f", "#7a9a2e", "#1f7a63"])),
+            x => coralBrain(x, bed(x) + 4),
+            x => coralFan(x, bed(x) + 3),
+            x => anemone(x, bed(x) + 3),
+            x => weed(x, bed(x) + 3, rnd(26, 50), "#3c8f62") + weed(x + 9, bed(x) + 5, rnd(20, 34), "#68a83f"),
+            x => sponge(x, bed(x) + 4)
+        ];
+        for (let x = 48, i = 0; x < W - 105; x += rnd(27, 40), i++) if (clearOfAnchor(x) && clearOfIsland(x)) s += makers[i % makers.length](x);
+        for (let x = 40; x < W - 90; x += rnd(22, 46)) if (clearOfAnchor(x)) s += ribbon(x, bed(x) + 8, rnd(9, 17), pick(["#3a9a4c", "#79b648", "#2a8068"]));
+        for (let x = 30; x < W - 80; x += rnd(9, 22)) s += pebble(x, bed(x) + rnd(clearOfAnchor(x) ? 5 : 14, 21), rnd(1.8, 5.2));
+        for (let x = 70, i = 0; x < W - 130; x += rnd(66, 108), i++) {
+            const y = bed(x) + rnd(11, 19);
+            s += [() => starfish(x, y, rnd(6, 9), pick(["#f0794a", "#e4556b", "#f4a63a"])), () => scallop(x, y + 2), () => snail(x, y)][i % 3]();
+        }
+        s += chest(W * .36, bed(W * .36) + 5) + amphora(W * .13, bed(W * .13) + 5) + crab(W * .235, bed(W * .235) + 11, .8) + crab(W * .535, bed(W * .535) + 14, .65);
+
+        s += at(0, (SEA + 4) * .1, islandTop(cx), " scale(1 .9)");
+
+        /* --- рыбы, медузы, пузыри --- */
+        seed = 88;
+        for (let x = W * .09; x < W - 150; x += rnd(105, 165)) {
+            const kind = pick([["#ff8a2b", "#fff"], ["#ffd93b", "#4a5568"], ["#4aa8ff", "#12356e"], ["#ff6f91", "#fff"], ["#b9f27c", "#2f6b3a"]]);
+            const y = rnd(202, 234), dur = rnd(11, 19), delay = rnd(0, 12);
+            if (!(x > cx - 150 && x < cx + 140)) s += fish(x, y, n(rnd(.75, 1.05)), kind[0], kind[1], dur, delay);
+        }
+        for (let i = 0; i < 9; i++) s += fish(W * .52 + (i % 3) * 15 + i * 2, 196 + Math.floor(i / 3) * 8 + (i % 2) * 3, .45, "#cfe6f5", "#5d85a8", 14, 2 + (i % 4) * .15);
+        s += jelly(W * .17, 214, "#e6a8ff") + jelly(W * .43, 207, "#ffb3c7");
+        for (let x = 60; x < W - 100; x += rnd(38, 84)) {
+            const y = rnd(228, 262), dur = rnd(3.5, 7), delay = rnd(0, 6);
+            for (let k = 0; k < 3; k++) s += at(x + k * 3 - 3, y - k * 6, anim("sb-bubble", C(0, 0, 2.4 - k * .6, "#ffffff22", ' stroke="#eafcff" stroke-width=".8"'), dur, delay + k * .3));
+        }
+
+        /* --- якорь, корабль и вода поверх всего, что под поверхностью --- */
+        s += anchorRig(xe);
+        s += '<g id="sbShip"><g class="sb-bob"><g transform="scale(.9)">' + ship() + "</g></g></g>";
+        s += anim("sb-wave", P(wave(SEA, 8, 40, false) + " V300 H-160 Z", "url(#sbSurf)") + S(wave(SEA, 8, 40, false), "#f2fdff", 1.8), 4, 0);
+        s += anim("sb-wave", S(wave(SEA + 8, 5, 20, false), "#d8f6ff", .9, ' stroke-dasharray="9 23" opacity=".8"'), 5.5, 1);
+        seed = 71;
+        for (let x = 45; x < W - 70; x += rnd(48, 92)) {
+            if (x > cx - 145 && x < cx + 145) continue;
+            const curl = S("M-9 1 Q-3 -6 4 -3 Q8 -1 5 1 Q4 -1 2 -1", "#fff", 1.4) + C(9, -3, .9, "#fff") + C(-12, 2, .7, "#fff");
+            s += at(x, SEA - rnd(0, 2), anim("sb-float", curl, rnd(2.2, 3.8), rnd(0, 3)));
+            if (rnd(0, 1) > .55) s += at(x + rnd(14, 30), SEA + rnd(4, 10), anim("sb-twinkle", S("M-3 0 H3 M0 -2 V2", "#fff", .9), rnd(1.6, 3), rnd(0, 3)));
+        }
+        /* пена у берега */
+        const foam = (x, dir) => anim("sb-foam", S("M" + x + " " + (SEA + 2) + " q" + dir * 8 + " -5 " + dir * 15 + " 0 q" + dir * 6 + " -4 " + dir * 12 + " 1", "#fff", 2.4) + S("M" + (x - dir * 12) + " " + (SEA + 6) + " q" + dir * 7 + " -4 " + dir * 13 + " 0", "#fff", 1.4) + C(x + dir * 5, SEA - 3, 1.3, "#fff") + C(x - dir * 6, SEA + 1, 1, "#fff"), 2.8, dir > 0 ? 0 : 1.4);
+        s += foam(cx - 142, 1) + foam(cx + 140, -1);
+        s += S("M" + (cx - 116) + " " + (SEA + 1) + " q14 4 30 1 t34 0 t36 1 t34 -1 t38 0 t40 0", "#eafcff", 1.3, ' stroke-dasharray="14 9" opacity=".85"');
+        /* след за кормой и брызги у носа */
+        s += '<g id="sbWake"><g class="sb-foam" style="animation-duration:1.8s">' + S("M-70 3 q-10 -4 -18 0 t-18 1 M-66 9 q-10 -3 -20 1 t-22 0", "#fff", 1.7) + S("M60 2 q8 -9 16 -2 q4 4 -1 5 M66 6 q8 -4 15 2", "#fff", 1.9) + C(79, -6, 1.4, "#fff") + C(84, -1, 1, "#fff") + C(-96, -2, 1, "#fff") + "</g></g>";
+
+        s += "</g>";
+
+        /* --- стекло, блики, горлышко и пробка --- */
+        s += P(body, "none", ' stroke="#5f9fbd" stroke-width="3.6" stroke-linejoin="round"');
+        s += S("M68 50.5 H" + (sh - 4), "#fff", 1.2, ' opacity=".55"');
+        s += S("M74 61 H" + n(W * .36), "#fff", 6.5, ' opacity=".55"') + S("M" + n(W * .36 + 20) + " 61 H" + n(W * .36 + 48), "#fff", 6.5, ' opacity=".45"') + S("M" + n(W * .62) + " 58 H" + (sh - 30), "#fff", 3, ' opacity=".4"');
+        s += S("M35 100 V212", "#fff", 5, ' opacity=".48"') + S("M44 118 V146", "#fff", 2, ' opacity=".4"');
+        s += S("M80 284 H" + n(W * .42) + " M" + n(W * .7) + " 284 H" + (sh - 20), "#fff", 2.6, ' opacity=".28"');
+        s += S("M" + (sh + 18) + " 64 C" + (sh + 42) + " 78 " + (sh + 54) + " 104 " + (sh + 70) + " 126", "#fff", 4, ' opacity=".55"') + S("M" + (sh + 22) + " 276 C" + (sh + 42) + " 266 " + (sh + 56) + " 244 " + (sh + 64) + " 230", "#fff", 2.4, ' opacity=".35"');
+        s += S("M" + (ns + 2) + " 148 H" + (ne - 8), "#fff", 4, ' opacity=".6"');
+        s += P("M" + (ne - 4) + " 146 L" + (ne + 34) + " 150 Q" + (ne + 39) + " 170 " + (ne + 34) + " 190 L" + (ne - 4) + " 194 Z", "url(#sbCork)", ' stroke="#6e4522" stroke-width="1.3" stroke-linejoin="round"');
+        seed = 9;
+        for (let i = 0; i < 26; i++) s += E(rnd(ne + 6, ne + 32), rnd(155, 186), rnd(.6, 2), rnd(.5, 1.3), "#6f4522", ' opacity=".6"');
+        s += S("M" + (ne + 27) + " 150 Q" + (ne + 31) + " 170 " + (ne + 27) + " 190", "#6e4522", .9, ' opacity=".6"');
+        s += '<rect x="' + (ne - 10) + '" y="133" width="13" height="74" rx="5" fill="#bfe3ee" fill-opacity=".55" stroke="#5f9fbd" stroke-width="2.5"/>' + S("M" + (ne - 6) + " 140 V170", "#fff", 2, ' opacity=".7"');
+        for (let i = 0; i < 4; i++) s += S("M" + (ns + 8 + i * 5.5) + " 137 q2 33 0 66", i % 2 ? "#a37c46" : "#c39d63", 4.4);
+        const knot = ns + 18;
+        s += S("M" + knot + " 196 q-10 16 -5 32 M" + knot + " 196 q8 14 4 28", "#b08a52", 2.4) + C(knot, 198, 5, "#b08a52", ' stroke="#7c5c30" stroke-width="1"') + S("M" + (knot - 5) + " 228 l-3 8 m3 -8 l1 9 M" + (knot + 4) + " 224 l-2 8 m2 -8 l3 7", "#b08a52", 1.2);
+        svg.setAttribute("viewBox", "0 30 " + W + " 300");
+        svg.innerHTML = s;
+    }
+    function wave(y, amp, len, closed) {
+        let d = "M-160 " + y + " ";
+        for (let x = -160; x < W + 160; x += len * 2) d += "q" + len / 2 + " " + (-amp) + " " + len + " 0 t" + len + " 0 ";
+        return closed ? d + "V" + (y + 18) + " H-160 Z" : d;
+    }
+
+    /* ---- таймер и движение ---- */
+    const two = v => String(v).padStart(2, "0");
+    const msLeft = () => test !== null && !isNaN(+test) ? Math.max(0, +test) * 864e5 : Math.max(0, TARGET - Date.now());
+
+    function place() {
+        const ms = msLeft();
+        const done = 1 - Math.min(1, ms / 864e5 / FULL_DAYS);   // 0 — начало пути, 1 — у острова
+        const x = geo.xs + done * (geo.xe - geo.xs);
+        const move = "translate(" + x.toFixed(2) + " " + SEA + ")";
+        svg.querySelector("#sbShip").setAttribute("transform", move);
+        svg.querySelector("#sbWake").setAttribute("transform", move);
+        box.classList.toggle("arrived", ms === 0);
+        svg.setAttribute("aria-label", ms === 0 ? "Корабль доплыл до острова и отдал якорь" : "Кораблик в бутылке плывёт к острову, пройдено " + Math.floor(done * 100) + "% пути");
+    }
+    function tick() {
+        const s = Math.floor(msLeft() / 1000);
+        const str = two(Math.floor(s / 86400)) + ":" + two(Math.floor(s / 3600) % 24) + ":" + two(Math.floor(s / 60) % 60) + ":" + two(s % 60);
+        time.innerHTML = str.replace(/\d/g, '<span class="d">$&</span>');
+        title.setAttribute("aria-label", "До региона дней: " + Math.floor(s / 86400));
+        place();
+    }
+    /* одинаковая ширина всех цифр, чтобы строка не дрожала каждую секунду */
+    function digitWidth() {
+        const ctx = document.createElement("canvas").getContext("2d");
+        ctx.font = "600 100px " + getComputedStyle(title).fontFamily;
+        let w = 0;
+        for (let i = 0; i < 10; i++) w = Math.max(w, ctx.measureText(String(i)).width);
+        title.style.setProperty("--dw", (w / 100 - .045).toFixed(3) + "em"); // −.045em — межбуквенный интервал заголовка
+    }
+    function layout() {
+        const width = Math.max(MIN_W, Math.round(box.clientWidth / UNIT));
+        if (Math.abs(width - W) > 2) { build(width); place(); }
+    }
+    layout(); digitWidth(); tick();
+    if (document.fonts) document.fonts.ready.then(digitWidth);
+    window.addEventListener("resize", layout);
+    setInterval(tick, 1000);
+})();
+
+/* печать: раскрыть складки, светлая тема */
+let themeBeforePrint = null;
+window.addEventListener("beforeprint", () => {
+    themeBeforePrint = document.documentElement.getAttribute("data-theme");
+    document.documentElement.setAttribute("data-theme", "light");
+    document.querySelectorAll("details").forEach(d => { d.dataset.wasOpen = d.open ? "1" : ""; d.open = true; });
+});
+window.addEventListener("afterprint", () => {
+    if (themeBeforePrint) document.documentElement.setAttribute("data-theme", themeBeforePrint);
+    document.querySelectorAll("details").forEach(d => { d.open = !!d.dataset.wasOpen; });
+});
+</script>
+</body>
+</html>
