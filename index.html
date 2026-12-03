@@ -462,11 +462,13 @@ details.fold .codeblock { margin: 0; border: 0; border-radius: 0; }
 .day.is-today { box-shadow: inset 0 0 0 2px var(--accent); }
 .day.is-done.is-selected { box-shadow: 0 0 0 2px var(--accent); }
 /* Единая палитра для календаря и кнопки выполнения. */
-[data-completion="green"] { --done-bg: #eaf7ed; --done-border: #b5d9bf; --done-ink: #287648; }
-[data-completion="blue"] { --done-bg: #eaf2fe; --done-border: #b8d1f4; --done-ink: #285d9c; }
-[data-completion="orange"] { --done-bg: #fff0e9; --done-border: #f0c2ae; --done-ink: #a64c2e; }
+[data-completion="green"] { --done-bg: #f0f9f2; --done-border: #b5d9bf; --done-ink: #287648; }
+[data-completion="blue"] { --done-bg: #f0f6ff; --done-border: #b8d1f4; --done-ink: #285d9c; }
+[data-completion="yellow"] { --done-bg: #fffbed; --done-border: #e9d898; --done-ink: #80651b; }
+[data-completion="orange"] { --done-bg: #fff5f0; --done-border: #f0c2ae; --done-ink: #a64c2e; }
 [data-theme="dark"] [data-completion="green"] { --done-bg: #163426; --done-border: #38644a; --done-ink: #9ce0b1; }
 [data-theme="dark"] [data-completion="blue"] { --done-bg: #172f4a; --done-border: #3a5e87; --done-ink: #a8cfff; }
+[data-theme="dark"] [data-completion="yellow"] { --done-bg: #37301a; --done-border: #746333; --done-ink: #f1d785; }
 [data-theme="dark"] [data-completion="orange"] { --done-bg: #3a261f; --done-border: #805340; --done-ink: #ffb79b; }
 .day.is-done, .day.is-done.is-reserve { background: var(--done-bg); border-color: var(--done-border); --muted: var(--done-ink); --faint: var(--done-ink); }
 .day.is-done:hover, .day.is-done.is-selected { border-color: var(--done-ink); }
@@ -652,6 +654,33 @@ main > *:not(#calendar), .footer { max-width: 1220px; margin-left: auto; margin-
 .sb-swim{transform-origin:0 0}
 @keyframes sb-swim{0%{transform:translateX(-26px) scaleX(1)} 47%{transform:translateX(30px) scaleX(1)} 50%{transform:translateX(32px) scaleX(-1)} 97%{transform:translateX(-24px) scaleX(-1)}100%{transform:translateX(-26px) scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.ship-bottle *{animation:none!important}}
+
+/* ---------- ручная отметка и оценка усвоения ---------- */
+[data-mastery="75"] { --mastery-bg: #e4f2d3; --mastery-border: #bfd69f; }
+[data-mastery="80"] { --mastery-bg: #dff3e3; --mastery-border: #b5d9bf; }
+[data-mastery="85"] { --mastery-bg: #dceefa; --mastery-border: #b3d5ed; }
+[data-mastery="90+"] { --mastery-bg: #eee3fa; --mastery-border: #d6c0ef; }
+.day-actions { display: grid; gap: 9px; margin-top: 16px; }
+.day-actions .done-btn { margin: 0; width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.action-main { min-width: 0; }
+.action-main small { display: block; font-size: 11.5px; line-height: 1.4; margin-top: 2px; }
+.action-chevron { width: 14px; height: 14px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; transition: transform .16s ease; }
+[aria-expanded="true"] .action-chevron { transform: rotate(180deg); }
+.action-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.action-menu[hidden] { display: none; }
+.action-menu .choice { display: block; text-align: center; min-height: 42px; padding: 7px 6px; line-height: 1.3; font-size: 12.5px; }
+.choice[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; font-weight: 600; }
+.day-actions .done-btn[data-mastery] { background: var(--mastery-bg); border-color: var(--mastery-border); color: #121b20; }
+.day-actions .done-btn[data-mastery]:hover { background: var(--mastery-bg); border-color: #65717c; }
+.action-menu .clear-choice { grid-column: 1 / -1; border: 0; background: transparent; color: var(--muted); padding: 5px; font-size: 12px; cursor: pointer; text-align: center; }
+.action-menu .clear-choice:hover { color: var(--text); text-decoration: underline; }
+.day-mastery { grid-column: 2; grid-row: 4; align-self: end; justify-self: end; display: inline-flex; align-items: center; justify-content: center; background: var(--mastery-bg); color: #101318; border: 1px solid var(--mastery-border); border-radius: 5px; padding: 2px 5px; font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+    .day-mastery { grid-column: 1 / -1; font-size: 9.5px; padding: 2px 3px; }
+    .day.is-rated .day-dots { grid-row: 3; }
+}
+@media print { .day-mastery { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
 </style>
 </head>
 <body>
@@ -809,34 +838,52 @@ function daysWord(n) { const a = n % 10, b = n % 100; return a === 1 && b !== 11
 const TODAY = (function () { const n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); })();
 const DONE_KEY = "plan7-done";
 const DONE = new Map();
-const COMPLETION_COLORS = ["green", "blue", "orange"];
+const COMPLETION_OPTIONS = [
+    { day: 1, label: "Первый день", color: "green" },
+    { day: 2, label: "Второй день", color: "blue" },
+    { day: 3, label: "Третий день", color: "yellow" },
+    { day: 4, label: "Четвёртый день и позже", color: "orange" }
+];
+const MASTERY_OPTIONS = ["75", "80", "85", "90+"];
+function masteryLabel(v) { return v === "90+" ? "90%+" : v + "%"; }
+function legacyDay(iso, record) {
+    if (record?.color === "orange") return 4;
+    if (record?.color === "yellow") return 3;
+    if (record?.color !== "green") return 2;
+    const d = dateObj(iso);
+    return Number.isFinite(record.at) && record.at >= new Date(d.getFullYear(), d.getMonth(), d.getDate() + 2, 8).getTime() ? 3 : 1;
+}
 try {
     const saved = JSON.parse(localStorage.getItem(DONE_KEY) || "[]");
     if (Array.isArray(saved)) saved.forEach(x => {
-        // В старой версии сохранялась только дата дня, без времени выполнения.
-        if (typeof x === "string" && byDate.has(x)) DONE.set(x, null);
-        else if (Array.isArray(x) && byDate.has(x[0])) {
-            const record = x[1];
-            DONE.set(x[0], record && Number.isFinite(record.at) && COMPLETION_COLORS.includes(record.color) ? record : null);
-        }
+        const iso = typeof x === "string" ? x : Array.isArray(x) ? x[0] : null;
+        if (!byDate.has(iso)) return;
+        const old = Array.isArray(x) ? x[1] : null;
+        const option = COMPLETION_OPTIONS.find(o => o.day === old?.day) || COMPLETION_OPTIONS[legacyDay(iso, old) - 1];
+        const record = { day: option.day, color: option.color };
+        if (Number.isFinite(old?.at)) record.at = old.at;
+        if (MASTERY_OPTIONS.includes(old?.mastery)) record.mastery = old.mastery;
+        DONE.set(iso, record);
     });
 } catch (e) {}
-function completionColor(iso, now = new Date()) {
-    const day = dateObj(iso);
-    // Календарные границы по местному времени устройства, включая смену месяца/года и DST.
-    const cutoff = offset => new Date(day.getFullYear(), day.getMonth(), day.getDate() + offset, 8, 0, 0, 0);
-    if (now < cutoff(1)) return "green";
-    if (now < cutoff(2)) return "blue";
-    if (now < cutoff(3)) return "green";
-    return "orange";
+function doneColor(iso) { return DONE.get(iso)?.color || "blue"; }
+function saveDone() { try { localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(DONE))); } catch (e) {} }
+function masteryBadge(value) {
+    return '<span class="day-mastery" data-mastery="' + value + '" title="Усвоение: ' + masteryLabel(value) + '">' + masteryLabel(value) + '</span>';
 }
-function doneColor(iso) {
-    // Старые отметки без времени сохраняют исходный синий статус.
-    return DONE.has(iso) ? (DONE.get(iso)?.color || "blue") : completionColor(iso);
-}
-function updateDoneButton() {
-    const db = document.getElementById("doneBtn");
-    if (db && db.dataset.date) db.dataset.completion = doneColor(db.dataset.date);
+function dayTopic(data) { return '<span class="day-topic"><svg class="ic"><use href="#' + iconFor(data) + '"/></svg></span>'; }
+function syncCalendarDay(btn, iso) {
+    const record = DONE.get(iso), data = byDate.get(iso);
+    const rated = !!record?.mastery;
+    btn.classList.toggle("is-done", !!record);
+    btn.classList.toggle("is-rated", rated);
+    if (record) btn.dataset.completion = record.color;
+    else delete btn.dataset.completion;
+    const current = btn.querySelector(".day-topic, .day-mastery");
+    const replacement = rated ? masteryBadge(record.mastery) : dayTopic(data);
+    if (current) current.outerHTML = replacement;
+    else btn.insertAdjacentHTML("beforeend", replacement);
+    btn.setAttribute("aria-label", fmtDate(iso) + ", " + data.t + ", " + (data.reg ? "регион" : data.h ? hoursText(data.h) : "резерв") + (record ? ", выполнен: " + COMPLETION_OPTIONS[record.day - 1].label : "") + (rated ? ", усвоение: " + masteryLabel(record.mastery) : ""));
 }
 const THEME_KEY = "plan7-theme-v2";
 const DAY_KEY = "plan7-day";
@@ -950,8 +997,9 @@ function buildCalendar() {
                 '<span class="day-num">' + pad(day) + "</span>" +
                 '<span class="day-hours">' + (data.h ? fmtN(data.h) + " ч" : "—") + "</span>" +
                 titleHtml +
-                '<span class="day-topic"><svg class="ic"><use href="#' + iconFor(data) + '"/></svg></span>' +
+                dayTopic(data) +
                 '<span class="day-dots">' + dotsFor(data) + "</span>";
+            syncCalendarDay(btn, iso);
             grid.appendChild(btn);
         }
         frag.appendChild(wrap);
@@ -997,27 +1045,58 @@ function renderDetail(iso) {
         sourcesLine(d) +
         '<ul class="detail-items">' + items.join("") + "</ul>" +
         (q.length ? '<p class="detail-hint" style="margin-top:14px">Вопрос дня: «' + esc(q[0]) + '»</p>' : "") +
-        (d.reg ? "" : '<button type="button" class="done-btn" id="doneBtn" data-date="' + iso + '" data-completion="' + doneColor(iso) + '" aria-pressed="' + DONE.has(iso) + '">' + (DONE.has(iso) ? "День выполнен ✓" : "Отметить день выполненным") + "</button>") +
+        (d.reg ? "" : renderDayActions(iso)) +
         '<div class="detail-foot"><span>' + dayNo + "</span><span>Неделя " + d.w + "</span></div>";
-    const db = document.getElementById("doneBtn");
-    if (db) db.addEventListener("click", () => toggleDone(iso));
+    bindDayActions(iso);
     fitDetail();
 }
-function toggleDone(iso) {
-    if (DONE.has(iso)) DONE.delete(iso);
-    else {
-        const now = new Date();
-        DONE.set(iso, { at: now.getTime(), color: completionColor(iso, now) });
-    }
-    try { localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(DONE))); } catch (e) {}
-    const btn = document.querySelector('.day[data-date="' + iso + '"]');
-    if (btn) {
-        btn.classList.toggle("is-done", DONE.has(iso));
-        if (DONE.has(iso)) btn.dataset.completion = doneColor(iso);
-        else delete btn.dataset.completion;
-    }
-    renderDetail(iso); buildHours();
-    const nb = document.getElementById("doneBtn"); if (nb) nb.focus();
+function renderDayActions(iso) {
+    const record = DONE.get(iso);
+    const option = record && COMPLETION_OPTIONS[record.day - 1];
+    const mastery = record?.mastery;
+    const arrow = '<svg class="action-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
+    const main = (id, label, attr, status) => '<button type="button" class="done-btn" id="' + id + '" aria-expanded="false" aria-controls="' + id + 'Menu"' + attr + '><span class="action-main">' + label + (status ? '<small>' + status + '</small>' : '') + '</span>' + arrow + '</button>';
+    const clear = (type, label) => '<button type="button" class="clear-choice" data-clear="' + type + '">' + label + '</button>';
+    return '<div class="day-actions">' +
+        main("doneBtn", "Отметить день выполненным", option ? ' data-completion="' + option.color + '"' : '', option?.label) +
+        '<div class="action-menu" id="doneBtnMenu" hidden>' + COMPLETION_OPTIONS.map(o => '<button type="button" class="done-btn choice" data-completion="' + o.color + '" data-choice-day="' + o.day + '" aria-pressed="' + (o.day === record?.day) + '">' + o.label + '</button>').join('') + (record ? clear("done", "Снять отметку о выполнении") : '') + '</div>' +
+        (record ? main("masteryBtn", "Оценить усвоение", mastery ? ' data-mastery="' + mastery + '"' : '', mastery ? masteryLabel(mastery) : '') +
+        '<div class="action-menu" id="masteryBtnMenu" hidden>' + MASTERY_OPTIONS.map(v => '<button type="button" class="done-btn choice" data-mastery="' + v + '" data-choice-mastery="' + v + '" aria-pressed="' + (v === mastery) + '">' + masteryLabel(v) + '</button>').join('') + (mastery ? clear("mastery", "Снять оценку") : '') + '</div>' : '') + '</div>';
+}
+function bindDayActions(iso) {
+    const host = detailEl.querySelector(".day-actions");
+    if (!host) return;
+    host.addEventListener("click", e => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.id === "doneBtn" || btn.id === "masteryBtn") {
+            const open = btn.getAttribute("aria-expanded") !== "true";
+            host.querySelectorAll("[aria-expanded]").forEach(b => b.setAttribute("aria-expanded", "false"));
+            host.querySelectorAll(".action-menu").forEach(m => m.hidden = true);
+            btn.setAttribute("aria-expanded", String(open));
+            document.getElementById(btn.id + "Menu").hidden = !open;
+            if (open) document.getElementById(btn.id + "Menu").scrollIntoView({block:"nearest"});
+            return;
+        }
+        let focus = "doneBtn";
+        if (btn.dataset.choiceDay) {
+            const option = COMPLETION_OPTIONS.find(o => o.day === Number(btn.dataset.choiceDay));
+            if (!option) return;
+            DONE.set(iso, { ...DONE.get(iso), day: option.day, color: option.color, at: Date.now() });
+        } else if (btn.dataset.choiceMastery && DONE.has(iso) && MASTERY_OPTIONS.includes(btn.dataset.choiceMastery)) {
+            DONE.get(iso).mastery = btn.dataset.choiceMastery;
+            focus = "masteryBtn";
+        } else if (btn.dataset.clear === "done") DONE.delete(iso);
+        else if (btn.dataset.clear === "mastery" && DONE.has(iso)) { delete DONE.get(iso).mastery; focus = "masteryBtn"; }
+        else return;
+        saveDone();
+        const cell = document.querySelector('.day[data-date="' + iso + '"]');
+        if (cell) syncCalendarDay(cell, iso);
+        const scroll = detailEl.scrollTop;
+        renderDetail(iso); buildHours();
+        detailEl.scrollTop = scroll;
+        document.getElementById(focus)?.focus({preventScroll:true});
+    });
 }
 
 /* ---------- высота панели с учётом zoom ---------- */
@@ -1214,10 +1293,6 @@ buildMeta();
     select(m && byDate.has(m[1]) ? m[1] : start, false, false);
     fitDetail();
 })();
-// Даже если страница открыта в 08:00, цвет ещё не нажатой кнопки обновляется.
-setInterval(updateDoneButton, 1000);
-window.addEventListener("focus", updateDoneButton);
-document.addEventListener("visibilitychange", updateDoneButton);
 
 /* ---------- таймер до региона и бутылка с кораблём ---------- */
 (function regionBottle() {
