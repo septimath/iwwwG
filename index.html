@@ -129,6 +129,16 @@ svg { display: block; }
 .nav a { color: var(--muted); }
 .nav a:hover { color: var(--text); text-decoration: none; }
 .top-actions { display: flex; gap: 8px; }
+#sheetDialog { width: min(420px, calc(100vw - 32px)); max-height: 85vh; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: var(--surface); padding: 20px; }
+#sheetDialog::backdrop { background: rgb(0 0 0 / 35%); }
+#sheetForm { display: grid; gap: 12px; }
+#sheetForm h2, #sheetStatus { margin: 0; }
+#sheetForm label { display: grid; gap: 5px; font-size: 14px; }
+#sheetForm input:not([type="checkbox"]) { width: 100%; padding: 8px; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--faint); border-radius: 5px; }
+#sheetForm .sheet-import:not([hidden]) { display: flex; align-items: baseline; }
+#sheetStatus { font-size: 13px; color: var(--muted); }
+.sheet-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+@media print { #sheetDialog, #sheetBtn { display: none; } }
 .icon-btn {
     width: 40px; height: 40px; border-radius: 10px;
     border: 1px solid var(--line); background: var(--surface);
@@ -1169,6 +1179,9 @@ html.phone-layout:has(#phoneDayDialog[open]), .phone-layout:has(#phoneDayDialog[
     </div>
     <nav id="planNav" class="nav" aria-label="Разделы"><a href="#calendar">Календарь</a><a href="#weeks">Расписание</a><a href="#tours">Туры</a><a href="#python">Python</a><a href="#project">Проект</a><a href="#services">Источники</a><a href="#materials">Ссылки</a></nav>
     <div class="top-actions">
+        <button class="icon-btn" id="sheetBtn" type="button" aria-label="Синхронизация с Google Таблицей" title="Синхронизация с Google Таблицей">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></svg>
+        </button>
         <button class="icon-btn" id="printBtn" type="button" aria-label="Печать плана" title="Печать">
             <svg class="ic"><use href="#i-print"/></svg>
         </button>
@@ -1181,6 +1194,19 @@ html.phone-layout:has(#phoneDayDialog[open]), .phone-layout:has(#phoneDayDialog[
         </button>
     </div>
 </header>
+<dialog id="sheetDialog" aria-labelledby="sheetTitle">
+    <form id="sheetForm">
+        <h2 id="sheetTitle">Google Таблица</h2>
+        <label>Адрес Apps Script<input name="endpoint" type="url" autocomplete="off" spellcheck="false" required></label>
+        <label>Ключ синхронизации<input name="key" type="password" autocomplete="off" required></label>
+        <label class="sheet-import"><input name="importLocal" type="checkbox"> Перенести отметки из этого браузера при первом подключении</label>
+        <p id="sheetStatus" role="status"></p>
+        <div class="sheet-buttons">
+            <button class="done-btn" type="submit">Синхронизировать</button>
+            <button class="done-btn" type="button" onclick="this.closest('dialog').close()">Закрыть</button>
+        </div>
+    </form>
+</dialog>
 <main>
 <section class="hero">
 <h1 class="cd-title" id="cdTitle"><span id="cdTime">00:00:00:00</span> до региона</h1>
@@ -1392,6 +1418,7 @@ function daysWord(n) { const a = n % 10, b = n % 100; return a === 1 && b !== 11
 const TODAY = (function () { const n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); })();
 const DONE_KEY = "plan7-done";
 const DONE = new Map();
+const sheetHours = new Map();
 const COMPLETION_OPTIONS = [
     { day: 1, label: "Первый день", color: "green" },
     { day: 2, label: "Второй день", color: "blue" },
@@ -1421,7 +1448,7 @@ try {
         DONE.set(iso, record);
     });
 } catch (e) {}
-function shownHours(d) { return DONE.get(d.d)?.actualHours ?? (d.h || null); }
+function shownHours(d) { return DONE.get(d.d)?.actualHours ?? sheetHours.get(d.d) ?? (d.h || null); }
 function doneColor(iso) { return DONE.get(iso)?.color || "blue"; }
 function saveDone() { try { localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(DONE))); } catch (e) {} }
 function masteryBadge(value) {
@@ -1570,7 +1597,7 @@ function renderDetail(iso) {
     if (!d) return;
     const dt = dateObj(iso);
     const studyIdx = studyDays.findIndex(x => x.d === iso);
-    const hours = d.d === "2027-01-25" ? d.hh : shownHours(d);
+    const hours = shownHours(d) ?? (d.d === "2027-01-25" ? d.hh : null);
     const TAGS_ORDER = ["ug","py","x","pr","rep","mock"];
     const tags = TAGS_ORDER
         .filter(k => (d.mix[k] || 0) > 0)
@@ -1612,7 +1639,7 @@ function renderDayActions(iso) {
     const record = DONE.get(iso);
     const option = record && COMPLETION_OPTIONS[record.day - 1];
     const mastery = record?.mastery;
-    const actual = record?.actualHours;
+    const actual = record?.actualHours ?? sheetHours.get(iso);
     const hasActual = actual !== undefined;
     const arrow = '<svg class="action-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
     const main = (id, label, attr, status) => '<button type="button" class="done-btn" id="' + id + '" aria-expanded="false" aria-controls="' + id + 'Menu"' + attr + '><span class="action-main">' + label + (status ? '<small>' + status + '</small>' : '') + '</span>' + arrow + '</button>';
@@ -1632,8 +1659,9 @@ function renderDayActions(iso) {
 function bindDayActions(iso) {
     const host = detailEl.querySelector(".day-actions");
     if (!host) return;
-    function update(focus) {
+    function update(focus, patch) {
         saveDone();
+        progressSync.change(iso, patch);
         const cell = document.querySelector('.day[data-date="' + iso + '"]');
         if (cell) syncCalendarDay(cell, iso);
         const scroll = detailEl.scrollTop;
@@ -1650,14 +1678,14 @@ function bindDayActions(iso) {
         form.addEventListener("submit", e => {
             e.preventDefault();
             const raw = input.value.trim();
-            const rounded = Math.round(Number(raw.replace(",", ".")) * 2);
-            if (!/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(raw) || !Number.isSafeInteger(rounded)) {
+            const hours = Number(raw.replace(",", "."));
+            if (!/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(raw) || !Number.isFinite(hours)) {
                 input.setCustomValidity("Введите число часов.");
                 input.reportValidity();
                 return;
             }
-            DONE.get(iso).actualHours = rounded / 2;
-            update("actualTimeBtn");
+            DONE.get(iso).actualHours = hours;
+            update("actualTimeBtn", {hours});
         });
     }
     host.addEventListener("click", e => {
@@ -1677,20 +1705,32 @@ function bindDayActions(iso) {
             return;
         }
         let focus = "doneBtn";
+        let patch;
         if (btn.dataset.choiceDay) {
             const option = COMPLETION_OPTIONS.find(o => o.day === Number(btn.dataset.choiceDay));
             if (!option) return;
             DONE.set(iso, { ...DONE.get(iso), day: option.day, color: option.color, at: Date.now() });
+            patch = {day: option.day};
         } else if (btn.dataset.choiceMastery && DONE.has(iso) && MASTERY_OPTIONS.includes(btn.dataset.choiceMastery)) {
             DONE.get(iso).mastery = btn.dataset.choiceMastery;
             focus = "actualTimeBtn";
-        } else if (btn.dataset.clear === "done") DONE.delete(iso);
-        else if (btn.dataset.clear === "mastery" && DONE.has(iso)) { delete DONE.get(iso).mastery; focus = "masteryBtn"; }
-        else if (btn.dataset.clear === "actual" && DONE.has(iso)) {
+            patch = {mastery: btn.dataset.choiceMastery};
+        } else if (btn.dataset.clear === "done") {
+            const hours = DONE.get(iso)?.actualHours;
+            if (hours !== undefined) sheetHours.set(iso, hours);
+            DONE.delete(iso);
+            patch = {day: 0, mastery: ""};
+        } else if (btn.dataset.clear === "mastery" && DONE.has(iso)) {
+            delete DONE.get(iso).mastery;
+            focus = "masteryBtn";
+            patch = {mastery: ""};
+        } else if (btn.dataset.clear === "actual" && DONE.has(iso)) {
             delete DONE.get(iso).actualHours;
+            if (sheetHours.has(iso)) sheetHours.set(iso, byDate.get(iso).hh);
             focus = "actualTimeBtn";
+            patch = {hours: byDate.get(iso).hh};
         } else return;
-        update(focus);
+        update(focus, patch);
     });
 }
 
@@ -1897,6 +1937,155 @@ document.getElementById("prSteps").addEventListener("click", event => {
     detailEl.scrollIntoView({ block: "start" });
 });
 
+const progressSync = (() => {
+    const SETTINGS = "plan7-sheets-settings";
+    const QUEUE = "plan7-sheets-queue";
+    const CACHE = "plan7-sheets-hours";
+    const seeds = DAYS.map(d => [d.d, d.hh]);
+    const dialog = document.getElementById("sheetDialog");
+    const form = document.getElementById("sheetForm");
+    const button = document.getElementById("sheetBtn");
+    const status = document.getElementById("sheetStatus");
+    const endpoint = form.elements.endpoint;
+    const key = form.elements.key;
+    const importLocal = form.elements.importLocal;
+    const read = (name, fallback) => {
+        try { return JSON.parse(localStorage.getItem(name)) ?? fallback; }
+        catch { return fallback; }
+    };
+    let config = read(SETTINGS, null);
+    let pending = new Map(read(QUEUE, []));
+    let running = false;
+    let rerun = false;
+    let retry;
+    let message = config ? "Подключение сохранено." : "Google Таблица ещё не подключена.";
+    for (const [date, hours] of read(CACHE, [])) sheetHours.set(date, hours);
+    function showMessage(value) {
+        message = value;
+        status.textContent = value;
+        button.title = value;
+    }
+    function saveQueue() {
+        try { localStorage.setItem(QUEUE, JSON.stringify([...pending])); }
+        catch { return false; }
+        return true;
+    }
+    function change(date, patch) {
+        if (!config) return;
+        pending.set(date, {...pending.get(date), ...patch});
+        saveQueue();
+        sync();
+    }
+    function adoptRows(rows) {
+        for (const [date, day, mastery, hours] of rows) {
+            if (!byDate.has(date)) continue;
+            const patch = pending.get(date);
+            const imported = patch?.imported || {};
+            const merged = {
+                day: day || imported.day || 0,
+                mastery: mastery || imported.mastery || "",
+                hours: (hours === null || hours === imported.initialHours) && "hours" in imported ? imported.hours : hours,
+                ...patch
+            };
+            if (merged.hours === null) sheetHours.delete(date);
+            else sheetHours.set(date, merged.hours);
+            if (merged.day) {
+                const record = {day: merged.day, color: COMPLETION_OPTIONS[merged.day - 1].color};
+                if (merged.mastery) record.mastery = merged.mastery;
+                if (merged.hours !== null) record.actualHours = merged.hours;
+                DONE.set(date, record);
+            } else DONE.delete(date);
+        }
+        saveDone();
+        try { localStorage.setItem(CACHE, JSON.stringify([...sheetHours])); } catch {}
+        document.querySelectorAll(".day[data-date]").forEach(cell => syncCalendarDay(cell, cell.dataset.date));
+        if (selected && !detailEl.querySelector(".actual-time-menu input:focus")) renderDetail(selected);
+        buildHours();
+    }
+    async function sync() {
+        if (!config) return;
+        if (running) { rerun = true; return; }
+        clearTimeout(retry);
+        running = true;
+        const sent = new Map(pending);
+        const changes = [];
+        for (const [date, {imported, ...patch}] of sent) {
+            if (imported) changes.push({date, ...imported, onlyEmpty: true});
+            if (Object.keys(patch).length) changes.push({date, ...patch});
+        }
+        showMessage(sent.size ? "Сохраняю в Google Таблицу…" : "Загружаю из Google Таблицы…");
+        try {
+            const response = await fetch(config.endpoint, {
+                method: "POST",
+                credentials: "omit",
+                headers: {"Content-Type": "text/plain;charset=UTF-8"},
+                body: JSON.stringify({key: config.key, dates: seeds, changes}),
+                signal: AbortSignal.timeout(18000)
+            });
+            if (!response.ok) throw new Error("Google вернул HTTP " + response.status + ".");
+            const result = await response.json();
+            if (!result.ok) throw new Error(result.error || "Apps Script вернул ошибку.");
+            for (const [date, patch] of sent) {
+                if (pending.get(date) === patch) pending.delete(date);
+            }
+            saveQueue();
+            adoptRows(result.rows);
+            showMessage(pending.size ? "Есть отметки для отправки." : "Синхронизировано в " + new Date().toLocaleTimeString("ru-RU"));
+        } catch (error) {
+            const detail = error instanceof SyntaxError ? "Проверь ссылку /exec и доступ к веб-приложению." :
+                error.name === "TypeError" || error.name === "TimeoutError" ? "Проверь интернет и доступ к Apps Script." : error.message;
+            showMessage(detail + (pending.size ? (saveQueue() ? " Отметки ждут отправки в этом браузере." :
+                " Отметки в памяти вкладки. Оставь её открытой до отправки.") : ""));
+            if (pending.size) retry = setTimeout(sync, 60000);
+        } finally {
+            running = false;
+            if (rerun) { rerun = false; sync(); }
+        }
+    }
+    button.addEventListener("click", () => {
+        endpoint.value = config?.endpoint || "";
+        key.value = config?.key || "";
+        importLocal.closest("label").hidden = !!config;
+        importLocal.checked = false;
+        status.textContent = message;
+        dialog.showModal();
+    });
+    endpoint.addEventListener("input", () => endpoint.setCustomValidity(""));
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (running) return;
+        const address = endpoint.value.trim();
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(address)) {
+            endpoint.setCustomValidity("Нужна ссылка веб-приложения Google Apps Script, которая заканчивается на /exec.");
+            endpoint.reportValidity();
+            return;
+        }
+        if (config && config.endpoint !== address && pending.size) {
+            showMessage("Сначала отправь ожидающие отметки на прежний адрес.");
+            return;
+        }
+        const next = {endpoint: address, key: key.value.trim()};
+        try { localStorage.setItem(SETTINGS, JSON.stringify(next)); }
+        catch { showMessage("Браузер не разрешил сохранить подключение."); return; }
+        if (!config && importLocal.checked) {
+            for (const [date, record] of DONE) {
+                const imported = {day: record.day, initialHours: byDate.get(date).hh};
+                if (record.mastery) imported.mastery = record.mastery;
+                if (record.actualHours !== undefined) imported.hours = record.actualHours;
+                pending.set(date, {imported});
+            }
+            saveQueue();
+        }
+        config = next;
+        sync();
+    });
+    window.addEventListener("online", sync);
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && (!running || pending.size)) sync();
+    });
+    return {sync, change};
+})();
+
 /* ---------- init ---------- */
 buildCalendar();
 buildWeeks();
@@ -1912,6 +2101,7 @@ buildMeta();
     select(m && byDate.has(m[1]) ? m[1] : start, false, false);
     fitDetail();
 })();
+progressSync.sync();
 
 /* ---------- таймер до региона и бутылка с кораблём ---------- */
 (function regionBottle() {
