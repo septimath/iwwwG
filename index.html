@@ -1442,7 +1442,13 @@ function masteryBadge(value) {
     return '<span class="day-mastery" data-mastery="' + value + '" title="Усвоение: ' + masteryLabel(value) + '">' + masteryLabel(value) + '</span>';
 }
 function dayTopic(data) { return '<span class="day-topic"><svg class="ic"><use href="#' + iconFor(data) + '"/></svg></span>'; }
-function transferred(iso) { return (dayNotes.get(iso) || "").startsWith("Зачтено переносом."); }
+function transferNote(iso) {
+    if (iso < "2026-12-05" || iso > "2026-12-09") return "";
+    const saved = dayNotes.get(iso);
+    if (saved) return saved.startsWith("Зачтено переносом.") ? saved : "";
+    return "Зачтено переносом. Материал входит в пять ранее завершённых занятий. Отдельная оценка и фактическое время за эту часть не записаны.";
+}
+function transferred(iso) { return Boolean(transferNote(iso)); }
 function syncCalendarDay(btn, iso) {
     const record = DONE.get(iso), data = byDate.get(iso);
     const rated = !!record?.mastery;
@@ -1621,7 +1627,7 @@ function renderDetail(iso) {
         sourcesLine(d) +
         '<ul class="detail-items">' + items.join("") + "</ul>" +
         (q.length ? '<p class="detail-hint" style="margin-top:14px">Вопрос дня: «' + esc(q[0]) + '»</p>' : "") +
-        (transferred(iso) ? '<p class="detail-hint">' + esc(dayNotes.get(iso)) + "</p>" : "") + (d.reg ? "" : renderDayActions(iso)) +
+        (transferred(iso) ? '<p class="detail-hint">' + esc(transferNote(iso)) + "</p>" : "") + (d.reg ? "" : renderDayActions(iso)) +
         '<div class="detail-foot"><span>' + dayNo + "</span><span>Неделя " + d.w + "</span></div>";
     bindDayActions(iso);
     fitDetail();
@@ -1802,7 +1808,7 @@ function buildHours() {
         '<span class="track"><span class="fill" style="width:' + Math.round(s.value / max * 100) + '%"></span></span>' +
         '<span class="v">' + fmtN(s.value) + "</span></div>").join("");
     const tot = DAYS.reduce((a, d) => a + d.h, 0);
-    document.getElementById("hoursNote").textContent = "Всего " + fmtN(tot) + " часов за " + studyDays.length + " " + daysWord(studyDays.length) + " · отмечено дней: " + DAYS.filter(d => DONE.has(d.d) || transferred(d.d)).length + " из " + studyDays.length;
+    document.getElementById("hoursNote").textContent = "Всего " + fmtN(tot) + " " + hoursWord(tot) + " за " + studyDays.length + " " + daysWord(studyDays.length) + " · отмечено дней: " + DAYS.filter(d => DONE.has(d.d) || transferred(d.d)).length + " из " + studyDays.length;
 }
 
 /* ---------- туры ---------- */
@@ -2020,7 +2026,7 @@ const progressSync = (() => {
             if (merged.day) {
                 const record = {day: merged.day, color: COMPLETION_OPTIONS[merged.day - 1].color};
                 if (merged.mastery) record.mastery = merged.mastery;
-                if (merged.mastery && merged.day && merged.hours !== null) record.actualHours = merged.hours;
+                if (merged.mastery && merged.day && merged.hours !== null && (merged.timeConfirmed || date <= "2026-12-04")) record.actualHours = merged.hours;
                 DONE.set(date, record);
             } else DONE.delete(date);
         }
