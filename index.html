@@ -41,6 +41,8 @@
     --purple: #7c6ce0;
     --purple-soft: #eeeaff;
     --linux-soft: #fff3cf;
+    --review: #885ca8;
+    --review-soft: #f3e8fa;
     --red: #d95f5f;
     --red-soft: #fdecec;
     --slate: #7b8ea8;
@@ -76,6 +78,8 @@
     --purple: #c4b5fd;
     --purple-soft: rgba(196, 181, 253, .12);
     --linux-soft: #3b321f;
+    --review: #c9a4e4;
+    --review-soft: #32243d;
     --red: #fca5a5;
     --red-soft: rgba(252, 165, 165, .12);
     --slate: #a9bcd6;
@@ -381,7 +385,8 @@ details.fold .codeblock { margin: 0; border: 0; border-radius: 0; }
 .tag.x { background: var(--green-soft); border-color: transparent; }
 .tag.pr { background: var(--slate-soft); border-color: transparent; }
 .tag.mock { background: var(--accent-soft); border-color: transparent; }
-.tag.rep, .tag.reserve { background: var(--surface-3); border-color: transparent; }
+.tag.rep { background: var(--review-soft); border-color: transparent; }
+.tag.reserve { background: var(--surface-3); border-color: transparent; }
 
 /* regime */
 .rule-list { display: grid; gap: 12px; }
@@ -522,7 +527,7 @@ details.fold .codeblock { margin: 0; border: 0; border-radius: 0; }
 .detail-tags .tag.ug::before { background: var(--purple); }
 .detail-tags .tag.x::before { background: var(--green); }
 .detail-tags .tag.pr::before { background: var(--slate); }
-.detail-tags .tag.rep::before { background: var(--muted); }
+.detail-tags .tag.rep::before { background: var(--review); }
 .detail-tags .tag.reserve::before { background: var(--line-strong); }
 .detail-tags .tag.mock::before { background: var(--accent); }
 
