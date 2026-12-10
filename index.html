@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>МОШ по ИБ · 263,5 часа до финала</title>
+<title>МОШ по ИБ · План подготовки</title>
 <meta name="description" content="Календарь подготовки к МОШ по ИБ. Отбор, письменный тур и CTF.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 3l7 3v5.5c0 4.4-2.9 7.4-7 9.5-4.1-2.1-7-5.1-7-9.5V6l7-3z%27 fill=%27%2316386f%27/%3E%3C/svg%3E">
 <script>try{var _t=localStorage.getItem("plan7-theme-v2")==="dark"?"dark":"light";document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
@@ -1287,7 +1287,7 @@ html[data-theme="dark"] {
 <h1 class="cd-title" id="cdTitle"><span id="cdTime">00:00:00:00</span> до МОШ</h1>
 <figure class="ship-bottle" id="shipBottle"><svg viewBox="0 30 1450 300" role="img" aria-label="Кораблик в бутылке плывёт к острову"></svg></figure>
 <div class="hero-kicker">1 декабря 2026 — 27 февраля 2027 · МОШ по ИБ</div>
-<p class="hero-sub"><b>263,5 часа подготовки</b> до финала МОШ. Ugra — <b>50 часов</b>, включая 43 часа из плана ВсОШ. Python — <b>80 часов</b>, задачи и пробники — <b>100,5 часа</b>, воскресные и другие разборы — <b>33 часа</b>.</p>
+<p class="hero-sub"><b data-total-hours data-hours-designation="подготовки"></b> до финала МОШ. По плану: Ugra — <b>50 часов</b>, включая 43 часа из плана ВсОШ. Python — <b>80 часов</b>, задачи и пробники — <b>100,5 часа</b>, воскресные и другие разборы — <b>33 часа</b>.</p>
 <div class="hero-facts" id="heroFacts"></div>
 <p class="hero-note">С 10 декабря пн–ср по 2–2,5 часа, четверг 3 часа, пятница 4 часа, суббота 5 часов. Воскресенье — 4 часа на повтор, Python, Linux и догонку. Подготовка до 25 февраля, финал МОШ 26–27 февраля.</p>
 <a id="phoneHeroLink" href="#calendar" hidden>Перейти к календарю <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -1349,7 +1349,11 @@ assert str(ip_network("192.0.2.77/26", strict=False)) == "192.0.2.64/26"</code><
     </div>
 </dialog>
 <script>
-function fmtH(h){const m=Math.round(h*60);return m<60?m+" мин":(m%60===0?(m/60):String(m/60).replace(".",","))+" ч"}
+function roundHours(h) { return Math.ceil(h * 2 - 1e-9) / 2; }
+function fmtH(h) {
+    const rounded = roundHours(h);
+    return rounded < 1 ? Math.round(rounded * 60) + " мин" : fmtN(rounded) + " ч";
+}
 const DAYS = [
 {"d": "2026-12-01", "t": "Предисловие и терминал · input, print и первая функция", "w": 1, "b": [["ug", "Ugra · 30 минут", ["Предисловие Ugra и терминал. Найди синтаксис команды в man и выйди клавишей q. Потренируй абсолютный и относительный путь."]], ["py", "Python · 30 минут", ["Напиши функцию приветствия через def, вызови её со строкой из input и выведи результат. Сравни return и print."]], ["x", "Практика · 30 минут", ["В своей папке создай logs/today и reports/today. Найди текстовый файл через find, а строку в нём через grep."]], ["rep", "Повтор · 30 минут", ["По памяти повтори ls -la, chmod u+x и ./hello.sh. Bandit 0–2 остаётся в списке исходной практики. Приведи пример запуска файла с пробелом в имени."]]], "q": ["Что делает chmod +x и зачем ./ перед именем?"], "ul": [["https://course.ugractf.ru/intro", "Предисловие · О курсе"], ["https://course.ugractf.ru/intro/terminal.html", "Предисловие · Терминал"], ["https://overthewire.org/wargames/bandit/", "Bandit · Linux"]], "ks": [], "reg": false, "oldTitle": "Терминал и первые функции", "topic": "Предисловие и терминал", "sub": "input, print и первая функция"},
 {"d": "2026-12-02", "t": "§6.2–6.3 · Строки и bytes · Python: срезы, ord/chr, UTF-8", "w": 1, "b": [["ug", "Ugra · 30 минут", ["Ugra §6.2–6.3. Разбери списки, строки, индекс с конца, пустой срез и тип bytes."]], ["py", "Python · 30 минут", ["Преобразуй строки A и Я в bytes и обратно. Сравни длину строки и длину UTF-8. Запиши результаты ord/chr."]], ["x", "Практика · 30 минут", ["Прочитай права трёх файлов своей папки. Разбери, где в записи ls -l находятся владелец, группа и разрешения. Bandit 3–5 — исходная практика."]], ["rep", "Повтор · 30 минут", ["Проверь тип результата у \"ABC\"[0] и b\"ABC\"[0]. Объясни, почему при чтении байтов результат отличается."]]], "q": ["Чем bytes отличается от str?"], "ul": [["https://course.ugractf.ru/ppc/intro.html", "Программирование · §6.2 «Знакомьтесь, змея»"], ["https://course.ugractf.ru/ppc/data.html", "Программирование · §6.3 «Работаем с данными»"], ["https://overthewire.org/wargames/bandit/", "Bandit · Linux"]], "ks": [], "reg": false, "oldTitle": "Строки, байты и права", "topic": "§6.2–6.3 · Строки и bytes", "sub": "Python: срезы, ord/chr, UTF-8"},
@@ -1533,7 +1537,19 @@ try {
         DONE.set(iso, record);
     });
 } catch (e) {}
-function shownHours(d) { const record = DONE.get(d.d); return (record?.day && record.mastery ? record.actualHours : null) ?? (d.h || null); }
+function actualHoursFor(d) {
+    const record = DONE.get(d.d);
+    return record?.day && record.mastery && Number.isFinite(record.actualHours) && record.actualHours >= 0
+        ? record.actualHours
+        : null;
+}
+function accountedHours(d) {
+    if (d.reg) return 0;
+    return actualHoursFor(d) ?? roundHours(d.h);
+}
+function shownHours(d) {
+    return d.reg || (!d.h && actualHoursFor(d) === null) ? null : roundHours(accountedHours(d));
+}
 
 function saveDone() { try { localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(DONE))); } catch (e) {} }
 function masteryBadge(value) {
@@ -1625,7 +1641,7 @@ const toursEl = document.getElementById("toursList");
 function monthTotal(y, m) {
     return DAYS.reduce((s, d) => {
         const dt = dateObj(d.d);
-        return dt.getFullYear() === y && dt.getMonth() === m ? s + d.h : s;
+        return dt.getFullYear() === y && dt.getMonth() === m ? s + accountedHours(d) : s;
     }, 0);
 }
 
@@ -1638,10 +1654,12 @@ function buildCalendar() {
         wrap.innerHTML =
             '<div class="month-head">' +
                 '<div class="month-title">' + MN_NOM[mo.m] + " " + mo.y + "</div>" +
-                '<div class="month-total">' + fmtN(monthTotal(mo.y, mo.m)) + " ч · " + mo.note + "</div>" +
+                '<div class="month-total"></div>' +
             "</div>" +
             '<div class="weekdays">' + WD_HEAD.map(w => "<span>" + w + "</span>").join("") + "</div>" +
             '<div class="days"></div>';
+        const monthHours = wrap.querySelector(".month-total");
+        monthHours.dataset.monthHours = mo.y + "-" + pad(mo.m + 1);
         const grid = wrap.querySelector(".days");
         const lead = (new Date(mo.y, mo.m, mo.from).getDay() + 6) % 7;
         for (let i = 0; i < lead; i++) {
@@ -1734,9 +1752,9 @@ function renderDayActions(iso) {
         '<div class="action-menu" id="doneBtnMenu" hidden>' + COMPLETION_OPTIONS.map(o => '<button type="button" class="done-btn choice" data-completion="' + o.color + '" data-choice-day="' + o.day + '" aria-pressed="' + (o.day === record?.day) + '">' + o.label + '</button>').join('') + (record ? clear("done", "Снять отметку о выполнении") : '') + '</div>' +
         (record ? main("masteryBtn", "Оценить усвоение", mastery ? ' data-mastery="' + mastery + '"' : '', mastery ? masteryLabel(mastery) : '') +
         '<div class="action-menu" id="masteryBtnMenu" hidden>' + MASTERY_OPTIONS.map(v => '<button type="button" class="done-btn choice" data-mastery="' + v + '" data-choice-mastery="' + v + '" aria-pressed="' + (v === mastery) + '">' + masteryLabel(v) + '</button>').join('') + (mastery ? clear("mastery", "Снять оценку") : '') + '</div>' : '') +
-        (mastery ? main("actualTimeBtn", "Фактическое время прохождения", '', hasActual ? hoursText(actual) : '') +
+        (mastery ? main("actualTimeBtn", "Фактическое время прохождения", '', hasActual ? hoursText(roundHours(actual)) : '') +
         '<form class="action-menu actual-time-menu" id="actualTimeBtnMenu" hidden>' +
-            '<label>Часы<input id="actualHoursInput" type="text" inputmode="decimal" required value="' + (hasActual ? fmtN(actual) : '') + '"></label>' +
+            '<label>Часы<input id="actualHoursInput" type="text" inputmode="decimal" required value="' + (hasActual ? String(actual).replace(".", ",") : '') + '"></label>' +
             '<button type="submit" class="done-btn">Сохранить</button>' +
             (hasActual ? clear("actual", "Вернуть плановое время") : '') +
         '</form>' : '') +
@@ -1847,7 +1865,6 @@ function buildWeeks() {
     const frag = document.createDocumentFragment();
     WEEKS.forEach(w => {
         const days = DAYS.filter(d => d.w === w.n);
-        const total = days.reduce((s, d) => s + d.h, 0);
         const sec = document.createElement("section");
         sec.className = "week";
         sec.innerHTML =
@@ -1855,7 +1872,7 @@ function buildWeeks() {
                 '<span class="week-index">Неделя ' + w.n + "</span>" +
                 '<div><div class="week-dates">' + esc(w.label) + "</div>" +
                 '<div class="week-focus">' + esc(w.focus) + "</div></div>" +
-                '<span class="week-hours">' + fmtN(total) + " ч</span>" +
+                '<span class="week-hours" data-week-hours="' + w.n + '"></span>' +
             "</div>" +
             '<div class="week-days"></div>';
         const host = sec.querySelector(".week-days");
@@ -1873,7 +1890,7 @@ function buildWeeks() {
                 '<div class="day-row-date"><b>' + pad(dt.getDate()) + "</b><span>" + WD_SHORT[dt.getDay()] + "</span></div>" +
                 "<div><div class=\"day-row-title\">" + esc(d.t) + "</div>" +
                 '<div class="detail-agenda">' + items.join("") + "</div></div>" +
-                '<div class="day-row-hours">' + (d.h ? fmtN(d.h) + " ч" : d.reg ? "финал" : "—") + "</div>";
+                '<div class="day-row-hours" data-row-hours="' + d.d + '"></div>';
             host.appendChild(row);
         });
         frag.appendChild(sec);
@@ -1890,6 +1907,27 @@ const HOUR_GROUPS = [
     { label: "Туры", keys: ["mock"], cls: "accent" },
     { label: "Повтор", keys: ["rep"], cls: "rep" }
 ];
+function refreshHourTotals() {
+    const total = roundHours(DAYS.reduce((sum, d) => sum + accountedHours(d), 0));
+    document.querySelectorAll("[data-total-hours]").forEach(el => {
+        el.textContent = el.dataset.hoursDesignation ? hoursText(total) + " " + el.dataset.hoursDesignation : fmtN(total);
+    });
+    MONTHS.forEach(mo => {
+        const el = monthsEl.querySelector('[data-month-hours="' + mo.y + "-" + pad(mo.m + 1) + '"]');
+        if (el) el.textContent = fmtN(roundHours(monthTotal(mo.y, mo.m))) + " ч · " + mo.note;
+    });
+    const byWeekHours = new Map();
+    DAYS.forEach(d => byWeekHours.set(d.w, (byWeekHours.get(d.w) || 0) + accountedHours(d)));
+    weeksEl.querySelectorAll("[data-week-hours]").forEach(el => {
+        el.textContent = fmtN(roundHours(byWeekHours.get(Number(el.dataset.weekHours)) || 0)) + " ч";
+    });
+    weeksEl.querySelectorAll("[data-row-hours]").forEach(el => {
+        const day = byDate.get(el.dataset.rowHours);
+        const hours = shownHours(day);
+        el.textContent = hours === null ? (day.reg ? "финал" : "—") : fmtN(hours) + " ч";
+    });
+    return total;
+}
 function buildHours() {
     const sums = HOUR_GROUPS.map(g => ({ label: g.label, cls: g.cls, value: g.keys.reduce((s, k) => s + DAYS.reduce((a, d) => a + (d.reg ? 0 : (d.mix[k] || 0)), 0), 0) }));
     const max = Math.max.apply(null, sums.map(s => s.value)) || 1;
@@ -1897,8 +1935,8 @@ function buildHours() {
         '<div class="hbar ' + s.cls + '"><span>' + s.label + "</span>" +
         '<span class="track"><span class="fill" style="width:' + Math.round(s.value / max * 100) + '%"></span></span>' +
         '<span class="v">' + fmtN(s.value) + "</span></div>").join("");
-    const tot = DAYS.reduce((a, d) => a + d.h, 0);
-    document.getElementById("hoursNote").textContent = "Всего " + fmtN(tot) + " " + hoursWord(tot) + " за " + studyDays.length + " " + daysWord(studyDays.length) + " · отмечено дней: " + DAYS.filter(d => DONE.has(d.d) || isCreditedDate(d.d)).length + " из " + studyDays.length;
+    const tot = refreshHourTotals();
+    document.getElementById("hoursNote").textContent = "Всего " + hoursText(tot) + " за " + studyDays.length + " " + daysWord(studyDays.length) + " · отмечено дней: " + DAYS.filter(d => DONE.has(d.d) || isCreditedDate(d.d)).length + " из " + studyDays.length;
 }
 
 /* ---------- туры ---------- */
@@ -1997,7 +2035,6 @@ document.getElementById("printBtn").addEventListener("click", () => window.print
 
 /* ---------- цифры, Python-трек и шаги проекта из данных ---------- */
 function buildMeta() {
-    const total = DAYS.reduce((a, d) => a + d.h, 0);
     const sumKey = k => DAYS.reduce((a, d) => a + (d.reg ? 0 : (d.mix[k] || 0)), 0);
     const py = sumKey("py"), pr = sumKey("pr");
     const pyDays = DAYS.filter(d => (d.mix.py || 0) > 0);
@@ -2005,10 +2042,10 @@ function buildMeta() {
     const ic = n => '<svg class="ic"><use href="#' + n + '"/></svg>';
     document.getElementById("heroFacts").innerHTML =
         "<span>" + ic("i-cal") + "<b>" + studyDays.length + "</b> учебных " + daysWord(studyDays.length) + "</span>" +
-        "<span>" + ic("i-clock") + "<b>" + fmtN(total) + "</b> " + (Number.isInteger(total) ? hoursWord(total) : "часа") + "</span>" +
+        "<span>" + ic("i-clock") + '<b data-total-hours></b> ч</span>' +
         "<span>" + ic("i-code") + "<b>" + fmtN(py) + "</b> " + (Number.isInteger(py) ? hoursWord(py) : "часа") + " Python</span>" +
         "<span>" + ic("i-flag") + "<b>" + tours + "</b> пробников</span>";
-    document.getElementById("footerMain").textContent = "МОШ ИБ · 01.12.2026 — 27.02.2027 · " + fmtN(total) + " ч · Python " + fmtN(py) + " ч · Ugra " + fmtN(sumKey("ug")) + " ч · задачи и пробники " + fmtN(sumKey("x") + sumKey("mock") + pr) + " ч";
+    document.getElementById("footerMain").innerHTML = "МОШ ИБ · 01.12.2026 — 27.02.2027 · <span data-total-hours></span> ч · Python " + fmtN(py) + " ч · Ugra " + fmtN(sumKey("ug")) + " ч · задачи и пробники " + fmtN(sumKey("x") + sumKey("mock") + pr) + " ч";
     document.getElementById("pyKicker").innerHTML = ic("i-code") + " Python · " + fmtN(py) + " ч · " + pyDays.length + " из " + studyDays.length + " учебных дней (в остальные — практика и повтор)";
     document.getElementById("pyTitle").textContent = "Python-трек: " + pyDays.length + " " + (pyDays.length % 10 === 1 && pyDays.length % 100 !== 11 ? "тема" : (pyDays.length % 10 >= 2 && pyDays.length % 10 <= 4 && (pyDays.length % 100 < 12 || pyDays.length % 100 > 14) ? "темы" : "тем"));
     document.getElementById("pyBody").innerHTML = pyDays.map(d => {
@@ -2117,7 +2154,7 @@ const progressSync = (() => {
             if (option) {
                 const record = {day: option.day, color: option.color};
                 if (merged.mastery) record.mastery = merged.mastery;
-                if (merged.mastery && merged.day && merged.hours !== null && (merged.timeConfirmed || date <= "2026-12-04")) record.actualHours = merged.hours;
+                if (merged.mastery && Number.isFinite(merged.hours) && merged.hours >= 0 && (merged.timeConfirmed || date <= "2026-12-04")) record.actualHours = merged.hours;
                 DONE.set(date, record);
             } else DONE.delete(date);
         }
@@ -2235,10 +2272,10 @@ const progressSync = (() => {
 /* ---------- init ---------- */
 buildCalendar();
 buildWeeks();
-buildHours();
 buildTours();
 buildLinks();
 buildMeta();
+buildHours();
 (function init() {
     let start = DAYS[0].d;
     if (byDate.has(TODAY)) start = TODAY;
