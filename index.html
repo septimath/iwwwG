@@ -1559,14 +1559,18 @@ function dayTopic(data) { return '<span class="day-topic"><svg class="ic"><use h
 function isCreditedDate(iso) {
     return iso >= "2026-12-05" && iso <= "2026-12-09";
 }
+function completionColor(iso, record) {
+    return record?.color ?? (isCreditedDate(iso) ? "blue" : null);
+}
 function syncCalendarDay(btn, iso) {
     const record = DONE.get(iso), data = byDate.get(iso);
     const rated = !!record?.mastery;
     const hours = shownHours(data);
     btn.querySelector(".day-hours").textContent = hours === null ? "—" : fmtN(hours) + " ч";
-    btn.classList.toggle("is-done", !!record || isCreditedDate(iso));
+    const color = completionColor(iso, record);
+    btn.classList.toggle("is-done", color !== null);
     btn.classList.toggle("is-rated", rated);
-    if (record || isCreditedDate(iso)) btn.dataset.completion = "blue";
+    if (color) btn.dataset.completion = color;
     else delete btn.dataset.completion;
     const current = btn.querySelector(".day-topic, .day-mastery");
     const replacement = rated ? masteryBadge(record.mastery) : dayTopic(data);
@@ -1742,13 +1746,14 @@ function renderDayActions(iso) {
     const record = DONE.get(iso);
     const option = record && COMPLETION_OPTIONS[record.day - 1];
     const mastery = record?.mastery;
+    const color = completionColor(iso, record);
     const actual = record?.actualHours;
     const hasActual = actual !== undefined;
     const arrow = '<svg class="action-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
     const main = (id, label, attr, status) => '<button type="button" class="done-btn" id="' + id + '" aria-expanded="false" aria-controls="' + id + 'Menu"' + attr + '><span class="action-main">' + label + (status ? '<small>' + status + '</small>' : '') + '</span>' + arrow + '</button>';
     const clear = (type, label) => '<button type="button" class="clear-choice" data-clear="' + type + '">' + label + '</button>';
     return '<div class="day-actions">' +
-        main("doneBtn", "Отметить день выполненным", option || isCreditedDate(iso) ? ' data-completion="blue"' : '', option?.label || (isCreditedDate(iso) ? "Зачтено" : "")) +
+        main("doneBtn", "Отметить день выполненным", color ? ' data-completion="' + color + '"' : '', option?.label || (isCreditedDate(iso) ? "Зачтено" : "")) +
         '<div class="action-menu" id="doneBtnMenu" hidden>' + COMPLETION_OPTIONS.map(o => '<button type="button" class="done-btn choice" data-completion="' + o.color + '" data-choice-day="' + o.day + '" aria-pressed="' + (o.day === record?.day) + '">' + o.label + '</button>').join('') + (record ? clear("done", "Снять отметку о выполнении") : '') + '</div>' +
         (record ? main("masteryBtn", "Оценить усвоение", mastery ? ' data-mastery="' + mastery + '"' : '', mastery ? masteryLabel(mastery) : '') +
         '<div class="action-menu" id="masteryBtnMenu" hidden>' + MASTERY_OPTIONS.map(v => '<button type="button" class="done-btn choice" data-mastery="' + v + '" data-choice-mastery="' + v + '" aria-pressed="' + (v === mastery) + '">' + masteryLabel(v) + '</button>').join('') + (mastery ? clear("mastery", "Снять оценку") : '') + '</div>' : '') +
